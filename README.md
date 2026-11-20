@@ -34,7 +34,7 @@ Then visit http://localhost:8232/.
 
 | Harness | Where | Status |
 | --- | --- | --- |
-| Claude Code (Opus 5.5) | `harnesses/claude-code/` here | Compiled 13 Oct 2026; revision 4, 12 Nov 2026 |
+| Claude Code (Opus 5.5) | `harnesses/claude-code/` here | Compiled 13 Oct 2026; revision 5, 19 Nov 2026 |
 | Cursor | [minerclass/frontier-model-matrix](https://github.com/minerclass/frontier-model-matrix) (root) | Linked; the hub reads it live |
 | Grok Bot | [minerclass/frontier-model-matrix](https://github.com/minerclass/frontier-model-matrix/tree/master/grok-bot) (`grok-bot/`) | Linked; the hub reads it live |
 | Codex (Surface ARM) | [minerclass/frontier-codex-observatory](https://github.com/minerclass/frontier-codex-observatory) | Linked; the hub reads it live |

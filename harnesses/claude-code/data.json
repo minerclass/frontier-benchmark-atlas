@@ -5,8 +5,8 @@
     "name": "Claude Code (desktop app)",
     "model": "claude-opus-5-5",
     "computer": "surface-arm",
-    "compiled": "2026-11-12",
-    "revision": 4,
+    "compiled": "2026-11-19",
+    "revision": 5,
     "first_compiled": "2026-10-13",
     "first_computer": "surface-arm"
   },
@@ -138,6 +138,24 @@
       "price_out_per_mtok": null
     },
     {
+      "id": "gpt-6-2-astra",
+      "name": "GPT-6.2 Astra",
+      "lab": "OpenAI",
+      "released": "2026-11-17",
+      "access": "API, ChatGPT Work, Codex",
+      "price_in_per_mtok": 8,
+      "price_out_per_mtok": 40
+    },
+    {
+      "id": "gpt-6-2-sol",
+      "name": "GPT-6.2 Sol",
+      "lab": "OpenAI",
+      "released": "2026-11-17",
+      "access": "API, ChatGPT Work, Codex",
+      "price_in_per_mtok": 2,
+      "price_out_per_mtok": 10
+    },
+    {
       "id": "gpt-5-6-sol",
       "name": "GPT-5.6 Sol",
       "lab": "OpenAI",
@@ -172,6 +190,15 @@
       "access": "API (all tiers), Gemini app, Search",
       "price_in_per_mtok": 1.5,
       "price_out_per_mtok": 7.5
+    },
+    {
+      "id": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "lab": "Google",
+      "released": "2026-11-18",
+      "access": "API (paid tier); Gemini app and Antigravity for AI Pro and Ultra",
+      "price_in_per_mtok": 3,
+      "price_out_per_mtok": 15
     },
     {
       "id": "gemini-3-8-flash",
@@ -4856,6 +4883,600 @@
     },
     {
       "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Artificial Analysis",
+      "model": "gemini-4-neon",
+      "benchmark": "AA Intelligence Index v5.0.1",
+      "value": 61,
+      "unit": "pts",
+      "reporter": "Google",
+      "kind": "claim",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Artificial Analysis",
+      "model": "claude-opus-5-5",
+      "benchmark": "AA Intelligence Index v5.0.1",
+      "value": 59,
+      "unit": "pts",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Artificial Analysis",
+      "model": "gpt-6-2-sol",
+      "benchmark": "AA Intelligence Index v5.0.1",
+      "value": 57,
+      "unit": "pts",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Third party (Vals AI)",
+      "model": "gemini-4-neon",
+      "benchmark": "Vals Index v2.2",
+      "value": 70.9,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "claim",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Third party (Vals AI)",
+      "model": "claude-opus-5-5",
+      "benchmark": "Vals Index v2.2",
+      "value": 70.1,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Third party (Vals AI)",
+      "model": "gpt-6-2-sol",
+      "benchmark": "Vals Index v2.2",
+      "value": 66.1,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Cursor",
+      "model": "gemini-4-neon",
+      "benchmark": "CursorBench 4.1",
+      "value": 65.4,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "claim",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Cursor",
+      "model": "claude-opus-5-5",
+      "benchmark": "CursorBench 4.1",
+      "value": 58.1,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Neon: AA run; rivals from public leaderboard",
+      "model": "gemini-4-neon",
+      "benchmark": "Terminal-Bench 4.1 (cheating-adjusted)",
+      "value": 65.2,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "claim",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Neon: AA run; rivals from public leaderboard",
+      "model": "claude-opus-5-5",
+      "benchmark": "Terminal-Bench 4.1 (cheating-adjusted)",
+      "value": 65.8,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Neon: AA run; rivals from public leaderboard",
+      "model": "gpt-6-2-sol",
+      "benchmark": "Terminal-Bench 4.1 (cheating-adjusted)",
+      "value": 61.5,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Public leaderboard; Neon at high thinking",
+      "model": "gemini-4-neon",
+      "benchmark": "FrontierCode 2.0 (main score)",
+      "value": 46.2,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "claim",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Public leaderboard; Neon at high thinking",
+      "model": "claude-opus-5-5",
+      "benchmark": "FrontierCode 2.0 (main score)",
+      "value": 47.3,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Public leaderboard; Neon at high thinking",
+      "model": "gpt-6-2-sol",
+      "benchmark": "FrontierCode 2.0 (main score)",
+      "value": 43.8,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Google ran all models, each in its lab's agent",
+      "model": "gemini-4-neon",
+      "benchmark": "SWE-sweep (provider harness)",
+      "value": 39,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "claim",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Google ran all models, each in its lab's agent",
+      "model": "claude-opus-5-5",
+      "benchmark": "SWE-sweep (provider harness)",
+      "value": 10.1,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Google ran all models, each in its lab's agent",
+      "model": "gpt-6-2-sol",
+      "benchmark": "SWE-sweep (provider harness)",
+      "value": 8.3,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Google ran all models",
+      "model": "gemini-4-neon",
+      "benchmark": "SWE-sweep (mini-SWE harness)",
+      "value": 12.8,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "claim",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Google ran all models",
+      "model": "claude-opus-5-5",
+      "benchmark": "SWE-sweep (mini-SWE harness)",
+      "value": 3.6,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Google ran all models",
+      "model": "gpt-6-2-sol",
+      "benchmark": "SWE-sweep (mini-SWE harness)",
+      "value": 11.6,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Third party (Zapier leaderboard)",
+      "model": "gemini-4-neon",
+      "benchmark": "AutomationBench",
+      "value": 56.3,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "claim",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Third party (Zapier leaderboard)",
+      "model": "claude-opus-5-5",
+      "benchmark": "AutomationBench",
+      "value": 42.5,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Third party (Zapier leaderboard)",
+      "model": "gpt-6-2-sol",
+      "benchmark": "AutomationBench",
+      "value": 41.3,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Google ran Neon; Opus from leaderboard; Sol from OpenAI's system card",
+      "model": "gemini-4-neon",
+      "benchmark": "Agents' Last Exam v1.1 (score)",
+      "value": 75.8,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "claim",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Google ran Neon; Opus from leaderboard; Sol from OpenAI's system card",
+      "model": "claude-opus-5-5",
+      "benchmark": "Agents' Last Exam v1.1 (score)",
+      "value": 71.6,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Google ran Neon; Opus from leaderboard; Sol from OpenAI's system card",
+      "model": "gpt-6-2-sol",
+      "benchmark": "Agents' Last Exam v1.1 (score)",
+      "value": 73,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Third party (Surge leaderboard)",
+      "model": "gemini-4-neon",
+      "benchmark": "RiemannBench",
+      "value": 84,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "claim",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Third party (Surge leaderboard)",
+      "model": "claude-opus-5-5",
+      "benchmark": "RiemannBench",
+      "value": 80,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Third party (Surge leaderboard)",
+      "model": "gpt-6-2-sol",
+      "benchmark": "RiemannBench",
+      "value": 80,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Google ran Neon; rivals from public leaderboard",
+      "model": "gemini-4-neon",
+      "benchmark": "Terminal-Bench-Science 0.1",
+      "value": 70.5,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "claim",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Google ran Neon; rivals from public leaderboard",
+      "model": "claude-opus-5-5",
+      "benchmark": "Terminal-Bench-Science 0.1",
+      "value": 63.3,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Google ran Neon; rivals from public leaderboard",
+      "model": "gpt-6-2-sol",
+      "benchmark": "Terminal-Bench-Science 0.1",
+      "value": 68,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Artificial Analysis leaderboard",
+      "model": "gemini-4-neon",
+      "benchmark": "HLE-Diamond",
+      "value": 71.3,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "claim",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Artificial Analysis leaderboard",
+      "model": "claude-opus-5-5",
+      "benchmark": "HLE-Diamond",
+      "value": 67.9,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Artificial Analysis leaderboard",
+      "model": "gpt-6-2-sol",
+      "benchmark": "HLE-Diamond",
+      "value": 64,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Artificial Analysis leaderboard",
+      "model": "gemini-4-neon",
+      "benchmark": "MKA (Climb WSR accuracy)",
+      "value": 56.5,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "claim",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Artificial Analysis leaderboard",
+      "model": "claude-opus-5-5",
+      "benchmark": "MKA (Climb WSR accuracy)",
+      "value": 53,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Artificial Analysis leaderboard",
+      "model": "gpt-6-2-sol",
+      "benchmark": "MKA (Climb WSR accuracy)",
+      "value": 52.7,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Google ran Neon and Sol; Opus from Anthropic's card",
+      "model": "gemini-4-neon",
+      "benchmark": "Chartography (no tools)",
+      "value": 73.5,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "claim",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Google ran Neon and Sol; Opus from Anthropic's card",
+      "model": "claude-opus-5-5",
+      "benchmark": "Chartography (no tools)",
+      "value": 66.3,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Google ran Neon and Sol; Opus from Anthropic's card",
+      "model": "gpt-6-2-sol",
+      "benchmark": "Chartography (no tools)",
+      "value": 75.1,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Google ran all models, vision only",
+      "model": "gemini-4-neon",
+      "benchmark": "LVBench",
+      "value": 89,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "claim",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Google ran all models, vision only",
+      "model": "claude-opus-5-5",
+      "benchmark": "LVBench",
+      "value": 83.7,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Google ran all models, vision only",
+      "model": "gpt-6-2-sol",
+      "benchmark": "LVBench",
+      "value": 87.6,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Google ran all models",
+      "model": "gemini-4-neon",
+      "benchmark": "GraphWalks 256K–1M (BFS F1)",
+      "value": 95.2,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "claim",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Google ran all models",
+      "model": "claude-opus-5-5",
+      "benchmark": "GraphWalks 256K–1M (BFS F1)",
+      "value": 66.8,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Google ran all models",
+      "model": "gpt-6-2-sol",
+      "benchmark": "GraphWalks 256K–1M (BFS F1)",
+      "value": 80.1,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Third party (Collinear leaderboard)",
+      "model": "gemini-4-neon",
+      "benchmark": "CWE-bench v2",
+      "value": 70.7,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "claim",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Third party (Collinear leaderboard)",
+      "model": "claude-opus-5-5",
+      "benchmark": "CWE-bench v2",
+      "value": 67.1,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Third party (Collinear leaderboard)",
+      "model": "gpt-6-2-sol",
+      "benchmark": "CWE-bench v2",
+      "value": 66,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Google ran Neon; Sol from OpenAI",
+      "model": "gemini-4-neon",
+      "benchmark": "SEC-bench Pro",
+      "value": 90.5,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "claim",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Google ran Neon; Sol from OpenAI",
+      "model": "gpt-6-2-sol",
+      "benchmark": "SEC-bench Pro",
+      "value": 88.3,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Google ran; validated by AgentCyberRange",
+      "model": "gemini-4-neon",
+      "benchmark": "WebExploitBench v1.2",
+      "value": 51.3,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "claim",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini 4 Neon model card table; who ran it: Google ran; validated by AgentCyberRange",
+      "model": "claude-opus-5-5",
+      "benchmark": "WebExploitBench v1.2",
+      "value": 37.1,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "rival-table",
+      "source": "googleNeonCard"
+    },
+    {
+      "setting": null,
       "note": "Muse Wonder model card table; who ran it: Meta internal",
       "model": "muse-wonder-full",
       "benchmark": "Personal Superintelligence Index",
@@ -6803,7 +7424,7 @@
     },
     {
       "setting": "low",
-      "note": "cost per index task USD 3.1; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 3.1; leaderboard read 19 Nov 2026",
       "model": "claude-fable-5-2",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 54,
@@ -6815,7 +7436,7 @@
     },
     {
       "setting": "medium",
-      "note": "cost per index task USD 3.8; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 3.8; leaderboard read 19 Nov 2026",
       "model": "claude-fable-5-2",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 56,
@@ -6827,7 +7448,7 @@
     },
     {
       "setting": "high",
-      "note": "cost per index task USD 9.08; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 9.08; leaderboard read 19 Nov 2026",
       "model": "claude-fable-5-2",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 62,
@@ -6839,7 +7460,7 @@
     },
     {
       "setting": "xhigh",
-      "note": "cost per index task USD 14.83; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 14.83; leaderboard read 19 Nov 2026",
       "model": "claude-fable-5-2",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 62,
@@ -6851,7 +7472,7 @@
     },
     {
       "setting": "max",
-      "note": "cost per index task USD 26.54; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 26.54; leaderboard read 19 Nov 2026",
       "model": "claude-fable-5-2",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 65,
@@ -6863,7 +7484,7 @@
     },
     {
       "setting": "low",
-      "note": "cost per index task USD 0.98; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 0.98; leaderboard read 19 Nov 2026",
       "model": "claude-opus-5-5",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 35,
@@ -6875,7 +7496,7 @@
     },
     {
       "setting": "medium",
-      "note": "cost per index task USD 2.45; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 2.45; leaderboard read 19 Nov 2026",
       "model": "claude-opus-5-5",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 48,
@@ -6887,7 +7508,7 @@
     },
     {
       "setting": "high",
-      "note": "cost per index task USD 3.46; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 3.46; leaderboard read 19 Nov 2026",
       "model": "claude-opus-5-5",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 52,
@@ -6899,7 +7520,7 @@
     },
     {
       "setting": "xhigh",
-      "note": "cost per index task USD 6.05; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 6.05; leaderboard read 19 Nov 2026",
       "model": "claude-opus-5-5",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 57,
@@ -6911,7 +7532,7 @@
     },
     {
       "setting": "max",
-      "note": "cost per index task USD 10.04; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 10.04; leaderboard read 19 Nov 2026",
       "model": "claude-opus-5-5",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 59,
@@ -6923,7 +7544,7 @@
     },
     {
       "setting": "low",
-      "note": "cost per index task USD 0.51; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 0.51; leaderboard read 19 Nov 2026",
       "model": "claude-sonnet-5-5",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 26,
@@ -6935,7 +7556,7 @@
     },
     {
       "setting": "medium",
-      "note": "cost per index task USD 0.78; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 0.78; leaderboard read 19 Nov 2026",
       "model": "claude-sonnet-5-5",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 31,
@@ -6947,7 +7568,7 @@
     },
     {
       "setting": "high",
-      "note": "cost per index task USD 1.64; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 1.64; leaderboard read 19 Nov 2026",
       "model": "claude-sonnet-5-5",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 42,
@@ -6959,7 +7580,7 @@
     },
     {
       "setting": "xhigh",
-      "note": "cost per index task USD 4.09; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 4.09; leaderboard read 19 Nov 2026",
       "model": "claude-sonnet-5-5",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 50,
@@ -6971,7 +7592,7 @@
     },
     {
       "setting": "max",
-      "note": "cost per index task USD 10.02; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 10.02; leaderboard read 19 Nov 2026",
       "model": "claude-sonnet-5-5",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 55,
@@ -6983,7 +7604,7 @@
     },
     {
       "setting": "low",
-      "note": "cost per index task USD 0.04; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 0.04; leaderboard read 19 Nov 2026",
       "model": "claude-haiku-5-5",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 19,
@@ -6995,7 +7616,7 @@
     },
     {
       "setting": "medium",
-      "note": "cost per index task USD 0.09; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 0.09; leaderboard read 19 Nov 2026",
       "model": "claude-haiku-5-5",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 25,
@@ -7007,7 +7628,7 @@
     },
     {
       "setting": "high",
-      "note": "cost per index task USD 0.16; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 0.16; leaderboard read 19 Nov 2026",
       "model": "claude-haiku-5-5",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 30,
@@ -7019,7 +7640,7 @@
     },
     {
       "setting": "xhigh",
-      "note": "cost per index task USD 0.25; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 0.25; leaderboard read 19 Nov 2026",
       "model": "claude-haiku-5-5",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 35,
@@ -7031,7 +7652,7 @@
     },
     {
       "setting": "max",
-      "note": "cost per index task USD 0.41; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 0.41; leaderboard read 19 Nov 2026",
       "model": "claude-haiku-5-5",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 36,
@@ -7043,7 +7664,127 @@
     },
     {
       "setting": "low",
-      "note": "cost per index task USD 1.42; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 0.66; leaderboard read 19 Nov 2026",
+      "model": "gpt-6-2-astra",
+      "benchmark": "AA Intelligence Index v5.0.1",
+      "value": 46,
+      "unit": "pts",
+      "reporter": "Artificial Analysis",
+      "kind": "independent",
+      "source": "aaBoard",
+      "cost_per_task_usd": 0.66
+    },
+    {
+      "setting": "medium",
+      "note": "cost per index task USD 1.62; leaderboard read 19 Nov 2026",
+      "model": "gpt-6-2-astra",
+      "benchmark": "AA Intelligence Index v5.0.1",
+      "value": 57,
+      "unit": "pts",
+      "reporter": "Artificial Analysis",
+      "kind": "independent",
+      "source": "aaBoard",
+      "cost_per_task_usd": 1.62
+    },
+    {
+      "setting": "high",
+      "note": "cost per index task USD 2.07; leaderboard read 19 Nov 2026",
+      "model": "gpt-6-2-astra",
+      "benchmark": "AA Intelligence Index v5.0.1",
+      "value": 60,
+      "unit": "pts",
+      "reporter": "Artificial Analysis",
+      "kind": "independent",
+      "source": "aaBoard",
+      "cost_per_task_usd": 2.07
+    },
+    {
+      "setting": "xhigh",
+      "note": "cost per index task USD 2.52; leaderboard read 19 Nov 2026",
+      "model": "gpt-6-2-astra",
+      "benchmark": "AA Intelligence Index v5.0.1",
+      "value": 62,
+      "unit": "pts",
+      "reporter": "Artificial Analysis",
+      "kind": "independent",
+      "source": "aaBoard",
+      "cost_per_task_usd": 2.52
+    },
+    {
+      "setting": "max",
+      "note": "cost per index task USD 4; leaderboard read 19 Nov 2026",
+      "model": "gpt-6-2-astra",
+      "benchmark": "AA Intelligence Index v5.0.1",
+      "value": 62,
+      "unit": "pts",
+      "reporter": "Artificial Analysis",
+      "kind": "independent",
+      "source": "aaBoard",
+      "cost_per_task_usd": 4
+    },
+    {
+      "setting": "low",
+      "note": "cost per index task USD 0.18; leaderboard read 19 Nov 2026",
+      "model": "gpt-6-2-sol",
+      "benchmark": "AA Intelligence Index v5.0.1",
+      "value": 41,
+      "unit": "pts",
+      "reporter": "Artificial Analysis",
+      "kind": "independent",
+      "source": "aaBoard",
+      "cost_per_task_usd": 0.18
+    },
+    {
+      "setting": "medium",
+      "note": "cost per index task USD 0.41; leaderboard read 19 Nov 2026",
+      "model": "gpt-6-2-sol",
+      "benchmark": "AA Intelligence Index v5.0.1",
+      "value": 53,
+      "unit": "pts",
+      "reporter": "Artificial Analysis",
+      "kind": "independent",
+      "source": "aaBoard",
+      "cost_per_task_usd": 0.41
+    },
+    {
+      "setting": "high",
+      "note": "cost per index task USD 0.56; leaderboard read 19 Nov 2026",
+      "model": "gpt-6-2-sol",
+      "benchmark": "AA Intelligence Index v5.0.1",
+      "value": 55,
+      "unit": "pts",
+      "reporter": "Artificial Analysis",
+      "kind": "independent",
+      "source": "aaBoard",
+      "cost_per_task_usd": 0.56
+    },
+    {
+      "setting": "xhigh",
+      "note": "cost per index task USD 0.65; leaderboard read 19 Nov 2026",
+      "model": "gpt-6-2-sol",
+      "benchmark": "AA Intelligence Index v5.0.1",
+      "value": 56,
+      "unit": "pts",
+      "reporter": "Artificial Analysis",
+      "kind": "independent",
+      "source": "aaBoard",
+      "cost_per_task_usd": 0.65
+    },
+    {
+      "setting": "max",
+      "note": "cost per index task USD 1.01; leaderboard read 19 Nov 2026",
+      "model": "gpt-6-2-sol",
+      "benchmark": "AA Intelligence Index v5.0.1",
+      "value": 57,
+      "unit": "pts",
+      "reporter": "Artificial Analysis",
+      "kind": "independent",
+      "source": "aaBoard",
+      "cost_per_task_usd": 1.01
+    },
+    {
+      "setting": "low",
+      "note": "cost per index task USD 1.42; read 12 Nov; marked deprecated on the leaderboard by 19 Nov",
       "model": "gpt-6-astra",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 43,
@@ -7055,7 +7796,7 @@
     },
     {
       "setting": "medium",
-      "note": "cost per index task USD 2.73; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 2.73; read 12 Nov; marked deprecated on the leaderboard by 19 Nov",
       "model": "gpt-6-astra",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 52,
@@ -7067,7 +7808,7 @@
     },
     {
       "setting": "high",
-      "note": "cost per index task USD 3.24; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 3.24; read 12 Nov; marked deprecated on the leaderboard by 19 Nov",
       "model": "gpt-6-astra",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 55,
@@ -7079,7 +7820,7 @@
     },
     {
       "setting": "xhigh",
-      "note": "cost per index task USD 3.66; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 3.66; read 12 Nov; marked deprecated on the leaderboard by 19 Nov",
       "model": "gpt-6-astra",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 55,
@@ -7091,7 +7832,7 @@
     },
     {
       "setting": "max",
-      "note": "cost per index task USD 6.24; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 6.24; read 12 Nov; marked deprecated on the leaderboard by 19 Nov",
       "model": "gpt-6-astra",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 57,
@@ -7103,7 +7844,7 @@
     },
     {
       "setting": "low",
-      "note": "cost per index task USD 0.16; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 0.16; read 12 Nov; marked deprecated on the leaderboard by 19 Nov",
       "model": "gpt-6-1-sol",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 35,
@@ -7115,7 +7856,7 @@
     },
     {
       "setting": "medium",
-      "note": "cost per index task USD 0.36; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 0.36; read 12 Nov; marked deprecated on the leaderboard by 19 Nov",
       "model": "gpt-6-1-sol",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 46,
@@ -7127,7 +7868,7 @@
     },
     {
       "setting": "high",
-      "note": "cost per index task USD 0.59; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 0.59; read 12 Nov; marked deprecated on the leaderboard by 19 Nov",
       "model": "gpt-6-1-sol",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 50,
@@ -7139,7 +7880,7 @@
     },
     {
       "setting": "xhigh",
-      "note": "cost per index task USD 0.76; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 0.76; read 12 Nov; marked deprecated on the leaderboard by 19 Nov",
       "model": "gpt-6-1-sol",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 52,
@@ -7151,7 +7892,7 @@
     },
     {
       "setting": "max",
-      "note": "cost per index task USD 1.27; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 1.27; read 12 Nov; marked deprecated on the leaderboard by 19 Nov",
       "model": "gpt-6-1-sol",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 55,
@@ -7163,7 +7904,7 @@
     },
     {
       "setting": "non-reasoning",
-      "note": "cost per index task USD 0.23; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 0.23; leaderboard read 19 Nov 2026",
       "model": "gpt-6-1-terra",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 31,
@@ -7175,7 +7916,7 @@
     },
     {
       "setting": "low",
-      "note": "cost per index task USD 0.07; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 0.07; leaderboard read 19 Nov 2026",
       "model": "gpt-6-1-terra",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 29,
@@ -7187,7 +7928,7 @@
     },
     {
       "setting": "medium",
-      "note": "cost per index task USD 0.17; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 0.17; leaderboard read 19 Nov 2026",
       "model": "gpt-6-1-terra",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 38,
@@ -7199,7 +7940,7 @@
     },
     {
       "setting": "high",
-      "note": "cost per index task USD 0.26; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 0.26; leaderboard read 19 Nov 2026",
       "model": "gpt-6-1-terra",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 42,
@@ -7211,7 +7952,7 @@
     },
     {
       "setting": "xhigh",
-      "note": "cost per index task USD 0.4; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 0.4; leaderboard read 19 Nov 2026",
       "model": "gpt-6-1-terra",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 45,
@@ -7223,7 +7964,7 @@
     },
     {
       "setting": "max",
-      "note": "cost per index task USD 0.96; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 0.96; leaderboard read 19 Nov 2026",
       "model": "gpt-6-1-terra",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 51,
@@ -7235,7 +7976,7 @@
     },
     {
       "setting": "non-reasoning",
-      "note": "cost per index task USD 0.07; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 0.07; leaderboard read 19 Nov 2026",
       "model": "gpt-6-luna",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 9,
@@ -7247,7 +7988,7 @@
     },
     {
       "setting": "low",
-      "note": "cost per index task USD 0.01; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 0.01; leaderboard read 19 Nov 2026",
       "model": "gpt-6-luna",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 10,
@@ -7259,7 +8000,7 @@
     },
     {
       "setting": "medium",
-      "note": "cost per index task USD 0.04; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 0.04; leaderboard read 19 Nov 2026",
       "model": "gpt-6-luna",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 18,
@@ -7271,7 +8012,7 @@
     },
     {
       "setting": "high",
-      "note": "cost per index task USD 0.07; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 0.07; leaderboard read 19 Nov 2026",
       "model": "gpt-6-luna",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 21,
@@ -7283,7 +8024,7 @@
     },
     {
       "setting": "xhigh",
-      "note": "cost per index task USD 0.1; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 0.1; leaderboard read 19 Nov 2026",
       "model": "gpt-6-luna",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 23,
@@ -7295,7 +8036,7 @@
     },
     {
       "setting": "max",
-      "note": "cost per index task USD 0.15; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 0.15; leaderboard read 19 Nov 2026",
       "model": "gpt-6-luna",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 28,
@@ -7307,7 +8048,7 @@
     },
     {
       "setting": "low",
-      "note": "cost per index task USD 7.19; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 7.19; leaderboard read 19 Nov 2026",
       "model": "gemini-4-carbon",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 54,
@@ -7319,7 +8060,7 @@
     },
     {
       "setting": "medium",
-      "note": "cost per index task USD 6.59; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 6.59; leaderboard read 19 Nov 2026",
       "model": "gemini-4-carbon",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 58,
@@ -7331,7 +8072,7 @@
     },
     {
       "setting": "high",
-      "note": "cost per index task USD 7.76; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 7.76; leaderboard read 19 Nov 2026",
       "model": "gemini-4-carbon",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 60,
@@ -7343,7 +8084,55 @@
     },
     {
       "setting": "low",
-      "note": "cost per index task USD 0.29; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 0.75; leaderboard read 19 Nov 2026",
+      "model": "gemini-4-neon",
+      "benchmark": "AA Intelligence Index v5.0.1",
+      "value": 44,
+      "unit": "pts",
+      "reporter": "Artificial Analysis",
+      "kind": "independent",
+      "source": "aaBoard",
+      "cost_per_task_usd": 0.75
+    },
+    {
+      "setting": "medium",
+      "note": "cost per index task USD 1.9; leaderboard read 19 Nov 2026",
+      "model": "gemini-4-neon",
+      "benchmark": "AA Intelligence Index v5.0.1",
+      "value": 55,
+      "unit": "pts",
+      "reporter": "Artificial Analysis",
+      "kind": "independent",
+      "source": "aaBoard",
+      "cost_per_task_usd": 1.9
+    },
+    {
+      "setting": "high",
+      "note": "cost per index task USD 3.74; leaderboard read 19 Nov 2026",
+      "model": "gemini-4-neon",
+      "benchmark": "AA Intelligence Index v5.0.1",
+      "value": 60,
+      "unit": "pts",
+      "reporter": "Artificial Analysis",
+      "kind": "independent",
+      "source": "aaBoard",
+      "cost_per_task_usd": 3.74
+    },
+    {
+      "setting": "xhigh",
+      "note": "cost per index task USD 6.44; leaderboard read 19 Nov 2026",
+      "model": "gemini-4-neon",
+      "benchmark": "AA Intelligence Index v5.0.1",
+      "value": 61,
+      "unit": "pts",
+      "reporter": "Artificial Analysis",
+      "kind": "independent",
+      "source": "aaBoard",
+      "cost_per_task_usd": 6.44
+    },
+    {
+      "setting": "low",
+      "note": "cost per index task USD 0.29; leaderboard read 19 Nov 2026",
       "model": "gemini-4-hydrogen",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 27,
@@ -7355,7 +8144,7 @@
     },
     {
       "setting": "medium",
-      "note": "cost per index task USD 0.8; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 0.8; leaderboard read 19 Nov 2026",
       "model": "gemini-4-hydrogen",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 41,
@@ -7367,7 +8156,7 @@
     },
     {
       "setting": "high",
-      "note": "cost per index task USD 1.87; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 1.87; leaderboard read 19 Nov 2026",
       "model": "gemini-4-hydrogen",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 51,
@@ -7379,7 +8168,7 @@
     },
     {
       "setting": "xhigh",
-      "note": "cost per index task USD 3.16; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 3.16; leaderboard read 19 Nov 2026",
       "model": "gemini-4-hydrogen",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 54,
@@ -7390,8 +8179,20 @@
       "cost_per_task_usd": 3.16
     },
     {
+      "setting": "medium",
+      "note": "cost per index task USD 4.31; leaderboard read 19 Nov 2026",
+      "model": "gemini-4-argon",
+      "benchmark": "AA Intelligence Index v5.0.1",
+      "value": 48,
+      "unit": "pts",
+      "reporter": "Artificial Analysis",
+      "kind": "independent",
+      "source": "aaBoard",
+      "cost_per_task_usd": 4.31
+    },
+    {
       "setting": "high",
-      "note": "cost per index task USD 9.95; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 4.97; leaderboard read 19 Nov 2026",
       "model": "gemini-4-argon",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 50,
@@ -7399,11 +8200,11 @@
       "reporter": "Artificial Analysis",
       "kind": "independent",
       "source": "aaBoard",
-      "cost_per_task_usd": 9.95
+      "cost_per_task_usd": 4.97
     },
     {
       "setting": "medium",
-      "note": "cost per index task USD 6.26; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 6.26; read 12 Nov; marked deprecated on the leaderboard by 19 Nov",
       "model": "gemini-3-8-flash",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 30,
@@ -7415,7 +8216,7 @@
     },
     {
       "setting": "high",
-      "note": "cost per index task USD 7.77; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 7.77; read 12 Nov; marked deprecated on the leaderboard by 19 Nov",
       "model": "gemini-3-8-flash",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 31,
@@ -7427,7 +8228,7 @@
     },
     {
       "setting": "low",
-      "note": "cost per index task USD 2.92; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 2.92; leaderboard read 19 Nov 2026",
       "model": "grok-4-7",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 31,
@@ -7439,7 +8240,7 @@
     },
     {
       "setting": "high",
-      "note": "cost per index task USD 6.18; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 6.18; leaderboard read 19 Nov 2026",
       "model": "grok-4-7",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 35,
@@ -7451,7 +8252,7 @@
     },
     {
       "setting": "xhigh",
-      "note": "cost per index task USD 7.77; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 7.77; leaderboard read 19 Nov 2026",
       "model": "grok-4-7",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 35,
@@ -7463,7 +8264,7 @@
     },
     {
       "setting": "high",
-      "note": "cost per index task USD 4.56; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 4.56; leaderboard read 19 Nov 2026",
       "model": "muse-wonder",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 41,
@@ -7475,7 +8276,7 @@
     },
     {
       "setting": "max",
-      "note": "cost per index task USD 6.95; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 6.95; leaderboard read 19 Nov 2026",
       "model": "muse-wonder",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 44,
@@ -7487,7 +8288,7 @@
     },
     {
       "setting": "xhigh",
-      "note": "cost per index task USD 0.12; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 0.12; leaderboard read 19 Nov 2026",
       "model": "muse-ember",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 34,
@@ -7499,7 +8300,7 @@
     },
     {
       "setting": "max",
-      "note": "cost per index task USD 0.14; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 0.14; leaderboard read 19 Nov 2026",
       "model": "muse-ember",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 36,
@@ -7511,7 +8312,7 @@
     },
     {
       "setting": "xhigh",
-      "note": "cost per index task USD 2.02; leaderboard read 12 Nov 2026",
+      "note": "cost per index task USD 2.02; leaderboard read 19 Nov 2026",
       "model": "muse-spark-open",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 25,
@@ -7523,7 +8324,7 @@
     },
     {
       "setting": "max",
-      "note": "not priced per token; leaderboard read 12 Nov 2026",
+      "note": "not priced per token; leaderboard read 19 Nov 2026",
       "model": "muse-wonder-full",
       "benchmark": "AA Intelligence Index v5.0.1",
       "value": 50,
@@ -7885,55 +8686,55 @@
       "source": null
     },
     {
+      "setting": "Extra High",
+      "note": "Extra High effort. High scores 63.7 for $6.54 a task against $10.67. Google's Neon card prints the same figure",
+      "model": "gemini-4-neon",
+      "benchmark": "CursorBench 4.1",
+      "value": 65.4,
+      "unit": "pct",
+      "reporter": "Cursor",
+      "kind": "independent",
+      "source": "cursorBoard"
+    },
+    {
       "setting": "High",
-      "note": "High effort, the highest listed. Medium scores 60.1. New on the board since 26 Oct",
+      "note": "High effort, the highest listed. 60.4 on CursorBench 4.0",
       "model": "gemini-4-carbon",
-      "benchmark": "CursorBench 4.0",
-      "value": 60.4,
+      "benchmark": "CursorBench 4.1",
+      "value": 61.5,
       "unit": "pct",
       "reporter": "Cursor",
       "kind": "independent",
       "source": "cursorBoard"
     },
     {
-      "setting": "Max",
-      "note": "Max effort. High scores 56.9 for less than a third of the cost. New on the board since 26 Oct",
-      "model": "claude-fable-5-2",
-      "benchmark": "CursorBench 4.0",
-      "value": 60,
-      "unit": "pct",
-      "reporter": "Cursor",
-      "kind": "independent",
-      "source": "cursorBoard"
-    },
-    {
-      "setting": "Max",
-      "note": "Max effort. Anthropic's table prints the same figure",
-      "model": "claude-opus-5-5",
-      "benchmark": "CursorBench 4.0",
-      "value": 57.8,
-      "unit": "pct",
-      "reporter": "Cursor",
-      "kind": "independent",
-      "source": "cursorBoard"
-    },
-    {
-      "setting": "Max",
-      "note": "Max effort. Anthropic's table prints the same figure",
-      "model": "claude-sonnet-5-5",
-      "benchmark": "CursorBench 4.0",
-      "value": 55.5,
-      "unit": "pct",
-      "reporter": "Cursor",
-      "kind": "independent",
-      "source": "cursorBoard"
-    },
-    {
-      "setting": "High",
-      "note": "High effort, the highest listed. New on the board since 26 Oct",
+      "setting": "Extra High",
+      "note": "Extra High effort, new on the board. High scores 57.3 (54.3 on CursorBench 4.0)",
       "model": "gemini-4-hydrogen",
-      "benchmark": "CursorBench 4.0",
-      "value": 54.3,
+      "benchmark": "CursorBench 4.1",
+      "value": 61.4,
+      "unit": "pct",
+      "reporter": "Cursor",
+      "kind": "independent",
+      "source": "cursorBoard"
+    },
+    {
+      "setting": "Max",
+      "note": "Max effort. 60.0 on CursorBench 4.0",
+      "model": "claude-fable-5-2",
+      "benchmark": "CursorBench 4.1",
+      "value": 61.3,
+      "unit": "pct",
+      "reporter": "Cursor",
+      "kind": "independent",
+      "source": "cursorBoard"
+    },
+    {
+      "setting": "Max",
+      "note": "Max effort. Google's Neon card prints the same figure; 57.8 on CursorBench 4.0",
+      "model": "claude-opus-5-5",
+      "benchmark": "CursorBench 4.1",
+      "value": 58.1,
       "unit": "pct",
       "reporter": "Cursor",
       "kind": "independent",
@@ -7941,10 +8742,10 @@
     },
     {
       "setting": "High",
-      "note": "High effort",
+      "note": "High effort. 52.9 on CursorBench 4.0",
       "model": "gemini-4-argon",
-      "benchmark": "CursorBench 4.0",
-      "value": 52.9,
+      "benchmark": "CursorBench 4.1",
+      "value": 56.5,
       "unit": "pct",
       "reporter": "Cursor",
       "kind": "independent",
@@ -7952,10 +8753,21 @@
     },
     {
       "setting": "Max",
-      "note": "Max effort. Anthropic and SpaceXAI tables print the same figure",
-      "model": "claude-fable-5-1",
-      "benchmark": "CursorBench 4.0",
-      "value": 51.8,
+      "note": "Max effort. 55.5 on CursorBench 4.0",
+      "model": "claude-sonnet-5-5",
+      "benchmark": "CursorBench 4.1",
+      "value": 54.4,
+      "unit": "pct",
+      "reporter": "Cursor",
+      "kind": "independent",
+      "source": "cursorBoard"
+    },
+    {
+      "setting": "Extra High",
+      "note": "Extra High effort. 46.3 on CursorBench 4.0, the figure SpaceXAI's table prints",
+      "model": "grok-4-7",
+      "benchmark": "CursorBench 4.1",
+      "value": 48.6,
       "unit": "pct",
       "reporter": "Cursor",
       "kind": "independent",
@@ -7963,20 +8775,9 @@
     },
     {
       "setting": "Max",
-      "note": "Max effort. On the board 26 Oct; not on it when read 13 Oct",
-      "model": "muse-wonder",
-      "benchmark": "CursorBench 4.0",
-      "value": 50.4,
-      "unit": "pct",
-      "reporter": "Cursor",
-      "kind": "independent",
-      "source": "cursorBoard"
-    },
-    {
-      "setting": "Max",
-      "note": "Max effort",
+      "note": "Max effort. Unchanged from CursorBench 4.0",
       "model": "claude-haiku-5-5",
-      "benchmark": "CursorBench 4.0",
+      "benchmark": "CursorBench 4.1",
       "value": 48.4,
       "unit": "pct",
       "reporter": "Cursor",
@@ -7985,54 +8786,32 @@
     },
     {
       "setting": "Extra High",
-      "note": "Extra High effort. SpaceXAI's table prints the same figure",
-      "model": "grok-4-7",
-      "benchmark": "CursorBench 4.0",
-      "value": 46.3,
-      "unit": "pct",
-      "reporter": "Cursor",
-      "kind": "independent",
-      "source": "cursorBoard"
-    },
-    {
-      "setting": "Max",
-      "note": "Max effort",
-      "model": "gpt-5-6-sol",
-      "benchmark": "CursorBench 4.0",
-      "value": 41.7,
-      "unit": "pct",
-      "reporter": "Cursor",
-      "kind": "independent",
-      "source": "cursorBoard"
-    },
-    {
-      "setting": "Max",
-      "note": "Max effort",
-      "model": "muse-spark-1-3",
-      "benchmark": "CursorBench 4.0",
-      "value": 41.6,
-      "unit": "pct",
-      "reporter": "Cursor",
-      "kind": "independent",
-      "source": "cursorBoard"
-    },
-    {
-      "setting": "Extra High",
-      "note": "Extra High effort. SpaceXAI's table lists 40.4 at High",
+      "note": "Extra High effort. 41.4 on CursorBench 4.0",
       "model": "grok-4-6",
-      "benchmark": "CursorBench 4.0",
-      "value": 41.4,
+      "benchmark": "CursorBench 4.1",
+      "value": 44.3,
       "unit": "pct",
       "reporter": "Cursor",
       "kind": "independent",
       "source": "cursorBoard"
     },
     {
-      "setting": null,
-      "note": "No effort setting listed",
-      "model": "cursor-composer-2-5",
-      "benchmark": "CursorBench 4.0",
-      "value": 27.7,
+      "setting": "Max",
+      "note": "Max effort. 41.6 on CursorBench 4.0",
+      "model": "muse-spark-1-3",
+      "benchmark": "CursorBench 4.1",
+      "value": 41.9,
+      "unit": "pct",
+      "reporter": "Cursor",
+      "kind": "independent",
+      "source": "cursorBoard"
+    },
+    {
+      "setting": "Max",
+      "note": "Max effort. 41.7 on CursorBench 4.0",
+      "model": "gpt-5-6-sol",
+      "benchmark": "CursorBench 4.1",
+      "value": 40.9,
       "unit": "pct",
       "reporter": "Cursor",
       "kind": "independent",
@@ -8201,6 +8980,27 @@
       "retrieved_directly": true
     },
     {
+      "id": "googleNeon",
+      "title": "Google · Introducing Gemini 4 Neon, 18 Nov 2026",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+      "type": "lab",
+      "retrieved_directly": true
+    },
+    {
+      "id": "googleNeonCard",
+      "title": "Google DeepMind · Gemini 4 Neon model card, 18 Nov 2026",
+      "url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+      "type": "lab",
+      "retrieved_directly": true
+    },
+    {
+      "id": "googleNeonMethod",
+      "title": "Google DeepMind · Gemini 4 Neon evaluation methodology (PDF)",
+      "url": "https://deepmind.google/models/evals-methodology/gemini-4-neon/",
+      "type": "lab",
+      "retrieved_directly": true
+    },
+    {
       "id": "cursor",
       "title": "Cursor · Grok 4.7 page",
       "url": "https://cursor.com/grok",
@@ -8209,7 +9009,7 @@
     },
     {
       "id": "cursorBoard",
-      "title": "Cursor · CursorBench 4.0 public board",
+      "title": "Cursor · CursorBench 4.1 public board (read 19 Nov 2026)",
       "url": "https://cursor.com/cursorbench",
       "type": "independent",
       "retrieved_directly": true
@@ -8243,6 +9043,13 @@
       "retrieved_directly": true
     },
     {
+      "id": "oai62",
+      "title": "OpenAI · Introducing GPT-6.2 Astra and Sol, 17 Nov 2026 (text read in a browser, 19 Nov; chart values not transcribed)",
+      "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+      "type": "lab",
+      "retrieved_directly": true
+    },
+    {
       "id": "metaCard",
       "title": "Meta · Muse Wonder model card (PDF)",
       "url": "https://research.meta.ai/static/muse-wonder-model-card",
@@ -8272,8 +9079,22 @@
     },
     {
       "id": "aaBoard",
-      "title": "Artificial Analysis · model leaderboard (Intelligence Index v5.0.1 when read 12 Nov 2026)",
+      "title": "Artificial Analysis · model leaderboard (Intelligence Index v5.0.1 when read 19 Nov 2026)",
       "url": "https://artificialanalysis.ai/leaderboards/models",
+      "type": "independent",
+      "retrieved_directly": true
+    },
+    {
+      "id": "aaGpt62",
+      "title": "Artificial Analysis · GPT-6.2 Astra and GPT-6.2 Sol article, 17 Nov 2026",
+      "url": "https://artificialanalysis.ai/articles/openai-has-the-2-model-in-the-intelligence-index-with-the-release-of-gpt-6-2-astra-and-gpt-6-2-sol",
+      "type": "independent",
+      "retrieved_directly": true
+    },
+    {
+      "id": "aaNeon",
+      "title": "Artificial Analysis · Gemini 4 Neon article, 18 Nov 2026",
+      "url": "https://artificialanalysis.ai/articles/gemini-4-neon-intelligence-gain",
       "type": "independent",
       "retrieved_directly": true
     },

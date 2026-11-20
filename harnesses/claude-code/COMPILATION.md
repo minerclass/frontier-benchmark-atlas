@@ -171,6 +171,66 @@ Artificial Analysis replaced Intelligence Index v4.3 with v5 on 27 October. The 
 
 Older launch pages were not re-read. The Carbon announcement's chart images and Hydrogen's GIF charts were not transcribed; the cards' text tables were used instead. No benchmark was executed.
 
+## Revision 5 (19 November 2026)
+
+Written on: surface-arm · claude-code · 2026-11-19
+
+| Field | Value |
+| --- | --- |
+| Harness | Claude Code, desktop app (Code tab) |
+| Model | `claude-opus-5-5` |
+| Computer | surface-arm (`MSURFACE32ARM64`), clone of `main` at `9898bf2` |
+| Request | Micah: "update the model atlas to include ChatGPT sol 6.2, astra 6.2 and gemini neon" |
+| Checked | The three launches; Google DeepMind's Neon model card and methodology PDF; OpenAI's GPT-6.2 post; the Artificial Analysis leaderboard and its GPT-6.2 and Neon articles; the CursorBench board |
+
+### New releases in scope
+
+| Model | Lab | Date | Access and price | Source read |
+| --- | --- | --- | --- | --- |
+| GPT-6.2 Astra | OpenAI | 17 Nov | API, ChatGPT Work and Codex (Plus, Pro, Enterprise, Edu) · $8 / $40, cached input $0.40 | OpenAI post, text only, in Chrome (direct fetch returns HTTP 403); OpenAI Developer Community announcement |
+| GPT-6.2 Sol | OpenAI | 17 Nov | Same channels · $2 / $10, unchanged from GPT-6.1 Sol | Same |
+| Gemini 4 Neon | Google | 18 Nov | Gemini API paid tier, Gemini for business, Gemini app and Antigravity for AI Pro and Ultra · $3 / $15 | Announcement, model card, methodology PDF |
+
+"ChatGPT Sol 6.2" and "Astra 6.2" in the request are OpenAI's GPT-6.2 Sol and GPT-6.2 Astra. "Gemini Neon" is Gemini 4 Neon, adapted from Gemini 4 Carbon. Google places it between Carbon and Hydrogen.
+
+### New launch table
+
+| Table | Rows | Publisher leads | Notes |
+| --- | --- | --- | --- |
+| Gemini 4 Neon (model card) | 19 | 16 of 19 | Rivals: Claude Opus 5.5 and GPT-6.2 Sol, released the day before. Neon trails on Terminal-Bench 4.1 (Opus 65.8), FrontierCode 2.0 (Opus 47.3) and Chartography (Sol 75.1). SWE-sweep appears twice, in each lab's own agent and in a shared mini-SWE harness. The Terminal-Bench row is 4.1, cheating-adjusted, so it stays out of the Terminal-Bench 4.0 chart. |
+
+Eight of the ten tables now lead most contested rows; the lede and first finding say so.
+
+OpenAI's GPT-6.2 post shows its results only as charts. In Chrome the chart areas rendered blank, and the page has no HTML tables, so no chart values were transcribed (the same limit as the GPT-6.1 Sol and Terra posts). The text states few absolute figures: AA-3D Elo of 1,318 for Astra, 1,271 for Fable 5.2 and 1,259 for Sol, and 62.5% on AA-AnalystAgent for Astra. Its relative claims (Agents' Last Exam +5.2 points over GPT-6 Astra; Terminal-Bench-Science +9 points over GPT-6 Astra; GDPval v2 +6.2 for Astra and +5.3 for Sol) are not converted into derived figures. A footnote confirms Anthropic's 74.6% for Fable 5.2 on Terminal-Bench-Science, which matches the Fable 5.2 table already here. GPT-6.2 Astra and Sol therefore enter through Artificial Analysis's runs and Google's Neon table.
+
+### Independent index
+
+Re-read on 19 November (still Intelligence Index v5.0.1). New: GPT-6.2 Astra 62 (max, $4.00 per task), Gemini 4 Neon 61 (xhigh, $6.44) and GPT-6.2 Sol 57 (max, $1.01). Fable 5.2 still leads at 65. Every index score and cost stored on 12 November was unchanged, except that Gemini 4 Argon (high) fell from $9.95 to $4.97 per task, and Argon now also lists a medium effort (48, $4.31). Output speeds moved for most models, for example Carbon from 76 to 49 and Hydrogen from 198 to 167 tokens per second.
+
+GPT-6 Astra, GPT-6.1 Sol and Gemini 3.8 Flash are now marked deprecated on the leaderboard and have no current records. Unlike Fable 5.1 and Muse Spark 1.3 in revision 4, they already had v5 scores, so they keep their 12 November index scores, ladders and speeds. The page tags them in the index tooltips and the table view, and the export notes the read date on each value.
+
+Artificial Analysis also measured Terminal-Bench 4.0: GPT-6.2 Astra 64.1% (max), GPT-6.2 Sol 60.1% (max) and Gemini 4 Neon 63.6% (xhigh). None of the three labs published a 4.0 figure, so the claims-versus-runs chart has no row for them; these runs are recorded here only.
+
+### CursorBench moved to 4.1
+
+Cursor changed its board to CursorBench 4.1 on 18 November (modified instruction-following problems, longer agent time limit) and reran the models. The chart now uses 4.1 at each model's highest listed effort: Neon 65.4 (Extra High), Carbon 61.5, Hydrogen 61.4 (Extra High, a new effort level), Fable 5.2 61.3, Opus 5.5 58.1, Argon 56.5, Sonnet 5.5 54.4, Grok 4.7 48.6, Haiku 5.5 48.4, Grok 4.6 44.3, Muse Spark 1.3 41.9 and GPT-5.6 Sol 40.9. Claude Fable 5.1, Muse Wonder and Composer 2.5 are not on the 4.1 board, and no GPT-6 or GPT-6.2 model appears on it, so those bars are gone. Each tooltip gives the model's 4.0 figure. The CursorBench 4.0 rows in SpaceXAI's and Anthropic's launch tables are unchanged.
+
+### Other changes
+
+- **Timeline:** adds the GPT-6.2 pair (one mark) and Neon, and runs to 28 November. GPT-6 Luna (22 September), already in the table view, was missing from the timeline; it is now on it. With Luna counted, the lede's count of releases since 1 September is nineteen, excluding Mythos 5.1, Mythos 5.2 and Wonder Full as variants. Revision 4's "fifteen" left Luna out.
+- **Disagreements:** Opus 5.5 on Terminal-Bench-Science now shows Google's three tables giving two figures (63.3 in Argon's and Neon's, 59.0 in Carbon's). The AutomationBench case notes that the Neon table repeats Carbon's 42.5.
+- **Findings:** the index finding now covers GPT-6.2 Astra at 62 and Neon at 61. The OpenAI finding notes that GPT-6.2 Sol matches GPT-6 Astra's 57 at about a sixth of the cost per task ($1.01 against $6.24).
+- **Page code:** the default launch-table tab is Neon. The scatter's label column now includes both Sol models, whose top points would otherwise sit on each other's labels. The CursorBench scale runs to 70%. The index tooltip and the table can mark a 12 November value.
+- **Export:** `export.js` adds ids for the three models, labels CursorBench as 4.1, and gives each index value its read date.
+
+### Checks
+
+`node export.js index.html data.json` gives 30 models, 774 scores and 51 sources, and `python tools/validate.py` passes. Compared with revision 4's export, the only removed scores are the fourteen CursorBench 4.0 rows that 4.1 replaces. In the desktop app's browser at 1024, 1400 and 375 px: no console errors, no page-level horizontal scroll at 375 px, and a script found no overlapping or clipped labels in the timeline, ladder, scatter, Terminal-Bench, CursorBench or cost charts, and no scatter label sitting on a data point.
+
+### Not checked
+
+OpenAI's GPT-6.2 system card and Vals AI's model pages were not read. The Neon announcement's charts were not transcribed; the card's text table was used. Older launch pages were not re-read. No benchmark was executed.
+
 ## Updating for a new release
 
 1. Add the model to `M`, `REF`, `EVENTS` and, when published, `INDEX`/`LADDERS`/`SPEED` in the page's data block. A card that compares only against models outside the atlas goes in its own block, as `OPEN` does for Muse Spark Open.
