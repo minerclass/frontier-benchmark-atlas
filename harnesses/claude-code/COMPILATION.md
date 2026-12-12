@@ -231,6 +231,65 @@ Cursor changed its board to CursorBench 4.1 on 18 November (modified instruction
 
 OpenAI's GPT-6.2 system card and Vals AI's model pages were not read. The Neon announcement's charts were not transcribed; the card's text table was used. Older launch pages were not re-read. No benchmark was executed.
 
+## Revision 6 (12 December 2026)
+
+Written on: cloud · claude-code · 2026-12-12
+
+| Field | Value |
+| --- | --- |
+| Harness | Claude Code, cloud session started from Claude Duet |
+| Computer | cloud container, clone of `main` at `f1571a8` |
+| Request | Micah: "Time to update the Atlas with new model releases" |
+| Checked | Each covered lab's own news pages for releases after 19 November; OpenAI's GPT-6.3 Astra post and Developer Community announcement; Meta's Muse Ember 1.1 post; the Artificial Analysis leaderboard (per-effort rows) and its GPT-6.3 Astra and Muse Ember 1.1 model pages |
+
+### New releases in scope
+
+| Model | Lab | Date | Access and price | Source read |
+| --- | --- | --- | --- | --- |
+| Muse Ember 1.1 | Meta | 8 Dec | Meta Model API, Muse Code and partners · free until 15 December, then $0.07 / $0.35, cached input $0.002 · 1M context | Meta post; SiliconANGLE report |
+| GPT-6.3 Astra | OpenAI | 11 Dec | API (`gpt-6.3-astra`), ChatGPT and Codex · $8 / $40, cached input $0.40 | OpenAI post; OpenAI Developer Community announcement; OfficeChai reproduction |
+
+Anthropic's newsroom shows no model after Claude Fable 5.2 (9 November). Google released no new text model in the families covered here; Gemini 4 Live (audio) and an image model are out of scope. SpaceXAI has not released Grok 4.8. Left out as limited or narrow releases: GPT-6.2 Cyber (1 December, limited access) and Astra for Law 6.2. Labs outside the atlas (StepFun, Amazon, Zhipu, MiniMax, Alibaba, Moonshot, Tencent, Microsoft) were not added.
+
+### New launch tables
+
+| Table | Rows | Publisher leads | Notes |
+| --- | --- | --- | --- |
+| GPT-6.3 Astra (OpenAI post) | 9 | 7 of 9 | Rivals: Claude Opus 5.5, Claude Fable 5.2 and Gemini 4 Neon. Effort level not stated; the printed costs per task match each model's top effort on the leaderboard. Astra trails Fable 5.2 on the Intelligence Index (64.0 vs 64.8) and FrontierCode-AA 2.0 (48.4 vs 48.8). Data Science is internal. Cost rows and the persistent-mode results (no rivals) are in the note, not rows. |
+| Muse Ember 1.1 (Meta post) | 13 | 12 of 13 | Rivals: Claude Haiku 5.5 and GPT-6 Luna, plus the first Ember as Meta's own column. All at max effort except Haiku at high on the two Arena rows. Trails only on FrontierCode 2.0.1-AA (Haiku 34.9). Terminal-Bench 4.1 run in mini-swe-agent. |
+
+Ten of the twelve tables now lead most contested rows; the lede and first finding say so.
+
+### Independent index moved to v5.0.2
+
+Artificial Analysis published Intelligence Index v5.0.2 on 8 December. It replaces Terminal-Bench 4.0 with 4.1 and keeps nine evaluations. Read 12 December with each model row expanded to its per-effort scores. New: GPT-6.3 Astra 64 at max ($6.13 per task; persistent mode 63 at $18.53) and Muse Ember 1.1 41 at max ($0.0773). Fable 5.2 still leads at 65, unchanged. Index changes against 19 November: Neon 61 to 62, Haiku 5.5 36 to 37, Argon 50 to 51, Opus 5.5 at xhigh 57 to 58, GPT-6.2 Sol at medium 53 to 52, Sonnet 5.5 at high 42 to 41, GPT-6.1 Terra non-reasoning 31 to 30 and high 42 to 43. Costs per task rose for several models: Haiku 5.5 at max $0.41 to $1.87, Grok 4.7 at xhigh $7.77 to $12.43, Argon at high $4.97 to $7.06 and at medium $4.31 to $8.63, GPT-6 Luna at max $0.15 to $0.20. Muse Spark Open fell from $2.02 to $1.77.
+
+GPT-6.2 Astra and the first Muse Ember are no longer listed as current. They keep their 19 November v5.0.1 scores and ladders, tagged "19 Nov" in the tooltips and table, and the export labels those values v5.0.1. GPT-6 Astra, GPT-6.1 Sol and Gemini 3.8 Flash keep their 12 November v5.0.1 values as before.
+
+The leaderboard now shows time per task instead of output speed. The tokens-per-second column keeps the 19 November reads; GPT-6.3 Astra (60) and Muse Ember 1.1 (256) come from their model pages, read 12 December.
+
+### Disagreements recorded
+
+- **Gemini 4 Neon, Terminal-Bench 4.1:** Google's card 65.2 (AA run in Antigravity CLI); OpenAI's GPT-6.3 Astra table 61.2. New case.
+- **Coding Agent Index-AA in Meta's two Ember posts:** the first Ember 46 then 40, Haiku 5.5 37 then 30, Luna 31 then 26. New case. Neither post says whether the index version changed.
+- **Personal Superintelligence Index:** Meta's December post prints 46.7 for the first Ember and 37.8 for Luna, against 46.8 and 37.0 in November. Recorded in the Ember 1.1 table note.
+- **Haiku 5.5 cost per index task:** Meta's December cost chart places Haiku's top point at $0.411; the leaderboard on 12 December gives $1.87 (it gave $0.41 on 19 November). Recorded in the table note.
+
+### Other changes
+
+- **Timeline:** adds Ember 1.1 and GPT-6.3 Astra and runs to 21 December, with the snapshot line at 12 December. The lede counts twenty-one releases since 1 September, on the same rule as revision 5.
+- **OSWorld:** adds Ember 1.1's 2.1 partial (75.7) and binary (39.1) scores. Meta's December figures for Ember, Haiku and Luna match its November ones.
+- **Page code:** the default launch-table tab is GPT-6.3 Astra. The cost scatter's axis starts at $0.004 so GPT-6 Luna's low-effort point ($0.0056) stays on the chart. The table view's date tag reads each entry's own read date.
+- **Export:** `export.js` adds ids for the two models, labels each index value with its version (v5.0.2, or v5.0.1 for the five older reads) and records the harness as running in the cloud.
+
+### Checks
+
+`node export.js index.html data.json` gives 32 models, 870 scores and 58 sources, and `python tools/validate.py` passes. Compared with revision 5's export, the only removed scores are 57 v5.0.1 index values that v5.0.2 values replace. Only this harness exports `frontier-atlas/0.1`, so validate.py reports no cross-harness disagreements. The page script passes a syntax check, and the table lead counts above were computed from the page's own scoring code.
+
+### Not checked
+
+The page was not opened in a browser for this revision: no headless browser was available in the session, so layout and console errors were not checked at phone or desktop widths. The CursorBench board was not re-read; a fetch returned an older stored copy. Google's API changelog was also returned as an older copy, so reports that Gemini 4 Argon was deprecated on 1 December and that Carbon's and Argon's prices rose rest on secondary sources only and are not in the data. Reports that Cursor was renamed Grok Build, and that GPT-5.6 Sol's promotional price ended, are likewise secondary only and not in the data. No benchmark was executed.
+
 ## Updating for a new release
 
 1. Add the model to `M`, `REF`, `EVENTS` and, when published, `INDEX`/`LADDERS`/`SPEED` in the page's data block. A card that compares only against models outside the atlas goes in its own block, as `OPEN` does for Muse Spark Open.

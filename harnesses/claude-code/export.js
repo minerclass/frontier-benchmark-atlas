@@ -14,7 +14,7 @@ const ID = {opus55:"claude-opus-5-5",sonnet55:"claude-sonnet-5-5",haiku55:"claud
   astra:"gpt-6-astra",sol61:"gpt-6-1-sol",luna:"gpt-6-luna",astra61:"gpt-6-1-astra",gpt56sol:"gpt-5-6-sol",argon:"gemini-4-argon",flash38:"gemini-3-8-flash",
   grok47:"grok-4-7",grok46:"grok-4-6",composer25:"cursor-composer-2-5",wonderfull:"muse-wonder-full",wonder:"muse-wonder",spark13:"muse-spark-1-3",sparkopen:"muse-spark-open",
   fable52:"claude-fable-5-2",mythos52:"claude-mythos-5-2",terra:"gpt-6-1-terra",carbon:"gemini-4-carbon",hydrogen:"gemini-4-hydrogen",ember:"muse-ember",
-  astra62:"gpt-6-2-astra",sol62:"gpt-6-2-sol",neon:"gemini-4-neon"};
+  astra62:"gpt-6-2-astra",sol62:"gpt-6-2-sol",neon:"gemini-4-neon",astra63:"gpt-6-3-astra",ember11:"muse-ember-1-1"};
 const missing = Object.keys(M).filter(k=>!ID[k]); if (missing.length) throw new Error("No export id for: "+missing.join(", "));
 const LABNAME = {anthropic:"Anthropic",openai:"OpenAI",google:"Google",xai:"SpaceXAI (xAI) + Cursor",meta:"Meta"};
 const refBy = Object.fromEntries(REF.map(r=>[r.m,r]));
@@ -41,18 +41,20 @@ for (const [b,unit,v,rn,rv,aa] of OPEN.rows) {
   if (aa!=null && b!=="AA Intelligence Index") add({model:ID[OPEN.model], benchmark:b, value:aa, unit, reporter:"Artificial Analysis", kind:"independent", setting:OPEN.setting, source:"aaBoard", note:"AA leaderboard data, read 26 Oct 2026, rounded to one decimal"});
 }
 add({model:ID[OPEN.model], benchmark:"Terminal-Bench 4.0", value:OPEN.tb4aa, unit:"pct", reporter:"Artificial Analysis", kind:"independent", setting:OPEN.setting, source:"aaBoard", note:"AA leaderboard data, read 26 Oct 2026; Meta's card reports Terminal-Bench 2.1 instead"});
-// models marked deprecated after 12 Nov keep their 12 Nov values; the rest were read 19 Nov
-const readOn = m => { const i = INDEX.find(d=>d.m===m); return i && i.note ? i.note : "leaderboard read 19 Nov 2026"; };
+// models no longer listed as current keep their earlier v5.0.1 values (12 or 19 Nov); the rest are v5.0.2, read 12 Dec
+const idxOf = m => INDEX.find(d=>d.m===m) || {};
+const readOn = m => idxOf(m).note || "Index v5.0.2, leaderboard read 12 Dec 2026";
+const verOf = m => idxOf(m).ver || "5.0.2";
 for (const [m,ladder] of Object.entries(LADDERS)) for (const [e,v,c] of ladder)
-  add({model:ID[m], benchmark:"AA Intelligence Index v5.0.1", value:v, unit:"pts", reporter:"Artificial Analysis", kind:"independent", setting:e, source:"aaBoard", note:`cost per index task USD ${c}; ${readOn(m)}`, cost_per_task_usd:c});
-add({model:ID.wonderfull, benchmark:"AA Intelligence Index v5.0.1", value:INDEX.find(d=>d.m==="wonderfull").v, unit:"pts", reporter:"Artificial Analysis", kind:"independent", setting:"max", source:"aaBoard", note:"not priced per token; leaderboard read 19 Nov 2026"});
+  add({model:ID[m], benchmark:`AA Intelligence Index v${verOf(m)}`, value:v, unit:"pts", reporter:"Artificial Analysis", kind:"independent", setting:e, source:"aaBoard", note:`cost per index task USD ${c}; ${readOn(m)}`, cost_per_task_usd:c});
+add({model:ID.wonderfull, benchmark:"AA Intelligence Index v5.0.2", value:INDEX.find(d=>d.m==="wonderfull").v, unit:"pts", reporter:"Artificial Analysis", kind:"independent", setting:"max", source:"aaBoard", note:"not priced per token; leaderboard read 12 Dec 2026"});
 for (const r of OSW) for (const [variant,[v,n]] of Object.entries(r.c))
   add({model:ID[r.m], benchmark:`OSWorld ${variant}`, value:v, unit:"pct", reporter:n.split(/[,;]/)[0], kind:"variant-map", source:null, note:n});
 for (const d of CURSOR) add({model:ID[d.m], benchmark:"CursorBench 4.1", value:d.v, unit:"pct", reporter:"Cursor", kind:"independent", setting:d.e||null, source:"cursorBoard", note:d.n});
 for (const d of AGENTS) add({model:ID[d.m], benchmark:"AA Coding Agents Index", value:d.v, unit:"pts", reporter:"Artificial Analysis", kind:"independent", setting:d.l, source:"aaMuse", note:"model plus agent harness"});
 const sources = Object.entries(SRC).map(([id,s])=>({id, title:s.t, url:s.u, type:{lab:"lab",ind:"independent",sec:"secondary"}[s.k], retrieved_directly: !/not retrievable/.test(s.t) && s.k!=="sec" ? true : s.k==="sec" ? "secondary report" : false}));
 const out = {schema:"frontier-atlas/0.1",
-  harness:{id:"claude-code", name:"Claude Code (desktop app)", model:"claude-opus-5-5", computer:"surface-arm", compiled:"2026-11-19", revision:5, first_compiled:"2026-10-13", first_computer:"surface-arm"},
+  harness:{id:"claude-code", name:"Claude Code", model:"claude-opus-5-5", computer:"cloud", compiled:"2026-12-12", revision:6, first_compiled:"2026-10-13", first_computer:"surface-arm"},
   models, scores, sources};
 fs.writeFileSync(outPath, JSON.stringify(out, null, 2));
 console.log(`models ${models.length} · scores ${scores.length} · sources ${sources.length}`);
