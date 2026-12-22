@@ -7,8 +7,8 @@ const start = script.indexOf("const SRC = {");
 const end = script.indexOf("/* ---------- state + helpers");
 const block = script.slice(start, end);
 const d3 = new Proxy({ max:(a,f)=>Math.max(...a.map(f||(x=>x))) }, { get:(t,k)=>k in t ? t[k] : k });
-const ctx = new Function("d3", block + "; return {SRC,LABS,M,TABLES,OPEN,INDEX,LADDERS,RETIRED,GAINS,TB4,CASES,OSW,CURSOR,AGENTS,REF};")(d3);
-const {SRC,LABS,M,TABLES,OPEN,INDEX,LADDERS,RETIRED,GAINS,TB4,OSW,CURSOR,AGENTS,REF} = ctx;
+const ctx = new Function("d3", block + "; return {SRC,LABS,M,TABLES,OPEN,INDEX,LADDERS,GAINS,TB4,CASES,OSW,CURSOR,AGENTS,REF};")(d3);
+const {SRC,LABS,M,TABLES,OPEN,INDEX,LADDERS,GAINS,TB4,OSW,CURSOR,AGENTS,REF} = ctx;
 
 const ID = {opus55:"claude-opus-5-5",sonnet55:"claude-sonnet-5-5",haiku55:"claude-haiku-5-5",fable51:"claude-fable-5-1",mythos51:"claude-mythos-5-1",opus5:"claude-opus-5",fable5:"claude-fable-5",
   astra:"gpt-6-astra",sol61:"gpt-6-1-sol",luna:"gpt-6-luna",astra61:"gpt-6-1-astra",gpt56sol:"gpt-5-6-sol",argon:"gemini-4-argon",flash38:"gemini-3-8-flash",
@@ -42,11 +42,10 @@ for (const [b,unit,v,rn,rv,aa] of OPEN.rows) {
   if (aa!=null && b!=="AA Intelligence Index") add({model:ID[OPEN.model], benchmark:b, value:aa, unit, reporter:"Artificial Analysis", kind:"independent", setting:OPEN.setting, source:"aaBoard", note:"AA leaderboard data, read 26 Oct 2026, rounded to one decimal"});
 }
 add({model:ID[OPEN.model], benchmark:"Terminal-Bench 4.0", value:OPEN.tb4aa, unit:"pct", reporter:"Artificial Analysis", kind:"independent", setting:OPEN.setting, source:"aaBoard", note:"AA leaderboard data, read 26 Oct 2026; Meta's card reports Terminal-Bench 2.1 instead"});
-// v5.1, read 22 Dec; models the leaderboard lists without a v5.1 score keep their last v5.0.x read under that version's name
+// v5.1, read 22 Dec; v5.0.x reads are in archive/2026-12-12/data.json
 const addLadder = (m, ladder, ver, readOn) => { for (const [e,v,c] of ladder)
   add({model:ID[m], benchmark:`AA Intelligence Index v${ver}`, value:v, unit:"pts", reporter:"Artificial Analysis", kind:"independent", setting:e, source:"aaBoard", note:`cost per index task USD ${c}; ${readOn}`, cost_per_task_usd:c}); };
 for (const [m,ladder] of Object.entries(LADDERS)) addLadder(m, ladder, "5.1", "Index v5.1, leaderboard read 22 Dec 2026");
-for (const r of RETIRED) addLadder(r.m, r.ladder, r.ver, r.note);
 add({model:ID.wonderfull, benchmark:"AA Intelligence Index v5.1", value:INDEX.find(d=>d.m==="wonderfull").v, unit:"pts", reporter:"Artificial Analysis", kind:"independent", setting:"max", source:"aaBoard", note:"not priced per token; leaderboard read 22 Dec 2026"});
 // independent runs beside Anthropic's Opus 5.6 claims; the claims themselves come from the launch table
 for (const [b,unit,,a6,,a5] of GAINS) for (const [m,v] of [["opus56",a6],["opus55",a5]])

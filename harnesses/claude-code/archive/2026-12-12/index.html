@@ -1,0 +1,1665 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Archived 12 December 2026 · Frontier Benchmark Atlas</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: drafting sheets on a faint engineering grid. Hero = claims (lab tables) beside measurement (independent ladder); each later section is one "sheet" with a title block. */
+:root{
+  --paper:#edf1f5; --sheet:#fbfcfd; --ink:#122033; --ink-2:#44526a; --muted:#66748a;
+  --rule:#d3dbe5; --grid:#e2e8ef; --hatch:#b3bfcd; --wash:#e8edf3;
+  --lab-anthropic:#e34948; --lab-openai:#1baf7a; --lab-google:#2a78d6; --lab-xai:#eda100; --lab-meta:#a8329a;
+  --indep:#122033; --seq:#2a5d9f;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0c1219; --sheet:#131b26; --ink:#e6ecf3; --ink-2:#a9b5c4; --muted:#8592a5;
+    --rule:#263244; --grid:#172030; --hatch:#3c4c62; --wash:#1a2431;
+    --lab-anthropic:#cb4644; --lab-openai:#199e70; --lab-google:#3987e5; --lab-xai:#b98a00; --lab-meta:#c04fb0;
+    --indep:#e6ecf3; --seq:#6da7ec; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0c1219; --sheet:#131b26; --ink:#e6ecf3; --ink-2:#a9b5c4; --muted:#8592a5;
+  --rule:#263244; --grid:#172030; --hatch:#3c4c62; --wash:#1a2431;
+  --lab-anthropic:#cb4644; --lab-openai:#199e70; --lab-google:#3987e5; --lab-xai:#b98a00; --lab-meta:#c04fb0;
+  --indep:#e6ecf3; --seq:#6da7ec; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background-color:var(--paper); color:var(--ink);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+  font-family:var(--f-body); font-size:16.5px; line-height:1.6;
+}
+a{color:inherit; text-decoration-color:var(--muted); text-underline-offset:2px}
+a:hover{text-decoration-color:var(--ink)}
+:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
+.wrap{max-width:1200px; margin:0 auto; padding-inline:clamp(16px,3.5vw,40px); padding-block:0 64px}
+.mono{font-family:var(--f-mono)}
+.eyebrow{font-family:var(--f-mono); font-size:.74rem; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-2)}
+h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0; color:var(--ink)}
+h1{font-size:clamp(2.5rem,7vw,5.2rem); font-weight:800; font-stretch:118%; line-height:.95; letter-spacing:-.015em}
+h2{font-size:clamp(1.45rem,3vw,2.05rem); font-weight:750; font-stretch:110%; line-height:1.1}
+h3{font-size:1.08rem; font-weight:700; font-stretch:104%; line-height:1.25}
+p{margin:0}
+.lede{font-size:clamp(1.05rem,1.8vw,1.22rem); max-width:64ch; color:var(--ink-2)}
+.sub{color:var(--ink-2); max-width:70ch; font-size:1rem}
+.small{font-size:.88rem; color:var(--ink-2)}
+
+/* masthead */
+.mast{display:grid; gap:18px; padding-block:clamp(28px,5vw,56px) 22px}
+.mast .rowline{display:flex; flex-wrap:wrap; gap:8px 18px; align-items:baseline; justify-content:space-between}
+.stamp{font-family:var(--f-mono); font-size:.74rem; color:var(--ink-2); border:1px solid var(--rule); padding:4px 8px; background:var(--sheet)}
+
+/* filter bar */
+.bar{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background:color-mix(in srgb,var(--paper) 92%,transparent); backdrop-filter:blur(6px); border-block:1px solid var(--rule); margin-bottom:22px}
+.bar .in{max-width:1200px; margin:0 auto; padding-inline:clamp(16px,3.5vw,40px); padding-block:8px; display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center}
+.bar .lbl{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.chips{display:flex; flex-wrap:wrap; gap:6px}
+.chip{font-family:var(--f-display); font-size:.86rem; font-weight:600; display:inline-flex; align-items:center; gap:6px; border:1px solid var(--rule); background:var(--sheet); color:var(--ink); padding:4px 10px 4px 8px; border-radius:999px; cursor:pointer}
+.chip[aria-pressed="false"]{color:var(--muted); background:transparent; border-style:dashed}
+.chip[aria-pressed="false"] svg{opacity:.35}
+.chip:hover{border-color:var(--ink-2)}
+.trace{margin-left:auto; display:flex; align-items:center; gap:8px; font-size:.85rem; color:var(--ink-2); font-family:var(--f-display)}
+.trace b{color:var(--ink)}
+.btn{font-family:var(--f-display); font-weight:600; font-size:.84rem; border:1px solid var(--rule); background:var(--sheet); color:var(--ink); padding:4px 10px; border-radius:3px; cursor:pointer}
+.btn:hover{border-color:var(--ink-2)}
+.btn[aria-pressed="true"],.btn[aria-selected="true"]{background:var(--ink); color:var(--sheet); border-color:var(--ink)}
+svg.g{width:12px; height:12px; flex:none; vertical-align:-1px}
+
+/* sheets */
+.sheet{background:var(--sheet); border:1px solid var(--rule); padding:clamp(18px,3vw,32px); position:relative; display:grid; gap:18px; min-width:0}
+.sheet + .sheet{margin-top:22px}
+.tblock{display:flex; flex-wrap:wrap; gap:6px 24px; justify-content:space-between; align-items:flex-start}
+.tblock .meta{font-family:var(--f-mono); font-size:.72rem; color:var(--muted); text-align:right; line-height:1.5; border-left:1px solid var(--rule); padding-left:10px}
+.tblock > div:first-child{display:grid; gap:8px; min-width:0; flex:1 1 420px}
+.corner::before,.corner::after{content:""; position:absolute; width:10px; height:10px; border-color:var(--ink-2); border-style:solid; opacity:.55}
+.corner::before{top:-1px; left:-1px; border-width:2px 0 0 2px}
+.corner::after{bottom:-1px; right:-1px; border-width:0 2px 2px 0}
+
+/* hero */
+.hero{display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:22px}
+@media (max-width:900px){.hero{grid-template-columns:1fr}}
+.hrows{display:grid; gap:4px}
+.hrow{all:unset; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 14px; padding:10px 8px; border-top:1px solid var(--rule); cursor:pointer; align-items:center}
+.hrow:last-child{border-bottom:1px solid var(--rule)}
+.hrow:hover{background:var(--wash)}
+.hrow:focus-visible{outline:2px solid var(--ink); outline-offset:-2px}
+.hlab{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; font-family:var(--f-display)}
+.hlab b{font-weight:700; font-size:1rem}
+.hlab span{font-size:.84rem; color:var(--ink-2)}
+.hcells{grid-column:1; min-width:0}
+.hcells svg{display:block; width:100%; height:auto; max-width:440px}
+.hfrac{grid-column:2; grid-row:1 / span 2; text-align:right; font-family:var(--f-display); line-height:1}
+.hfrac .big{font-size:2.1rem; font-weight:800; font-stretch:112%}
+.hfrac .of{font-size:1.05rem; color:var(--ink-2); font-weight:600}
+.hfrac small{display:block; font-family:var(--f-mono); font-size:.66rem; color:var(--muted); margin-top:4px; letter-spacing:.04em}
+.key{display:flex; flex-wrap:wrap; gap:6px 16px; font-family:var(--f-display); font-size:.82rem; color:var(--ink-2); align-items:center}
+.key span{display:inline-flex; align-items:center; gap:6px}
+.cell{transform-box:fill-box; transform-origin:center}
+@media (prefers-reduced-motion: no-preference){
+  .cell{animation:pop .5s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes pop{from{transform:scale(.55)}to{transform:scale(1)}}
+}
+.ladder svg{display:block; width:100%; height:auto}
+
+/* findings */
+.finds{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:0; border:1px solid var(--rule); background:var(--sheet); margin-top:22px}
+.find{padding:16px 18px; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule); display:grid; gap:6px; align-content:start; min-width:0}
+.find .k{font-family:var(--f-display); font-weight:800; font-stretch:112%; font-size:1.7rem; line-height:1}
+.find p{font-size:.95rem; color:var(--ink-2)}
+.find b{color:var(--ink); font-weight:600}
+.toc{display:flex; flex-wrap:wrap; gap:6px 18px; margin:22px 0; font-family:var(--f-display); font-size:.9rem}
+.toc a{text-decoration:none; color:var(--ink-2); border-bottom:1px solid var(--rule)}
+.toc a:hover{color:var(--ink); border-color:var(--ink)}
+
+/* chart bits */
+.scrollx{overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; min-width:0}
+.scrollx > svg{display:block}
+svg text{font-family:var(--f-display); fill:var(--ink)}
+svg .tick text,svg text.tk{font-family:var(--f-mono); font-size:10.5px; fill:var(--muted)}
+svg .tick line{stroke:var(--grid)}
+svg .domain{stroke:var(--rule)}
+.halo{paint-order:stroke; stroke:var(--sheet); stroke-width:4px; stroke-linejoin:round}
+.mlabel{cursor:pointer}
+.mlabel:hover{text-decoration:underline}
+.dim{opacity:.16; transition:opacity .2s}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-family:var(--f-display); font-size:.84rem; color:var(--ink-2); align-items:center}
+.legend span{display:inline-flex; gap:6px; align-items:center}
+.two{display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:28px}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+.panel{display:grid; gap:10px; align-content:start; min-width:0}
+.panel h3 + p{margin-top:-4px}
+.notes{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px}
+.note{border-left:2px solid var(--rule); padding:2px 0 2px 12px; font-size:.93rem; color:var(--ink-2)}
+.note b{color:var(--ink); font-family:var(--f-display); font-weight:650}
+
+/* explorer */
+.tabs{display:flex; flex-wrap:wrap; gap:6px}
+.tabs .btn{display:inline-flex; gap:6px; align-items:center; padding:6px 12px}
+.xhead{display:flex; flex-wrap:wrap; gap:8px 22px; align-items:baseline}
+.pills{display:flex; flex-wrap:wrap; gap:6px}
+.pill{font-family:var(--f-mono); font-size:.74rem; border:1px solid var(--rule); padding:2px 8px; border-radius:999px; color:var(--ink-2); display:inline-flex; gap:6px; align-items:center}
+.mx{border-collapse:collapse; width:100%; font-size:.86rem; min-width:720px}
+.mx th,.mx td{padding:7px 10px; border-bottom:1px solid var(--rule); text-align:right; vertical-align:middle}
+.mx th{font-family:var(--f-display); font-weight:650; font-size:.8rem; color:var(--ink-2); vertical-align:bottom; line-height:1.25}
+.mx th:first-child,.mx td:first-child{text-align:left}
+.mx td:first-child{font-family:var(--f-display); font-weight:600; min-width:170px}
+.mx td.src{font-family:var(--f-body); font-size:.78rem; color:var(--muted); text-align:left; max-width:200px; line-height:1.35}
+.mx td.v{font-family:var(--f-mono); font-variant-numeric:tabular-nums; position:relative; min-width:78px}
+.mx td.v .b{display:block; height:3px; margin-top:4px; margin-left:auto; border-radius:2px; opacity:.9}
+.mx .pub{background:color-mix(in srgb,var(--pubc) 9%,transparent)}
+.mx th.pub{color:var(--ink)}
+.mx td.best{font-weight:600; color:var(--ink)}
+.mx td.res{font-family:var(--f-display); font-size:.82rem; text-align:left; white-space:nowrap}
+.st{display:inline-flex; align-items:center; gap:6px}
+.st i{width:10px; height:10px; display:inline-block; border-radius:2px; border:1.5px solid var(--stc,var(--ink-2))}
+.st.lead i{background:var(--stc)}
+.st.tie i{background:linear-gradient(90deg,var(--stc) 50%,transparent 50%)}
+.st.norival i{border-color:var(--hatch); background:repeating-linear-gradient(45deg,var(--hatch) 0 1.5px,transparent 1.5px 4px)}
+.tag{font-family:var(--f-mono); font-size:.66rem; border:1px solid var(--ink-2); color:var(--ink-2); padding:0 4px; border-radius:2px; margin-left:6px; vertical-align:1px}
+
+/* cases */
+.cases{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr)); gap:14px}
+@media (max-width:640px){
+  .bar .hint{display:none}
+  .chip{font-size:.8rem; padding:3px 9px 3px 7px}
+  .bar .in{gap:6px 10px}
+}
+.case{border:1px solid var(--rule); padding:14px 16px; display:grid; gap:8px; align-content:start; min-width:0}
+.case .ct{display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; justify-content:space-between}
+.case .ct h3{font-size:.98rem}
+.case .ct .sp{font-family:var(--f-mono); font-size:.74rem; color:var(--ink-2); white-space:nowrap}
+.case .why{font-size:.88rem; color:var(--ink-2)}
+.case svg{display:block; width:100%}
+
+/* chain */
+.chain svg{display:block; min-width:880px; width:100%; height:auto}
+.osw{border-collapse:collapse; width:100%; min-width:640px; font-size:.86rem}
+.osw th,.osw td{border:1px solid var(--rule); padding:7px 8px; text-align:center}
+.osw th{font-family:var(--f-display); font-weight:650; font-size:.78rem; color:var(--ink-2); line-height:1.25}
+.osw td:first-child,.osw th:first-child{text-align:left; font-family:var(--f-display); font-weight:600}
+.osw td.v{font-family:var(--f-mono); font-variant-numeric:tabular-nums}
+.osw td.e{color:var(--muted)}
+
+/* stat tiles */
+.tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px}
+.tile{border:1px solid var(--rule); padding:12px 14px; display:grid; gap:4px}
+.tile .l{font-family:var(--f-display); font-size:.8rem; color:var(--ink-2)}
+.tile .v{font-family:var(--f-display); font-size:1.6rem; font-weight:750; font-stretch:108%; line-height:1.05}
+.tile .s{font-family:var(--f-mono); font-size:.7rem; color:var(--muted)}
+
+/* reference table */
+.ref{border-collapse:collapse; width:100%; min-width:820px; font-size:.88rem}
+.ref th,.ref td{padding:8px 10px; border-bottom:1px solid var(--rule); text-align:right}
+.ref th{font-family:var(--f-display); font-weight:650; font-size:.8rem; color:var(--ink-2); cursor:pointer; user-select:none; white-space:nowrap}
+.ref th:hover{color:var(--ink)}
+.ref th[aria-sort]::after{content:" ↕"; color:var(--muted)}
+.ref th[aria-sort="ascending"]::after{content:" ↑"; color:var(--ink)}
+.ref th[aria-sort="descending"]::after{content:" ↓"; color:var(--ink)}
+.ref td{font-family:var(--f-mono); font-variant-numeric:tabular-nums}
+.ref td.t,.ref th.t{text-align:left}
+.ref td.t{font-family:var(--f-display)}
+.ref td.n{font-family:var(--f-display); font-weight:600}
+.ref tr.off td{color:var(--muted)}
+.ref button{all:unset; cursor:pointer}
+.ref button:hover{text-decoration:underline}
+
+/* sources */
+.srcs{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px}
+.srcs ul{margin:6px 0 0; padding-left:18px; font-size:.9rem; color:var(--ink-2); display:grid; gap:4px}
+.srcs h3{font-size:.95rem}
+.method{display:grid; gap:8px; font-size:.95rem; color:var(--ink-2); max-width:80ch; padding-left:18px; margin:0}
+
+/* tooltip */
+#tip{position:fixed; left:0; top:0; z-index:50; pointer-events:none; max-width:300px; background:var(--sheet); color:var(--ink); border:1px solid var(--ink-2); padding:9px 11px; font-family:var(--f-display); font-size:.84rem; line-height:1.4; box-shadow:0 6px 18px rgba(10,20,35,.18)}
+#tip .tt{font-weight:700; margin-bottom:3px; display:flex; gap:6px; align-items:center}
+#tip .tm{font-family:var(--f-mono); font-size:.74rem; color:var(--ink-2)}
+#tip .tv{font-family:var(--f-mono); font-size:.9rem}
+#tip hr{border:0; border-top:1px solid var(--rule); margin:6px 0}
+footer{margin-top:28px; font-family:var(--f-mono); font-size:.72rem; color:var(--muted)}
+</style>
+
+<div class="wrap">
+  <p role="note" style="margin:0;padding:12px 20px;background:#7a4b00;color:#fff;font:600 15px/1.5 system-ui,sans-serif;text-align:center">Archived copy, 12 December 2026 (revision 6). Figures here are out of date. <a href="../../" style="color:#fff">Open the current page</a></p>
+<header class="mast">
+    <div class="rowline">
+      <span class="eyebrow"><a href="../../../../">Atlas hub</a> · Claude Code compilation · vendor claims against independent runs</span>
+      <span class="stamp">Snapshot · 12 Dec 2026 · 5 labs · 32 models</span>
+    </div>
+    <h1>Frontier Benchmark Atlas</h1>
+    <p class="lede">Between 1 September and 11 December 2026, Anthropic, OpenAI, Google, SpaceXAI and Meta released twenty-one of the models in this atlas, most with a launch table. In ten of the twelve tables collected here, the publisher's model leads most rows where a rival lab appears. This atlas places those tables beside independent runs of the same tests. Where the two agree, the claim holds. Where they part, the gap usually traces back to effort settings, test harnesses, or benchmark versions.</p>
+  </header>
+</div>
+
+<div class="bar" role="region" aria-label="Filters">
+  <div class="in">
+    <span class="lbl">Labs</span>
+    <div class="chips" id="labchips"></div>
+    <div class="trace" id="trace" aria-live="polite"><span class="hint">Click any model name to trace it through every chart.</span></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="hero" aria-label="Overview">
+    <div class="sheet corner">
+      <div class="tblock">
+        <div>
+          <span class="eyebrow">What the labs published</span>
+          <h2>Home-field tables</h2>
+          <p class="sub">Each lab's launch table, one square per benchmark row. A filled square means the lab's model beat every other lab's model listed in that row. Select a row to open the full table.</p>
+        </div>
+      </div>
+      <div class="hrows" id="hero-rows"></div>
+      <div class="key" id="hero-key"></div>
+    </div>
+    <div class="sheet corner">
+      <div class="tblock">
+        <div>
+          <span class="eyebrow">What an independent evaluator measured</span>
+          <h2>One shared yardstick</h2>
+          <p class="sub">Artificial Analysis Intelligence Index v5.0.2, each model at its highest tested effort, read 12 Dec. Version 5.0.2 (8 December) swaps Terminal-Bench 4.0 for 4.1. GPT-6 Astra, GPT-6.1 Sol and Gemini 3.8 Flash show their 12 Nov v5.0.1 scores, and GPT-6.2 Astra and the first Muse Ember their 19 Nov v5.0.1 scores; the leaderboard no longer lists them as current. Version 5 replaced v4.3 on 27 October, and the two scales cannot be compared.</p>
+        </div>
+      </div>
+      <div class="ladder" id="ladder" role="img" aria-label="Ladder of Artificial Analysis Intelligence Index scores"></div>
+    </div>
+  </section>
+
+  <div class="finds" id="finds">
+    <div class="find"><span class="k">12 of 13</span><p><b>The newest tables still lean toward their publisher.</b> Meta's Muse Ember 1.1 table leads in 12 of 13 rows where another lab's model appears, Anthropic's Fable 5.2 table in 10 of 11, Google's Neon table in 16 of 19 and OpenAI's GPT-6.3 Astra table in 7 of 9. Ten of the twelve tables lead most such rows. Meta's Muse Wonder card (7 of 15) and SpaceXAI's Grok 4.7 table (2 of 7) do not.</p></div>
+    <div class="find"><span class="k">64</span><p><b>GPT-6.3 Astra is one point behind.</b> On Intelligence Index v5.0.2, Claude Fable 5.2 at max effort still leads at 65. GPT-6.3 Astra (11 December) is second at 64, also at max effort, for $6.13 a task against Fable 5.2's $26.54. Gemini 4 Neon is third at 62, ahead of Gemini 4 Carbon at 60 and Claude Opus 5.5 at 59.</p></div>
+    <div class="find"><span class="k">−11.8</span><p><b>Independent runs land below most claims.</b> On Terminal-Bench 4.0, Artificial Analysis measured Grok 4.7 at 25.8% against SpaceXAI's 37.6% at the same xHigh label. GPT-6.1 Terra goes the other way: 55.6% measured against OpenAI's 50.3%.</p></div>
+    <div class="find"><span class="k">24 days</span><p><b>OpenAI skipped Astra for a generation, then shipped two in under a month.</b> GPT-6.1 Astra was shelved after it scored worse than GPT-6 Astra on alignment evaluations. GPT-6.2 Astra and GPT-6.2 Sol followed on 17 November and GPT-6.3 Astra on 11 December. GPT-6.2 Sol scores 57, as GPT-6 Astra did on v5.0.1 before it was retired, at about a sixth of the cost per task.</p></div>
+  </div>
+
+  <nav class="toc" aria-label="Sections">
+    <a href="#field">Release timeline</a><a href="#tables">Lab tables</a><a href="#tb4">Terminal-Bench 4.0</a><a href="#cases">Disagreements</a><a href="#chain">How a score is made</a><a href="#index">Independent index</a><a href="#coding">Coding and Cursor</a><a href="#all">All models</a><a href="#sources">Sources</a>
+  </nav>
+
+  <section class="sheet corner" id="field">
+    <div class="tblock">
+      <div>
+        <span class="eyebrow">The field</span>
+        <h2>Twenty-one models in fourteen weeks</h2>
+        <p class="sub">Release dates and list prices in US dollars per million input / output tokens. Order matters: a launch table can only compare against models that already exist.</p>
+      </div>
+      <div class="meta">Aug 29 – Dec 21, 2026<br>prices: lab pricing pages</div>
+    </div>
+    <div class="legend" id="tl-legend"></div>
+    <div class="scrollx" id="timeline"></div>
+    <div class="notes">
+      <p class="note"><b>Astra's table is older than Opus 5.5.</b> OpenAI published GPT-6 Astra on 3 September, so its table compares against Claude Opus 5 and Fable 5.1. Opus 5.5 arrived 19 days later.</p>
+      <p class="note"><b>Grok 4.7 is measured against the previous OpenAI generation.</b> The table on Cursor's Grok page uses GPT-5.6 Sol rather than GPT-6 Astra or GPT-6.1 Sol.</p>
+      <p class="note"><b>GPT-6.1 Astra never shipped.</b> OpenAI told The Register it performed worse than GPT-6 Astra on alignment evaluations. The 6.1 generation is Sol and, since 26 October, Terra. The next Astra is GPT-6.2 Astra, released 17 November.</p>
+      <p class="note"><b>Newer tables pick rivals from the same tier.</b> Anthropic's Fable 5.2 table, published 9 November, compares against Gemini 4 Carbon a day before Carbon reached developers. Google's Hydrogen table compares against Claude Sonnet 5.5 and GPT-6.1 Terra, and Meta's Ember table against Claude Haiku 5.5 and GPT-6 Luna. Google's Neon table, published 18 November, already includes GPT-6.2 Sol, released the day before. OpenAI's GPT-6.3 Astra table (11 December) compares against Opus 5.5, Fable 5.2 and Neon, and Meta's Ember 1.1 table keeps Haiku 5.5 and GPT-6 Luna and adds the first Ember.</p>
+    </div>
+  </section>
+
+  <section class="sheet corner" id="tables">
+    <div class="tblock">
+      <div>
+        <span class="eyebrow">Vendor claims</span>
+        <h2>Each lab's own table</h2>
+        <p class="sub">Twelve launch tables, each in full as published. The shaded column is the publisher's model. The last column compares it with the best model from any other lab in that row.</p>
+      </div>
+      <div class="meta" id="x-meta"></div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Launch tables" id="x-tabs"></div>
+    <div id="x-panel" role="tabpanel" style="display:grid; gap:14px; min-width:0"></div>
+    <div class="panel" id="open-card" data-model="sparkopen"></div>
+  </section>
+
+  <section class="sheet corner" id="tb4">
+    <div class="tblock">
+      <div>
+        <span class="eyebrow">Claims versus measurement</span>
+        <h2>Terminal-Bench 4.0: one test, many numbers</h2>
+        <p class="sub">Every lab reports this agentic terminal benchmark, so it is the clearest place to set a lab's claim beside rival tables and an independent run. The figure at the right is the independent run minus the lab's own claim.</p>
+      </div>
+      <div class="meta">pass rate, %<br>independent: Artificial Analysis</div>
+    </div>
+    <div class="legend" id="tb4-legend"></div>
+    <div class="scrollx" id="tb4-chart"></div>
+  </section>
+
+  <section class="sheet corner" id="cases">
+    <div class="tblock">
+      <div>
+        <span class="eyebrow">Discrepancies</span>
+        <h2>Same model, different numbers</h2>
+        <p class="sub">Sixteen cases where two or more published sources disagree about one model on one benchmark. Marks take the color of the lab that published the figure; dark marks are independent runs.</p>
+      </div>
+      <div class="meta">each strip has its own scale</div>
+    </div>
+    <div class="cases" id="case-grid"></div>
+  </section>
+
+  <section class="sheet corner" id="chain">
+    <div class="tblock">
+      <div>
+        <span class="eyebrow">Schematic</span>
+        <h2>How a score gets made</h2>
+        <p class="sub">A published number sits at the end of a chain of choices. Pick a run to trace it. The first two runs test the same model on the same benchmark and land 6.8 points apart; the last two test the same model in different setups and agree within noise.</p>
+      </div>
+      <div class="meta">Terminal-Bench 4.0<br>Claude Opus 5 / 5.5</div>
+    </div>
+    <div class="tabs" id="chain-btns" role="group" aria-label="Choose a run to trace"></div>
+    <div class="scrollx chain" id="chain-svg"></div>
+    <div class="panel">
+      <h3>One name, six variants: OSWorld</h3>
+      <p class="small">Computer-use scores are published under the OSWorld name across at least six task sets and scoring rules. Read across a row to see how far one model's number moves with the variant.</p>
+      <div class="scrollx" id="osw"></div>
+    </div>
+  </section>
+
+  <section class="sheet corner" id="index">
+    <div class="tblock">
+      <div>
+        <span class="eyebrow">Independent measurement</span>
+        <h2>The price of a point</h2>
+        <p class="sub">Artificial Analysis runs each model through the same nine evaluations at every effort setting. Each line traces one model from its lowest to its highest effort. The stepped line marks the best score available at each price.</p>
+      </div>
+      <div class="meta">Intelligence Index v5.0.2<br>(v5.0.1 where tagged)<br>cost = USD per index task</div>
+    </div>
+    <div class="two">
+      <div class="panel">
+        <div class="legend" id="sc-legend"></div>
+        <div class="scrollx" id="scatter"></div>
+      </div>
+      <div class="panel">
+        <h3>Cost per index task, top effort</h3>
+        <p class="small">Fable 5.2 at max costs about 26 times as much per task as GPT-6.2 Sol for eight more points. GPT-6.3 Astra reaches 64 for $6.13 and Gemini 4 Neon 62 for $6.44. Muse Ember 1.1 scores 41 for under 8 cents a task. Muse Wonder Full is not priced per token.</p>
+        <div id="costbars"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet corner" id="coding">
+    <div class="tblock">
+      <div>
+        <span class="eyebrow">Agents at work</span>
+        <h2>Coding agents and Cursor</h2>
+        <p class="sub">CursorBench is Cursor's in-house benchmark. Grok 4.7 sits in Cursor's model pool beside Grok 4.6, Grok 4.5 and Cursor's own Composer 2.5. The coding-agents index scores the model and its agent harness together.</p>
+      </div>
+      <div class="meta">CursorBench 4.1: Cursor's public board<br>Coding Agents Index: independent</div>
+    </div>
+    <div class="two">
+      <div class="panel">
+        <h3>CursorBench 4.1, Cursor's public board</h3>
+        <div id="cursorbars"></div>
+        <p class="small">Each model at its highest listed effort, board read 19 Nov 2026 and not re-read for revision 6. Cursor moved the board to CursorBench 4.1 on 18 November (modified instruction-following problems, longer agent time limit) and reran the models, so these bars cannot be compared with the 4.0 figures in earlier revisions or in SpaceXAI's Grok table. Gemini 4 Neon leads at 65.4% at Extra High. Claude Fable 5.1, Muse Wonder and Composer 2.5 are not on the 4.1 board, and no GPT-6 or GPT-6.2 model had appeared on it by then.</p>
+      </div>
+      <div class="panel">
+        <h3>Coding Agents Index, Artificial Analysis</h3>
+        <div id="agentbars"></div>
+        <p class="small">Only the five harness and model pairs Artificial Analysis published with the Muse Wonder release on 12 Oct. Artificial Analysis has since moved this index to v2.0, where Claude Code with Opus 5.5 scores 62 and Antigravity CLI with Gemini 4 Carbon 59. Those scores are on a different scale from the bars.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Grok 4.7 in Cursor at xHigh effort</h3>
+      <div class="tiles">
+        <div class="tile"><span class="l">CursorBench 4.0</span><span class="v">46.3%</span><span class="s">vs 40.4% for Grok 4.6</span></div>
+        <div class="tile"><span class="l">Cost per task</span><span class="v">$6.01</span><span class="s">on CursorBench 4.0</span></div>
+        <div class="tile"><span class="l">Work per task</span><span class="v">88 steps</span><span class="s">70,141 tokens</span></div>
+        <div class="tile"><span class="l">List price</span><span class="v">$2 / $6</span><span class="s">Fast variant $4 / $12</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet corner" id="all">
+    <div class="tblock">
+      <div>
+        <span class="eyebrow">Table view</span>
+        <h2>All models</h2>
+        <p class="sub">Every model in the atlas with price, access and independent results. Select a column heading to sort.</p>
+      </div>
+      <div class="meta">— = not published</div>
+    </div>
+    <div class="scrollx" id="reftable"></div>
+  </section>
+
+  <section class="sheet corner" id="sources">
+    <div class="tblock">
+      <div>
+        <span class="eyebrow">Method</span>
+        <h2>Sources and limits</h2>
+      </div>
+    </div>
+    <ul class="method">
+      <li>A <b>claim</b> is a figure a lab published about its own model. A <b>rival table</b> figure is one a lab published about another lab's model. <b>Independent</b> means an Artificial Analysis run, including runs that Meta's model card reproduces.</li>
+      <li>Primary pages were read for Anthropic's five launches, OpenAI's GPT-6 Astra page and GPT-6.1 Terra and GPT-6.2 posts, Google DeepMind's Argon, Carbon, Hydrogen and Neon model cards and methodology PDFs, Meta's Muse Wonder and Muse Spark Open model cards and Muse Ember and Muse Ember 1.1 posts, OpenAI's GPT-6.3 Astra post, Cursor's Grok 4.7 page and board, and the Artificial Analysis leaderboard and model pages. The chart values in OpenAI's GPT-6.1 Sol, Terra and GPT-6.2 posts are not transcribed; Sol's still come from Vellum and DataCamp, and Terra's only figure here is the 50.3% Terminal-Bench 4.0 score stated in the text. The GPT-6.2 post's text gives few absolute figures (AA-3D Elo of 1,318 for Astra and 1,259 for Sol; 62.5% on AA-AnalystAgent for Astra), so GPT-6.2 Astra and Sol appear here through Artificial Analysis's runs and Google's Neon table. Tooltips name the source for each figure.</li>
+      <li>Google's announcement posts show their tables as images or not at all; the model cards print them as text. Emergent's earlier reproduction of the Argon table matches the card row for row.</li>
+      <li>Index scores are Intelligence Index v5.0.2, read 12 December. Artificial Analysis published v5.0.2 on 8 December; it replaces Terminal-Bench 4.0 with 4.1 and keeps nine evaluations, so most scores held and a few moved a point (Neon 61 to 62, Haiku 5.5 36 to 37, Argon 50 to 51). Costs per task rose for several models, most sharply Claude Haiku 5.5 ($0.41 to $1.87 at max) and Grok 4.7 ($7.77 to $12.43 at xhigh). The leaderboard now shows time per task instead of output speed, so the tokens-per-second figures are the 19 November reads, except GPT-6.3 Astra (60) and Muse Ember 1.1 (256), which come from their Artificial Analysis model pages on 12 December. Earlier revisions used v5.0.1, read 12 and 19 November. Artificial Analysis replaced v4.3 with v5 on 27 October, so the v4.3 figures in revisions 1 to 3 and launch-day figures under v4.1.x, such as Fable 5.1 at 65.7, are not comparable with them. Google's Carbon card and AA's Carbon article print v5.0 values, a point lower for some models (Carbon 59, Opus 5.5 58).</li>
+      <li>Claude Fable 5.1 and Muse Spark 1.3 are listed as deprecated on the Artificial Analysis leaderboard and have no v5 score, so they are out of the index charts. GPT-6 Astra, GPT-6.1 Sol and Gemini 3.8 Flash were marked deprecated between 12 and 19 November; they keep their 12 November index scores, ladders and speeds, tagged in the tooltips and the table. GPT-6.2 Astra and the first Muse Ember were not listed as current on 12 December, so they keep their 19 November v5.0.1 scores, tagged the same way.</li>
+      <li>Gemini 4 Argon: trackers date the announcement and a limited rollout to 30 September. Google's post describing API and app availability is dated 13 October. Gemini 4 Carbon: announced 28 October for selected cyber defenders and Fairwind Program partners; Google opened the paid API tier to developers on 10 November.</li>
+      <li>All numbers are as published by 12 December 2026 and will move as evaluators rerun models.</li>
+      <li>Revision 2, 13 October 2026: GPT-6 Astra's own Terminal-Bench 4.0 figure corrected from 57.7 to 57.9, and the CursorBench chart rebuilt from Cursor's public board, which adds Gemini 4 Argon, Claude Haiku 5.5, Muse Spark 1.3 and Composer 2.5. Both errors surfaced when this compilation was compared with Cursor's.</li>
+      <li>Revision 3, 26 October 2026 (Monday check-in): Muse Spark Open added (15 October). OpenAI's table was rebuilt from OpenAI's own page; the earlier reproduction had put Claude Fable 5's Agents' Last Exam score under Fable 5.1, repeated Fable 5.1's FrontierMath score for Fable 5, and printed different HealthBench figures for Opus 5 and Fable 5.1. OpenAI prints 52.6 for Opus 5 on Terminal-Bench 4.0, which settles the open question from revision 2. Google and Meta tables now cite their own cards, which match. CursorBench adds Muse Wonder; Artificial Analysis adds Terminal-Bench runs for Haiku 5.5 and Grok 4.7.</li>
+      <li>Revision 4, 12 November 2026: adds GPT-6.1 Terra (26 October, released the day revision 3 was checked but missed by it), Gemini 4 Carbon (28 October), Claude Fable 5.2 and Mythos 5.2 (9 November), Muse Ember (9 November) and Gemini 4 Hydrogen (12 November). New launch tables for Carbon, Hydrogen, Fable 5.2 and Ember, transcribed from Google DeepMind's model cards and Anthropic's and Meta's posts. The independent index, cost ladders and speeds are re-read on Intelligence Index v5.0.1, which replaces v4.3. CursorBench adds Carbon, Fable 5.2 and Hydrogen. Four new disagreement cases, two updated.</li>
+      <li>Revision 5, 19 November 2026: adds GPT-6.2 Astra and GPT-6.2 Sol (17 November) and Gemini 4 Neon (18 November). New launch table for Neon from Google DeepMind's model card. The independent index, cost ladders and speeds are re-read on 19 November. The CursorBench chart moves to version 4.1, which Cursor adopted on 18 November. GPT-6 Luna, already in the table view, now appears on the release timeline, which brings the lede's count to nineteen. The Opus 5.5 Terminal-Bench-Science and AutomationBench cases add Google's Neon table.</li>
+      <li>Revision 6, 12 December 2026: adds Muse Ember 1.1 (8 December) and GPT-6.3 Astra (11 December), with launch tables from Meta's and OpenAI's posts. The independent index and cost ladders move to Intelligence Index v5.0.2, read 12 December. Two new disagreement cases: Gemini 4 Neon on Terminal-Bench 4.1, where OpenAI's table prints 4 points less than Google's card, and the Coding Agent Index figures in Meta's two Ember posts. The CursorBench board was not re-read.</li>
+    </ul>
+    <div class="srcs" id="srclist"></div>
+  </section>
+
+  <footer>Frontier Benchmark Atlas · compiled 13 Oct 2026, updated 12 Dec 2026 · revision 6 · figures belong to their publishers</footer>
+</main>
+
+<div id="tip" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+(function(){
+"use strict";
+
+/* ---------- sources ---------- */
+const SRC = {
+  anthOpus:{t:"Anthropic · Claude Opus 5.5 launch page", u:"https://www.anthropic.com/claude-opus-5-5", k:"lab"},
+  anthSonnet:{t:"Anthropic · Claude Sonnet 5.5 launch page", u:"https://www.anthropic.com/claude-sonnet-5-5", k:"lab"},
+  anthHaiku:{t:"Anthropic · Claude Haiku 5.5 launch page", u:"https://www.anthropic.com/claude-haiku-5-5", k:"lab"},
+  anthFable:{t:"Anthropic · Claude Fable 5.1 and Mythos 5.1", u:"https://www.anthropic.com/claude-fable-and-mythos-5-1", k:"lab"},
+  anthFable52:{t:"Anthropic · Claude Fable 5.2 and Mythos 5.2, 9 Nov 2026", u:"https://www.anthropic.com/claude-fable-and-mythos-5-2", k:"lab"},
+  google:{t:"Google · Gemini 4 Argon post", u:"https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/", k:"lab"},
+  googleCard:{t:"Google DeepMind · Gemini 4 Argon model card, 13 Oct 2026", u:"https://deepmind.google/models/model-cards/gemini-4-argon/", k:"lab"},
+  googleMethod:{t:"Google DeepMind · Gemini 4 Argon evaluation methodology (PDF)", u:"https://deepmind.google/models/evals-methodology/gemini-4-argon/", k:"lab"},
+  googleCarbon:{t:"Google · Gemini 4 Carbon announcement, 28 Oct 2026", u:"https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/", k:"lab"},
+  googleCarbonDev:{t:"Google · Gemini 4 Carbon opens to developers, 10 Nov 2026", u:"https://blog.google/innovation-and-ai/technology/developers-tools/gemini-4-carbon-developers/", k:"lab"},
+  googleCarbonCard:{t:"Google DeepMind · Gemini 4 Carbon model card, 10 Nov 2026", u:"https://deepmind.google/models/model-cards/gemini-4-carbon/", k:"lab"},
+  googleCarbonMethod:{t:"Google DeepMind · Gemini 4 Carbon evaluation methodology (PDF)", u:"https://deepmind.google/models/evals-methodology/gemini-4-carbon/", k:"lab"},
+  googleHydrogen:{t:"Google · Gemini 4 Hydrogen announcement, 12 Nov 2026", u:"https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/", k:"lab"},
+  googleHydrogenCard:{t:"Google DeepMind · Gemini 4 Hydrogen model card, 12 Nov 2026", u:"https://deepmind.google/models/model-cards/gemini-4-hydrogen/", k:"lab"},
+  googleHydrogenMethod:{t:"Google DeepMind · Gemini 4 Hydrogen evaluation methodology (PDF)", u:"https://deepmind.google/models/evals-methodology/gemini-4-hydrogen/", k:"lab"},
+  googleNeon:{t:"Google · Introducing Gemini 4 Neon, 18 Nov 2026", u:"https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/", k:"lab"},
+  googleNeonCard:{t:"Google DeepMind · Gemini 4 Neon model card, 18 Nov 2026", u:"https://deepmind.google/models/model-cards/gemini-4-neon/", k:"lab"},
+  googleNeonMethod:{t:"Google DeepMind · Gemini 4 Neon evaluation methodology (PDF)", u:"https://deepmind.google/models/evals-methodology/gemini-4-neon/", k:"lab"},
+  cursor:{t:"Cursor · Grok 4.7 page", u:"https://cursor.com/grok", k:"lab"},
+  cursorBoard:{t:"Cursor · CursorBench 4.1 public board (read 19 Nov 2026)", u:"https://cursor.com/cursorbench", k:"ind"},
+  oaiSol:{t:"OpenAI · Introducing GPT-6.1 Sol (text read 26 Oct; chart values not transcribed)", u:"https://openai.com/index/introducing-gpt-6-1-sol/", k:"lab"},
+  oaiAstra:{t:"OpenAI · GPT-6 Astra launch page (read in a browser, 26 Oct)", u:"https://openai.com/index/gpt-6-astra/", k:"lab"},
+  oaiTerra:{t:"OpenAI · Introducing GPT-6.1 Terra (text read in a browser, 12 Nov; chart values not transcribed)", u:"https://openai.com/index/introducing-gpt-6-1-terra/", k:"lab"},
+  oaiChangelog:{t:"OpenAI · API changelog, GPT-6.1 Terra entry dated 26 Oct 2026", u:"https://developers.openai.com/api/docs/changelog", k:"lab"},
+  oai63:{t:"OpenAI · Introducing GPT-6.3 Astra, 11 Dec 2026 (read 12 Dec)", u:"https://openai.com/index/introducing-gpt-6-3-astra/", k:"lab"},
+  oai63Forum:{t:"OpenAI Developer Community · GPT-6.3 Astra announcement, 11 Dec 2026", u:"https://community.openai.com/t/introducing-gpt-6-3-astra-with-stronger-coding-native-audio-and-video-understanding-and-persistent-mode/1429732", k:"lab"},
+  oai62:{t:"OpenAI · Introducing GPT-6.2 Astra and Sol, 17 Nov 2026 (text read in a browser, 19 Nov; chart values not transcribed)", u:"https://openai.com/index/introducing-gpt-6-2-astra-sol/", k:"lab"},
+  metaCard:{t:"Meta · Muse Wonder model card (PDF)", u:"https://research.meta.ai/static/muse-wonder-model-card", k:"lab"},
+  metaOpen:{t:"Meta · Muse Spark Open model card, Hugging Face", u:"https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B", k:"lab"},
+  metaOpenBlog:{t:"Meta · Introducing Muse Spark Open", u:"https://research.meta.ai/blog/muse-spark-open", k:"lab"},
+  metaEmber:{t:"Meta · Introducing Muse Ember, 9 Nov 2026", u:"https://research.meta.ai/blog/muse-ember", k:"lab"},
+  metaEmber11:{t:"Meta · Muse Ember 1.1, 8 Dec 2026 (read 12 Dec)", u:"https://research.meta.ai/blog/muse-ember-1-1", k:"lab"},
+  aaBoard:{t:"Artificial Analysis · model leaderboard (Intelligence Index v5.0.2 when read 12 Dec 2026; v5.0.1 in earlier reads)", u:"https://artificialanalysis.ai/leaderboards/models", k:"ind"},
+  aaAstra63:{t:"Artificial Analysis · GPT-6.3 Astra model page, read 12 Dec 2026", u:"https://artificialanalysis.ai/models/gpt-6-3-astra", k:"ind"},
+  aaEmber11:{t:"Artificial Analysis · Muse Ember 1.1 model page, read 12 Dec 2026", u:"https://artificialanalysis.ai/models/muse-ember-1-1", k:"ind"},
+  aaGpt62:{t:"Artificial Analysis · GPT-6.2 Astra and GPT-6.2 Sol article, 17 Nov 2026", u:"https://artificialanalysis.ai/articles/openai-has-the-2-model-in-the-intelligence-index-with-the-release-of-gpt-6-2-astra-and-gpt-6-2-sol", k:"ind"},
+  aaNeon:{t:"Artificial Analysis · Gemini 4 Neon article, 18 Nov 2026", u:"https://artificialanalysis.ai/articles/gemini-4-neon-intelligence-gain", k:"ind"},
+  aaV5:{t:"Artificial Analysis · Announcing Intelligence Index v5", u:"https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5", k:"ind"},
+  aaCarbon:{t:"Artificial Analysis · Gemini 4 Carbon article", u:"https://artificialanalysis.ai/articles/gemini-4-carbon-new-number-1", k:"ind"},
+  aaTerra:{t:"Artificial Analysis · GPT-6.1 Terra article", u:"https://artificialanalysis.ai/articles/gpt-6-1-terra-pushes-the-cost-efficiency-frontier", k:"ind"},
+  aaMuse:{t:"Artificial Analysis · Muse Wonder article", u:"https://artificialanalysis.ai/articles/muse-wonder", k:"ind"},
+  aaSonnet:{t:"Artificial Analysis · Claude Sonnet 5.5 article", u:"https://artificialanalysis.ai/es/articles/claude-sonnet-5-5", k:"ind"},
+  emGoogle:{t:"Emergent · Gemini 4 Argon benchmarks (reproduces Google's table)", u:"https://emergent.sh/learn/gemini-4-argon-benchmarks", k:"sec"},
+  officechai:{t:"OfficeChai · official GPT-6 Astra benchmarks", u:"https://officechai.com/ai/gpt-6-astra-benchmarks/", k:"sec"},
+  officechai63:{t:"OfficeChai · GPT-6.3 Astra benchmarks (matches OpenAI's table)", u:"https://officechai.com/ai/gpt-6-3-astra-benchmarks/", k:"sec"},
+  siliconEmber11:{t:"SiliconANGLE · Meta launches Muse Ember 1.1, 8 Dec 2026", u:"https://siliconangle.com/2026/12/08/meta-launches-muse-ember-1-1-with-major-efficiency-improvements/", k:"sec"},
+  datacampSol:{t:"DataCamp · GPT-6.1 Sol", u:"https://www.datacamp.com/blog/gpt-6-1-sol", k:"sec"},
+  vellum:{t:"Vellum · GPT-6.1 Sol benchmarks explained", u:"https://www.vellum.ai/blog/gpt-6-1-sol-benchmarks-explained", k:"sec"},
+  silicon:{t:"SiliconANGLE · GPT-6.1 Sol", u:"https://siliconangle.com/2026/09/29/openais-gpt-6-1-sol-delivers-astra-like-performance-at-a-dramatically-lower-price/", k:"sec"},
+  register:{t:"The Register · OpenAI benches GPT-6.1 Astra", u:"https://www.theregister.com/ai-and-ml/2026/09/29/openai-benches-gpt-61-astra-for-overstepping-the-mark/5299743", k:"sec"},
+  devto:{t:"DEV Community · Meta's 14-row Muse Wonder table", u:"https://dev.to/gabrielanhaia/metas-muse-wonder-costs-exactly-what-opus-55-costs-it-loses-9-of-metas-own-14-benchmarks-399a", k:"sec"},
+  mindstudio:{t:"MindStudio · Muse Wonder vs Opus 5.5 and GPT-6 Astra", u:"https://www.mindstudio.ai/blog/muse-wonder-benchmarks-vs-opus-gpt6", k:"sec"},
+  techcrunch:{t:"TechCrunch · Meta releases Muse Wonder", u:"https://techcrunch.com/2026/10/12/meta-releases-its-first-frontier-model-muse-wonder/", k:"sec"},
+  marktech:{t:"MarkTechPost · SpaceXAI releases Grok 4.7", u:"https://www.marktechpost.com/2026/09/21/spacexai-releases-grok-4-7/", k:"sec"},
+  composer:{t:"DataCamp · Composer 2.5", u:"https://www.datacamp.com/blog/composer-2-5", k:"sec"},
+  petralian:{t:"Petralian · CursorBench 3.2 and Composer 2.5", u:"https://petralian.com/posts/cursorbench-3-2-fable-5-composer-2-5-cost-vs-score", k:"sec"},
+  tosea:{t:"tosea.ai · Sonnet 5.5 guide (AA Terminal-Bench detail)", u:"https://tosea.ai/blog/claude-sonnet-5-5-complete-guide", k:"sec"},
+  tracker:{t:"AI Release Tracker · Gemini 4 Argon", u:"https://aireleasetracker.com/model/google/gemini-4-argon", k:"sec"}
+};
+
+/* ---------- labs and models ---------- */
+const LAB_ORDER = ["anthropic","openai","google","xai","meta"];
+const LABS = {
+  anthropic:{n:"Anthropic", sym:d3.symbolCircle},
+  openai:{n:"OpenAI", sym:d3.symbolSquare},
+  google:{n:"Google", sym:d3.symbolDiamond},
+  xai:{n:"SpaceXAI + Cursor", sym:d3.symbolTriangle},
+  meta:{n:"Meta", sym:d3.symbolStar}
+};
+const M = {
+  opus55:{n:"Claude Opus 5.5", s:"Opus 5.5", lab:"anthropic"},
+  sonnet55:{n:"Claude Sonnet 5.5", s:"Sonnet 5.5", lab:"anthropic"},
+  haiku55:{n:"Claude Haiku 5.5", s:"Haiku 5.5", lab:"anthropic"},
+  fable51:{n:"Claude Fable 5.1", s:"Fable 5.1", lab:"anthropic"},
+  mythos51:{n:"Claude Mythos 5.1", s:"Mythos 5.1", lab:"anthropic"},
+  fable52:{n:"Claude Fable 5.2", s:"Fable 5.2", lab:"anthropic"},
+  mythos52:{n:"Claude Mythos 5.2", s:"Mythos 5.2", lab:"anthropic"},
+  opus5:{n:"Claude Opus 5", s:"Opus 5", lab:"anthropic"},
+  fable5:{n:"Claude Fable 5", s:"Fable 5", lab:"anthropic"},
+  astra:{n:"GPT-6 Astra", s:"GPT-6 Astra", lab:"openai"},
+  sol61:{n:"GPT-6.1 Sol", s:"GPT-6.1 Sol", lab:"openai"},
+  terra:{n:"GPT-6.1 Terra", s:"GPT-6.1 Terra", lab:"openai"},
+  luna:{n:"GPT-6 Luna", s:"GPT-6 Luna", lab:"openai"},
+  astra61:{n:"GPT-6.1 Astra", s:"GPT-6.1 Astra", lab:"openai"},
+  astra62:{n:"GPT-6.2 Astra", s:"GPT-6.2 Astra", lab:"openai"},
+  sol62:{n:"GPT-6.2 Sol", s:"GPT-6.2 Sol", lab:"openai"},
+  astra63:{n:"GPT-6.3 Astra", s:"GPT-6.3 Astra", lab:"openai"},
+  gpt56sol:{n:"GPT-5.6 Sol", s:"GPT-5.6 Sol", lab:"openai"},
+  argon:{n:"Gemini 4 Argon", s:"Gemini 4 Argon", lab:"google"},
+  carbon:{n:"Gemini 4 Carbon", s:"Gemini 4 Carbon", lab:"google"},
+  hydrogen:{n:"Gemini 4 Hydrogen", s:"Gemini 4 Hydrogen", lab:"google"},
+  neon:{n:"Gemini 4 Neon", s:"Gemini 4 Neon", lab:"google"},
+  flash38:{n:"Gemini 3.8 Flash", s:"Gemini 3.8 Flash", lab:"google"},
+  grok47:{n:"Grok 4.7", s:"Grok 4.7", lab:"xai"},
+  grok46:{n:"Grok 4.6", s:"Grok 4.6", lab:"xai"},
+  composer25:{n:"Composer 2.5", s:"Composer 2.5", lab:"xai"},
+  wonderfull:{n:"Muse Wonder Full", s:"Wonder Full", lab:"meta"},
+  wonder:{n:"Muse Wonder", s:"Muse Wonder", lab:"meta"},
+  spark13:{n:"Muse Spark 1.3", s:"Muse Spark 1.3", lab:"meta"},
+  sparkopen:{n:"Muse Spark Open", s:"Spark Open", lab:"meta"},
+  ember:{n:"Muse Ember", s:"Muse Ember", lab:"meta"},
+  ember11:{n:"Muse Ember 1.1", s:"Muse Ember 1.1", lab:"meta"}
+};
+
+/* ---------- lab launch tables ---------- */
+const TABLES = {
+  openai:{lab:"openai", model:"astra", date:"3 Sep 2026", title:"GPT-6 Astra launch table",
+    src:["oaiAstra"], cols:["astra","gpt56sol","opus5","fable51","fable5","flash38"],
+    note:"Read from OpenAI's launch page on 26 Oct 2026; revisions 1 and 2 used OfficeChai's 17-row reproduction. OpenAI gives each model's maximum score at any effort. Every row is shown except the alignment block, where lower is better, and OpenScore String Quartets, a 0–1 score. Comparators predate Claude Opus 5.5.",
+    rows:[
+      ["Agents' Last Exam","pct",[59.3,53.6,55.5,null,48.7,null],"OpenAI-reported"],
+      ["OSWorld 2.0 (offline set, partial)","pct",[72.6,65.7,70.2,null,null,null],"Opus 5: benchmark authors' leaderboard run"],
+      ["ScreenSpot-Pro (no tools)","pct",[92.7,76.9,null,null,87.3,null],"OpenAI-reported; Fable figure is Mythos"],
+      ["AutomationBench","pct",[41.4,18.1,26.9,31.4,17.4,null],"OpenAI-reported"],
+      ["BenchCAD","pct",[95.9,83.3,82.1,84.3,67.5,null],"Claude: modified eval per Fable 5.1 card"],
+      ["BrowseComp","pct",[91.5,90.4,90.8,null,87.4,null],"OpenAI-reported"],
+      ["Internal Design Tasks","pct",[50.0,47.4,null,null,35.8,null],"OpenAI internal",true],
+      ["Internal Data Science Tasks","pct",[40.9,30.5,null,null,34.7,null],"OpenAI internal",true],
+      ["AA Intelligence Index v4.1.1","pts",[61.2,60.9,63.1,65.7,62.1,58.7],"Artificial Analysis (older version)"],
+      ["Terminal-Bench 4.0","pct",[57.9,37.3,52.6,55.8,44.5,19.1],"OpenAI-reported"],
+      ["DeepSWE v1.1","pct",[74.1,72.7,73.7,67.4,69.9,73.8],"OpenAI-reported"],
+      ["FrontierCode 1.1 Extended","pct",[64.5,60.6,63.6,63.6,64.9,56.3],"OpenAI-reported; Astra with a Codex prompt"],
+      ["FrontierCode 1.1 Main","pct",[53.3,47.5,53.4,50.9,53.5,43.6],"OpenAI-reported; Astra with a Codex prompt"],
+      ["Internal Database Migration Tasks","pct",[63.9,42.7,null,57.8,50.3,null],"OpenAI internal",true],
+      ["AA Coding Agent Index v1.4","pts",[67.0,65.1,68.1,null,67.2,61.2],"Artificial Analysis"],
+      ["Terminal-Bench Science 0.1","pct",[64.6,22.4,30.0,52.6,21.4,null],"OpenAI-reported"],
+      ["FrontierMath Tier 4 v2","pct",[97.6,83.0,73.2,87.8,90.2,null],"OpenAI-reported"],
+      ["GPQA Diamond","pct",[96.0,94.6,93.7,93.7,92.6,95.3],"OpenAI-reported"],
+      ["Humanity's Last Exam (tools)","pct",[57.2,null,63.6,65.0,63.8,null],"OpenAI-reported"],
+      ["GeneBench Pro","pct",[37.1,32.3,null,null,null,null],"OpenAI-reported; Fable models refused most"],
+      ["MedChemBench","pct",[49.3,47.4,null,null,null,null],"OpenAI internal",true],
+      ["LifeSciBench","pct",[60.3,59.9,null,null,null,null],"OpenAI-reported; Fable models refused most"],
+      ["HealthBench Professional (length-adjusted)","pct",[63.4,60.5,56.4,58.1,60.9,52.1],"OpenAI ran Claude itself; Opus 5 fallback for Fable 5.1"],
+      ["ExploitBench","pct",[100.0,78.5,70.0,null,null,null],"OpenAI-reported"],
+      ["ExploitGym","pct",[42.4,30.3,22.0,30.4,28.4,null],"OpenAI models without time limit; Fable is Mythos"],
+      ["ExploitBench (June–Aug 2026)","pct",[39.0,5.5,null,null,null,null],"OpenAI internal; Sol hit a 300-turn limit",true],
+      ["SRE-Bench","pct",[88.0,55.9,12.5,null,null,null],"OpenAI-reported"],
+      ["SEC-Bench Pro","pct",[85.4,79.1,null,null,null,null],"OpenAI-reported"],
+      ["MRCR v2 8-needle 256K–512K","pct",[100.0,91.5,null,null,null,null],"OpenAI-reported"],
+      ["MRCR v2 8-needle 512K–1M","pct",[96.3,73.8,null,null,null,null],"OpenAI-reported"],
+      ["ARC-AGI-3","pct",[99.9,7.8,30.2,null,null,null],"OpenAI-reported; Astra in Responses API harness"],
+      ["ARC-AGI-2","pct",[95.0,92.5,90.4,90.0,89.2,null],"OpenAI-reported"],
+      ["ARC-AGI-1","pct",[98.5,97.5,97.5,97.5,98.5,null],"OpenAI-reported"]
+    ]},
+  oai63:{lab:"openai", model:"astra63", date:"11 Dec 2026", title:"GPT-6.3 Astra launch table",
+    src:["oai63","oai63Forum","officechai63"], cols:["astra63","opus55","fable52","neon"],
+    note:"Read from OpenAI's GPT-6.3 Astra post on 12 Dec 2026; OfficeChai's reproduction matches every row. The table does not state the effort level; the costs per task printed beside the Intelligence Index row match each model's top effort on the Artificial Analysis leaderboard. Those cost rows, where lower is better, are left out. The Terminal-Bench row is version 4.1, so it stays out of the Terminal-Bench 4.0 chart; OpenAI's figure for Neon (61.2) is 4 points below the 65.2 in Google's Neon card. Data Science is OpenAI's internal benchmark. OpenAI also reports a persistent mode that runs longer: 78.5 on open math problems against 67.3 at max effort, and 76.5 on KernelGen 1P against 60.8. No rival is shown for those, so they are not rows here.",
+    rows:[
+      ["Vals Index v2.3","pct",[71.7,68.6,70.4,69.8],"Third party (Vals AI), as printed by OpenAI"],
+      ["AA Intelligence Index v5.0.2","pts",[64.0,59.1,64.8,61.5],"Artificial Analysis, as printed by OpenAI"],
+      ["Terminal-Bench 4.1","pct",[67.3,65.8,65.8,61.2],"OpenAI table"],
+      ["FrontierCode-AA 2.0","pct",[48.4,46.9,48.8,44.4],"Artificial Analysis version, as printed by OpenAI"],
+      ["Vals Code Migration v1.1","pct",[89.6,80.5,85.8,75.8],"Third party (Vals AI), as printed by OpenAI"],
+      ["Terminal-Bench-Science 0.1","pct",[78.9,63.3,74.6,70.5],"OpenAI table"],
+      ["Harvey Legal Agent Benchmark-AA v1.1","pct",[17.5,4.2,7.2,5.8],"Artificial Analysis version, as printed by OpenAI"],
+      ["Julius DeepFinance","pct",[64.7,54.8,62.0,null],"OpenAI table; no Neon figure"],
+      ["Data Science (internal)","pct",[51.0,38.9,43.5,45.7],"OpenAI internal",true]
+    ]},
+  anthropic:{lab:"anthropic", model:"opus55", date:"22 Sep 2026", title:"Claude Opus 5.5 launch table",
+    src:["anthOpus"], cols:["opus55","fable51","opus5","astra","gpt56sol"],
+    note:"Opus 5.5 at max effort except Terminal-Bench 4.0 (xhigh). GPT-6 Astra and GPT-5.6 Sol figures as reported by OpenAI. Production safeguards were on.",
+    rows:[
+      ["Terminal-Bench 4.0","pct",[66.4,55.8,52.3,57.9,37.3],"Anthropic ran; OpenAI figures as reported"],
+      ["FrontierCode v1.1 (Main)","pct",[54.4,50.3,48.0,53.3,47.5],"Anthropic-reported"],
+      ["CursorBench 4.0","pct",[57.8,51.8,46.6,null,41.7],"Cursor"],
+      ["GDPval-AA v2.1","elo",[1846,1735,1708,1542,1588],"Artificial Analysis"],
+      ["AutomationBench","pct",[40.0,31.4,26.9,41.4,28.8],"Zapier"],
+      ["Humanity's Last Exam (tools)","pct",[67.7,65.6,63.6,57.2,null],"Anthropic-reported"],
+      ["Terminal-Bench Science 0.1","pct",[58.7,52.6,29.0,64.6,22.4],"Anthropic ran; Astra as reported by OpenAI"],
+      ["OSWorld 2.1 (partial)","pct",[81.8,80.7,74.0,null,null],"Anthropic-reported"],
+      ["Chartography (with tools)","pct",[89.0,88.4,83.4,null,null],"Anthropic-reported"]
+    ]},
+  fable52:{lab:"anthropic", model:"fable52", date:"9 Nov 2026", title:"Claude Fable 5.2 launch table",
+    src:["anthFable52"], cols:["fable52","fable51","opus55","astra","carbon"],
+    note:"Read from Anthropic's launch page on 12 Nov 2026. Each model at its highest available effort unless marked, with safeguards on for the Claude models. Fable and Mythos 5.2 are the same underlying model with different safeguards, so rows Anthropic ran on Mythos appear in the Fable columns and say so. On CyScenarioBench each lab scored its own set of tasks, and OpenAI's 61% there is for GPT-6 Cyber rather than GPT-6 Astra, so it is left out. AA-Briefcase is printed both as a rubric score and as an Elo rating; both are shown.",
+    rows:[
+      ["FrontierCode 2.0","pct",[49.1,32.4,45.5,42.8,41.1],"Anthropic-reported; Fables at xhigh, Carbon at medium"],
+      ["FrontierSWE v2","pct",[69.9,56.3,62.3,65.5,61.2],"Anthropic-reported"],
+      ["AutomationBench","pct",[51.4,31.4,42.5,41.4,53.9],"Anthropic-reported"],
+      ["Terminal-Bench-Science 0.1","pct",[74.6,52.6,58.7,68.1,64.8],"Anthropic-reported; Mythos 5.2 scores 75.3"],
+      ["CyScenarioBench","pct",[76.3,61.7,67.6,null,null],"Mythos 5.2 and 5.1; Opus without safeguards"],
+      ["CVE Rediscovery","pct",[89.6,78.3,81.3,null,null],"Anthropic internal; Mythos models; Opus without safeguards",true],
+      ["De novo binder design (24 hr)","pts",[85.1,79.1,82.6,null,null],"Mythos 5.2 and 5.1; Opus without safeguards"],
+      ["WANDR (relaxed score)","pct",[82.1,68.7,72.3,null,null],"Perplexity's benchmark; Anthropic-reported"],
+      ["OSWorld 2.1 (offline set, partial)","pct",[89.3,83.5,87.2,79.5,81.5],"Anthropic-reported"],
+      ["RoboDojo Sim","pct",[64.9,27.6,39.4,29.8,null],"Anthropic ran all models internally"],
+      ["AA-Briefcase v1.1 (rubric)","pct",[66.1,61.5,61.2,52.0,61.8],"Artificial Analysis"],
+      ["AA-Briefcase v1.1 (Elo)","elo",[1785,1669,1800,1569,1611],"Artificial Analysis"],
+      ["Remote Labor Index","pct",[41.3,17.9,21.3,20.8,null],"Anthropic-reported; Fable 5.2 at high effort"],
+      ["Humanity's Last Exam (with tools)","pct",[74.2,65.6,67.7,57.2,null],"Anthropic-reported"],
+      ["Chartography (no tools)","pct",[73.4,44.8,64.4,71.0,72.5],"Anthropic-reported"]
+    ]},
+  google:{lab:"google", model:"argon", date:"30 Sep 2026", title:"Gemini 4 Argon comparison table",
+    src:["googleCard","googleMethod"], cols:["argon","astra","fable51","opus55"],
+    note:"From Google DeepMind's model card and evaluation methodology, read 26 Oct 2026. Emergent's reproduction, used in revisions 1 and 2, matches every row. Google reports rivals at their maximum setting where published. Third-party rows do not guarantee matched harnesses or settings.",
+    rows:[
+      ["Vals Index","pct",[68.9,63.1,65.8,67.0],"Third party (Vals AI)"],
+      ["AutomationBench","pct",[51.3,41.4,31.4,42.5],"Third party (Zapier, private set)"],
+      ["Vals Finance Agent v2","pct",[65.4,53.5,58.9,58.6],"Third party (Vals AI)"],
+      ["Harvey Legal Agent","pct",[19.6,5.4,6.7,3.8],"Third party (Vals AI)"],
+      ["DeepSWE v1.1","pct",[77.9,74.1,67.4,74.2],"Google ran Argon; Astra leaderboard; Claude system cards"],
+      ["FrontierSWE v2","pct",[55.0,65.5,56.3,62.3],"Third party (Proximal)"],
+      ["Vibe Code Bench","pct",[91.9,89.6,90.3,90.3],"Third party (Vals AI)"],
+      ["Terminal-Bench 4.0","pct",[57.4,58.2,57.9,66.4],"Google ran Argon; rivals from leaderboard"],
+      ["PostTrainBench","pct",[45.3,44.3,40.2,49.3],"Google ran all models"],
+      ["Terminal-Bench Science 0.1","pct",[57.6,68.1,52.6,63.3],"Google ran Argon; rivals from leaderboard"],
+      ["LABBench 2","pct",[88.8,85.4,68.6,73.1],"Google ran all models"],
+      ["RiemannBench","pct",[76.0,72.0,65.6,69.6],"Third party (Surge)"],
+      ["GraphWalks up to 128K","pct",[99.7,98.7,91.4,90.6],"Google ran all models"],
+      ["GraphWalks 256K–1M","pct",[84.2,71.8,65.0,66.8],"Google ran all models"],
+      ["Agent's Last Exam","pct",[39.5,34.2,null,38.2],"Google ran Argon; rivals from leaderboard; binary pass rate"],
+      ["OSWorld 2.0 (offline subset)","pct",[69.2,72.6,null,null],"Google ran Argon; Astra from OpenAI"],
+      ["Chartography","pct",[71.6,71.0,46.2,66.3],"Third party (Surge), no tools"],
+      ["LVBench","pct",[91.7,87.5,79.7,83.7],"Google ran all models"],
+      ["CWE-bench v1","pct",[68.0,68.0,58.0,67.0],"Third party (CWE-bench)"]
+    ]},
+  carbon:{lab:"google", model:"carbon", date:"28 Oct 2026", title:"Gemini 4 Carbon model card table",
+    src:["googleCarbonCard","googleCarbonMethod","googleCarbon"], cols:["carbon","argon","astra","opus55","fable51"],
+    note:"From Google DeepMind's Carbon model card (published 10 Nov 2026, results as of October) and its methodology PDF, read 12 Nov 2026. The 28 Oct announcement shows the same table as an image. Google ran Gemini at its highest thinking setting and otherwise takes rivals' self-reported figures at maximum effort. Rows marked AA are Artificial Analysis runs that Google quotes for every column. Cybersecurity rows reflect Carbon accessed through Google's Fairwind Program, evaluated without guardrails.",
+    rows:[
+      ["AA Intelligence Index v5.0","pts",[59,50,57,58,49],"Artificial Analysis"],
+      ["Vals Index v2.2","pct",[70.4,69.2,65.0,70.2,null],"Third party (Vals AI)"],
+      ["SWE-sweep","pct",[9.6,4.3,9.5,3.6,2.9],"Google ran Carbon; rivals from public leaderboard"],
+      ["FrontierSWE 2","pct",[61.2,55.0,65.5,62.3,56.3],"Third party (Proximal leaderboard)"],
+      ["Terminal-Bench 4.0 (AA)","pct",[65.2,57.1,59.1,59.6,52.0],"Artificial Analysis"],
+      ["Agents' Last Exam v1.1 (score)","pct",[77.4,69.0,73.1,71.6,null],"Google ran Gemini; rivals from public leaderboard"],
+      ["OSWorld 2.1 (offline subset, partial)","pct",[81.5,74.7,80.9,87.2,76.8],"Google ran Gemini; rivals from their labs' cards"],
+      ["AutomationBench (private set)","pct",[53.9,51.3,41.4,42.5,31.4],"Third party (Zapier leaderboard)"],
+      ["Vending-Bench 2 (bank balance)","usd",[16484,13718,15515,9235,5422],"Third party (Andon Labs leaderboard)"],
+      ["Chartography (no tools)","pct",[72.5,71.6,71.0,66.3,46.2],"Third party (Surge leaderboard)"],
+      ["Blueprint-Bench 2 (similarity)","pct",[58.6,54.4,49.7,51.2,41.9],"Third party (Andon Labs leaderboard)"],
+      ["GraphWalks 256K–1M (BFS F1)","pct",[96.2,84.2,71.8,66.8,65.0],"Google ran all models"],
+      ["RiemannBench","pct",[80.0,76.0,72.0,69.6,65.6],"Third party (Surge leaderboard)"],
+      ["Terminal-Bench-Science 0.1 (AA)","pct",[64.8,52.9,63.3,59.0,43.3],"Artificial Analysis"],
+      ["CWE-bench v1","pct",[71.0,68.0,68.0,67.0,58.0],"Third party (Collinear leaderboard)"],
+      ["ExploitGym","pct",[54.8,42.0,42.4,34.5,null],"Google ran Gemini; rivals from their labs' cards"],
+      ["SEC-bench Pro","pct",[88.2,83.4,85.4,null,null],"Google ran Gemini; Astra from OpenAI"]
+    ]},
+  hydrogen:{lab:"google", model:"hydrogen", date:"12 Nov 2026", title:"Gemini 4 Hydrogen model card table",
+    src:["googleHydrogenCard","googleHydrogenMethod","googleHydrogen"], cols:["hydrogen","sonnet55","terra"],
+    note:"From Google DeepMind's Hydrogen model card and methodology PDF, read 12 Nov 2026. Google compares Hydrogen, at its highest thinking setting, with Claude Sonnet 5.5 and GPT-6.1 Terra at theirs, and ran Sonnet 5.5 itself on OSWorld and Agents' Last Exam. The Terminal-Bench row is version 4.1 with cheating-adjusted accuracy, so it is not the Terminal-Bench 4.0 used elsewhere in this atlas. Artificial Analysis measured Hydrogen at 54.0% on version 4.0 at high effort.",
+    rows:[
+      ["SWE-sweep","pct",[13.5,3.1,5.8],"Google ran Hydrogen; rivals from public leaderboard"],
+      ["Terminal-Bench 4.1 (cheating-adjusted)","pct",[57.0,63.9,null],"Google ran Hydrogen at high effort; Sonnet from public leaderboard"],
+      ["Agents' Last Exam v1.1 (score)","pct",[71.6,60.4,69.8],"Google ran Hydrogen and Sonnet; Terra from public leaderboard"],
+      ["AutomationBench-AA","pct",[76.1,71.8,60.2],"Artificial Analysis leaderboard"],
+      ["Vending-Bench 2 (bank balance)","usd",[14549,11165,9107],"Third party (Andon Labs leaderboard)"],
+      ["OSWorld 2.1 (offline subset, partial)","pct",[77.6,83.9,74.2],"Google ran Hydrogen and Sonnet; Terra from OpenAI's system card"],
+      ["MKA (Climb WSR accuracy)","pct",[53.4,52.0,43.8],"Google ran Hydrogen; rivals from Artificial Analysis"],
+      ["Chartography (no tools)","pct",[66.6,61.6,63.2],"Google ran Hydrogen and Terra; Sonnet from Anthropic's card"],
+      ["Terminal-Bench-Science 0.1","pct",[51.4,59.9,58.3],"Google ran Hydrogen; rivals from public leaderboard"],
+      ["HLE-Diamond","pct",[58.8,53.3,47.3],"Artificial Analysis leaderboard"]
+    ]},
+  neon:{lab:"google", model:"neon", date:"18 Nov 2026", title:"Gemini 4 Neon model card table",
+    src:["googleNeonCard","googleNeonMethod","googleNeon"], cols:["neon","opus55","sol62"],
+    note:"From Google DeepMind's Neon model card and methodology PDF, read 19 Nov 2026 (results as of November). Google ran Neon at its highest thinking setting and takes rivals' self-reported figures at maximum effort, or the best available when none is published. GPT-6.2 Sol had been out one day when the card appeared. The Terminal-Bench row is version 4.1 with cheating-adjusted accuracy, not the 4.0 used elsewhere in this atlas; Neon's figure is an Artificial Analysis run in Antigravity CLI. SWE-sweep is printed in two harnesses: each lab's own agent (Antigravity CLI, Claude Code, Codex) and a shared mini-SWE harness. Cybersecurity rows were run without safety filters.",
+    rows:[
+      ["AA Intelligence Index v5.0.1","pts",[61,59,57],"Artificial Analysis"],
+      ["Vals Index v2.2","pct",[70.9,70.1,66.1],"Third party (Vals AI)"],
+      ["CursorBench 4.1","pct",[65.4,58.1,null],"Cursor"],
+      ["Terminal-Bench 4.1 (cheating-adjusted)","pct",[65.2,65.8,61.5],"Neon: AA run; rivals from public leaderboard"],
+      ["FrontierCode 2.0 (main score)","pct",[46.2,47.3,43.8],"Public leaderboard; Neon at high thinking"],
+      ["SWE-sweep (provider harness)","pct",[39.0,10.1,8.3],"Google ran all models, each in its lab's agent"],
+      ["SWE-sweep (mini-SWE harness)","pct",[12.8,3.6,11.6],"Google ran all models"],
+      ["AutomationBench","pct",[56.3,42.5,41.3],"Third party (Zapier leaderboard)"],
+      ["Agents' Last Exam v1.1 (score)","pct",[75.8,71.6,73.0],"Google ran Neon; Opus from leaderboard; Sol from OpenAI's system card"],
+      ["RiemannBench","pct",[84.0,80.0,80.0],"Third party (Surge leaderboard)"],
+      ["Terminal-Bench-Science 0.1","pct",[70.5,63.3,68.0],"Google ran Neon; rivals from public leaderboard"],
+      ["HLE-Diamond","pct",[71.3,67.9,64.0],"Artificial Analysis leaderboard"],
+      ["MKA (Climb WSR accuracy)","pct",[56.5,53.0,52.7],"Artificial Analysis leaderboard"],
+      ["Chartography (no tools)","pct",[73.5,66.3,75.1],"Google ran Neon and Sol; Opus from Anthropic's card"],
+      ["LVBench","pct",[89.0,83.7,87.6],"Google ran all models, vision only"],
+      ["GraphWalks 256K–1M (BFS F1)","pct",[95.2,66.8,80.1],"Google ran all models"],
+      ["CWE-bench v2","pct",[70.7,67.1,66.0],"Third party (Collinear leaderboard)"],
+      ["SEC-bench Pro","pct",[90.5,null,88.3],"Google ran Neon; Sol from OpenAI"],
+      ["WebExploitBench v1.2","pct",[51.3,37.1,null],"Google ran; validated by AgentCyberRange"]
+    ]},
+  meta:{lab:"meta", model:"wonderfull", date:"12 Oct 2026", title:"Muse Wonder model card table",
+    src:["metaCard"], cols:["wonderfull","wonder","fable51","astra","opus55"],
+    note:"Read from Meta's model card on 26 Oct 2026, where the table is an image; revisions 1 and 2 used DEV Community and MindStudio reproductions, which match every row. All models at max effort. Meta's card says competitor runs are best-effort. Rows marked internal are Meta's own benchmarks. SWE-Marathon ran competitors in different harnesses, and Wonder Full at xhigh.",
+    rows:[
+      ["Personal Superintelligence Index","pts",[59.1,54.3,49.9,54.5,55.2],"Meta internal",true],
+      ["Harvey LAB-AA","pct",[13.1,10.0,6.4,8.6,4.2],"Artificial Analysis version 1.1"],
+      ["Vals Finance Agent v2","pct",[59.1,56.6,58.9,53.5,58.6],"Vals AI"],
+      ["HealthBench Pro","pct",[62.3,60.5,62.1,65.3,65.6],"Meta ran Muse, Astra; Claude system cards"],
+      ["AutomationBench-AA","pct",[45.4,39.1,32.1,41.6,41.2],"Artificial Analysis version"],
+      ["GDP.pdf","pct",[33.2,30.8,27.6,34.2,30.6],"Surge"],
+      ["JobBench","pct",[75.3,70.5,73.1,66.1,75.4],"Source not stated"],
+      ["OSWorld V2.1 (partial)","pct",[78.4,72.6,80.7,75.8,81.8],"Meta ran; Opus 5.5 is Anthropic's figure"],
+      ["OSWorld V2.1 (binary)","pct",[39.4,34.3,43.1,34.3,null],"Meta ran; no Opus 5.5 binary figure"],
+      ["MemoryBench","pct",[85.5,85.6,79.0,81.4,81.5],"Meta internal, LLM judge",true],
+      ["Terminal-Bench 4.0-AA","pct",[57.1,52.0,52.0,59.1,59.6],"Artificial Analysis"],
+      ["DeepSWE 1.1","pct",[79.0,78.8,67.4,74.1,74.2],"Datacurve; Astra from OpenAI; Fable from Anthropic"],
+      ["SWE-Marathon","pct",[57.5,53.1,45.6,42.5,46.3],"Abundant AI; harnesses differ"],
+      ["ProgramBench","pct",[59.0,50.0,55.5,52.5,70.5],"All models in mini-swe-agent"],
+      ["AA Intelligence Index","pts",[56,52,53,53,58],"Artificial Analysis (independent)"]
+    ]},
+  ember:{lab:"meta", model:"ember", date:"9 Nov 2026", title:"Muse Ember launch table",
+    src:["metaEmber"], cols:["ember","haiku55","luna"],
+    note:"Read from Meta's Muse Ember post on 12 Nov 2026. Every model at max effort. Meta compares Ember only with the small models from Anthropic and OpenAI. Rows suffixed AA are Artificial Analysis versions; Meta labels its AutomationBench-AA figures strict pass@1. Terminal-Bench uses each model's best published harness, and Agents' Last Exam is Meta's own run on the Linux subset. OSWorld 2.1 is printed as partial and binary scores; both are shown.",
+    rows:[
+      ["AutomationBench-AA (strict pass@1)","pct",[37.8,13.9,20.2],"Artificial Analysis"],
+      ["Agents' Last Exam (Linux subset)","pct",[61.6,57.0,57.1],"Meta ran all models"],
+      ["Personal Superintelligence Index","pct",[46.8,36.1,37.0],"Meta internal",true],
+      ["Terminal-Bench 4.0","pct",[40.9,39.2,16.4],"Best published harness for each model"],
+      ["Coding Agent Index-AA","pts",[46,37,31],"Artificial Analysis"],
+      ["FrontierCode 2.0-AA","pct",[27.2,34.9,25.2],"Artificial Analysis"],
+      ["GDP.pdf-AA","pct",[22.8,20.8,22.8],"Artificial Analysis"],
+      ["OSWorld 2.1 (partial)","pct",[69.5,68.9,50.5],"Meta-reported"],
+      ["OSWorld 2.1 (binary)","pct",[33.8,27.8,17.0],"Meta-reported"],
+      ["PerceptionBench (with tools)","pct",[80.6,78.6,62.8],"Meta-reported"],
+      ["AA Intelligence Index","pts",[36,36,28],"Artificial Analysis"]
+    ]},
+  ember11:{lab:"meta", model:"ember11", date:"8 Dec 2026", title:"Muse Ember 1.1 launch table",
+    src:["metaEmber11","siliconEmber11"], cols:["ember11","ember","haiku55","luna"],
+    note:"Read from Meta's Muse Ember 1.1 post on 12 Dec 2026. Every model at max effort, except Claude Haiku 5.5 at high on the two Arena rows. Rows suffixed AA are Artificial Analysis versions. Terminal-Bench is version 4.1 run in mini-swe-agent, so it stays out of the Terminal-Bench 4.0 chart. Personal Superintelligence Index is Meta's internal benchmark; Meta now prints 46.7 for the first Ember and 37.8 for GPT-6 Luna, against 46.8 and 37.0 in its November post. The Coding Agent Index-AA figures are lower for all three returning models than in the November post (see Disagreements). Meta's cost chart places Haiku 5.5's top point at $0.411 a task; the leaderboard read on 12 Dec gives $1.87.",
+    rows:[
+      ["AutomationBench-AA","pct",[42.2,37.8,13.9,20.2],"Artificial Analysis version"],
+      ["Agents' Last Exam","pct",[66.4,61.6,57.0,57.1],"Meta table"],
+      ["Personal Superintelligence Index","pct",[50.6,46.7,36.1,37.8],"Meta internal",true],
+      ["Agent Arena Index","elo",[1125,1098,1103,1100],"Meta table; Haiku at high"],
+      ["Terminal-Bench 4.1-AA","pct",[54.0,41.9,33.3,12.6],"Artificial Analysis version, mini-swe-agent"],
+      ["Coding Agent Index-AA","pts",[46,40,30,26],"Artificial Analysis version"],
+      ["FrontierCode 2.0.1-AA","pct",[29.7,27.0,34.9,25.2],"Artificial Analysis version"],
+      ["Arena-3D","elo",[1690,1577,1630,1586],"Meta table; Haiku at high"],
+      ["GDP.pdf-AA","pct",[27.4,22.8,20.8,22.8],"Artificial Analysis version"],
+      ["OSWorld 2.1 (partial)","pct",[75.7,69.5,68.9,50.5],"Meta-reported"],
+      ["OSWorld 2.1 (binary)","pct",[39.1,33.8,27.8,17.0],"Meta-reported"],
+      ["AA Intelligence Index v5.0.2","pts",[41,36,37,28],"Artificial Analysis"],
+      ["Vals Index","pct",[61.7,58.1,57.0,50.3],"Third party (Vals AI)"]
+    ]},
+  xai:{lab:"xai", model:"grok47", date:"21 Sep 2026", title:"Grok 4.7 launch table",
+    src:["cursor","marktech"], cols:["grok47","grok46","gpt56sol","fable51"],
+    note:"Grok 4.7 at xHigh (DeepSWE at high), Grok 4.6 at High, GPT-5.6 Sol and Fable 5.1 at Max. Compares against the previous OpenAI generation.",
+    rows:[
+      ["CursorBench 4.0","pct",[46.3,40.4,41.7,51.8],"Cursor"],
+      ["DeepSWE v1.1","pct",[71.0,65.2,72.7,70.0],"SpaceXAI-reported"],
+      ["EEBench","pct",[64.0,53.0,39.4,56.4],"SpaceXAI-reported"],
+      ["AA-Briefcase v1.1","elo",[1657,1546,1487,1678],"Artificial Analysis"],
+      ["Terminal-Bench 4.0","pct",[37.6,20.3,37.3,57.9],"SpaceXAI-reported"],
+      ["Harvey Legal Agent","pct",[19.6,15.8,2.5,6.7],"Vals AI"],
+      ["HealthBench Professional","pct",[56.7,48.5,60.5,62.1],"SpaceXAI-reported"]
+    ]}
+};
+const TABLE_ORDER = ["openai","oai63","anthropic","fable52","google","carbon","hydrogen","neon","meta","ember","ember11","xai"];
+
+/* ---------- Muse Spark Open card (rivals outside this atlas) ---------- */
+const OPEN = {model:"sparkopen", date:"15 Oct 2026", setting:"xhigh", src:["metaOpen","metaOpenBlog"],
+  note:"Meta compares Muse Spark Open, its open-weight model, only with other open-weight models: Inkling, Nemotron 3 Ultra, Beam, Mistral Large 4, Qwen3.8-2.4T-A95B, GLM 5.3 and Kimi K3. None of those is in this atlas, so the card sits apart from the lab tables. The two safety rows, where lower is better, are left out. Artificial Analysis values are from its leaderboard data, read 26 Oct 2026 when the index was v4.3, rounded to one decimal.",
+  rows:[
+    // [benchmark as printed, unit, Spark Open, best open-weight rival in Meta's table, its value, Artificial Analysis run of the same test]
+    ["AA Intelligence Index","pts",39,"GLM 5.3 (max)",45,38.9],
+    ["JobBench","pct",61.8,"GLM 5.3 (max)",61.4,null],
+    ["MCP-Atlas","pct",89.2,"Qwen3.8-2.4T-A95B (xhigh)",84.5,null],
+    ["GDPVal-AA v2","elo",1401,"GLM 5.3 (max)",1653,1401],
+    ["OSWorld Verified","pct",80.4,"Kimi K3 (max)",84.8,null],
+    ["Toolathlon Verified","pct",72.8,"Kimi K3 (max)",76.5,null],
+    ["HLE-Diamond (no tools)","pct",26.1,"Kimi K3 (max)",22.2,null],
+    ["AA Omniscience","pts",25,"Kimi K3 (max)",20,24.7],
+    ["SciCode","pct",58.5,"Kimi K3 (max)",59.5,58.4],
+    ["HLE (w/ tools)","pct",61.0,"GLM 5.3 (max)",62.5,null],
+    ["GPQA Diamond","pct",89.0,"Qwen3.8 (xhigh) and Kimi K3 (max)",93.5,89.0],
+    ["DeepSWE 1.1, preferred harness","pct",60,"Kimi K3 (max)",68,null],
+    ["SWE-Atlas-QnA, preferred harness","pct",58,"Kimi K3 (max)",66,null],
+    ["Terminal-Bench 2.1, Terminus 2 agent","pct",76.4,"Kimi K3 (max)",85.0,76.4],
+    ["ZeroBench (w/ tools)","pct",50.0,"Kimi K3 (max)",41.0,null],
+    ["BabyVision (w/ tools)","pct",80.2,"Kimi K3 (max)",85.7,null],
+    ["SimpleVQA (w/ tools)","pct",73.6,"Kimi K3 (max)",71.9,null],
+    ["WorldVQA (w/ tools)","pct",49.4,"Kimi K3 (max)",51.0,null],
+    ["IntPhys2","pct",68.3,"Kimi K3 (max)",60.3,null],
+    ["VideoMMEv2","pct",61.5,"Kimi K3 (max)",65.4,null]
+  ],
+  tb4aa:8.1};
+OPEN.lead = OPEN.rows.filter(r=>r[2]>r[4]).length;
+OPEN.trail = OPEN.rows.filter(r=>r[2]<r[4]).length;
+
+function scoreRows(t){
+  return t.rows.map(r=>{
+    const [b,unit,vals,srcNote,internal] = r;
+    const own=[], out=[];
+    t.cols.forEach((m,i)=>{ const v=vals[i]; if(v==null) return; (M[m].lab===t.lab?own:out).push({m,v}); });
+    const pub = t.lab==="meta" ? d3.max(own,d=>d.v) : vals[0];
+    const pubM = t.lab==="meta" ? own.find(d=>d.v===pub).m : t.cols[0];
+    let status="norival", best=null, bestM=null;
+    if(out.length){
+      best=d3.max(out,d=>d.v); bestM=out.find(d=>d.v===best).m;
+      status = pub>best?"lead":pub===best?"tie":"trail";
+    }
+    return {b,unit,vals,srcNote,internal:!!internal,pub,pubM,best,bestM,status};
+  });
+}
+Object.values(TABLES).forEach(t=>{ t.scored=scoreRows(t); const c=s=>t.scored.filter(r=>r.status===s).length;
+  t.lead=c("lead"); t.tie=c("tie"); t.trail=c("trail"); t.norival=c("norival"); t.contested=t.lead+t.tie+t.trail; });
+
+/* ---------- independent index (AA v5.0.2, top effort, read 12 Dec 2026) ---------- */
+// Fable 5.1 and Muse Spark 1.3 are deprecated on the leaderboard and have no v5 score.
+// GPT-6 Astra, GPT-6.1 Sol and Gemini 3.8 Flash were marked deprecated between 12 and 19 Nov; their values (index, ladder, speed) are v5.0.1 from the 12 Nov read.
+// GPT-6.2 Astra and the first Muse Ember were not listed as current on 12 Dec; their values are v5.0.1 from the 19 Nov read.
+// v5.0.2 (8 Dec 2026) replaces Terminal-Bench 4.0 with 4.1; entries with ver:"5.0.1" are on the earlier version.
+const OLD12 = "Index v5.0.1, read 12 Nov; marked deprecated on the leaderboard by 19 Nov";
+const OLD19 = "Index v5.0.1, read 19 Nov; not listed as current on the leaderboard on 12 Dec";
+const INDEX = [
+  {m:"fable52",v:65},{m:"astra63",v:64,eff:"max"},{m:"neon",v:62,eff:"xhigh"},{m:"astra62",v:62,ver:"5.0.1",note:OLD19,tag:"19 Nov"},{m:"carbon",v:60,eff:"high"},{m:"opus55",v:59},
+  {m:"astra",v:57,ver:"5.0.1",note:OLD12,tag:"12 Nov"},{m:"sol62",v:57},
+  {m:"sol61",v:55,ver:"5.0.1",note:OLD12,tag:"12 Nov"},{m:"sonnet55",v:55},{m:"hydrogen",v:54,eff:"xhigh"},
+  {m:"terra",v:51},{m:"argon",v:51,eff:"high"},{m:"wonderfull",v:50},{m:"wonder",v:44},{m:"ember11",v:41},{m:"haiku55",v:37},{m:"ember",v:36,ver:"5.0.1",note:OLD19,tag:"19 Nov"},{m:"grok47",v:35,eff:"xhigh"},
+  {m:"flash38",v:31,eff:"high",ver:"5.0.1",note:OLD12,tag:"12 Nov"},{m:"luna",v:28},{m:"sparkopen",v:25,eff:"xhigh"}
+];
+// [effort, index, USD per index task]; GPT-6.3 Astra's persistent mode has no time per task on the leaderboard
+const LADDERS = {
+  fable52:[["low",54,3.10],["medium",56,3.80],["high",62,9.08],["xhigh",62,14.83],["max",65,26.54]],
+  astra63:[["low",43,0.39],["medium",57,1.01],["high",61,1.95],["xhigh",62,2.74],["max",64,6.13],["persistent",63,18.53]],
+  opus55:[["low",35,0.98],["medium",48,2.45],["high",52,3.46],["xhigh",58,6.05],["max",59,10.04]],
+  sonnet55:[["low",26,0.51],["medium",31,0.78],["high",41,1.64],["xhigh",50,4.09],["max",55,10.02]],
+  haiku55:[["low",19,0.12],["medium",25,0.34],["high",30,0.66],["xhigh",35,1.09],["max",37,1.87]],
+  astra62:[["low",46,0.66],["medium",57,1.62],["high",60,2.07],["xhigh",62,2.52],["max",62,4.00]],
+  sol62:[["low",41,0.18],["medium",52,0.41],["high",55,0.56],["xhigh",56,0.65],["max",57,1.01]],
+  astra:[["low",43,1.42],["medium",52,2.73],["high",55,3.24],["xhigh",55,3.66],["max",57,6.24]],
+  sol61:[["low",35,0.16],["medium",46,0.36],["high",50,0.59],["xhigh",52,0.76],["max",55,1.27]],
+  terra:[["non-reasoning",30,0.23],["low",29,0.0713],["medium",38,0.17],["high",43,0.26],["xhigh",45,0.40],["max",51,0.96]],
+  luna:[["non-reasoning",9,0.0985],["low",10,0.0056],["medium",18,0.0459],["high",21,0.0845],["xhigh",23,0.14],["max",28,0.20]],
+  carbon:[["low",54,7.19],["medium",58,6.59],["high",60,7.76]],
+  neon:[["low",44,0.88],["medium",55,1.90],["high",60,3.74],["xhigh",62,6.44]],
+  hydrogen:[["low",27,0.37],["medium",41,0.80],["high",51,1.87],["xhigh",54,3.16]],
+  argon:[["medium",48,8.63],["high",51,7.06]],
+  flash38:[["medium",30,6.26],["high",31,7.77]],
+  grok47:[["low",31,3.72],["high",35,9.39],["xhigh",35,12.43]],
+  wonder:[["high",41,4.56],["max",44,6.95]],
+  ember11:[["max",41,0.0773]],
+  ember:[["xhigh",34,0.12],["max",36,0.14]],
+  sparkopen:[["xhigh",25,1.77]]
+};
+// median output tokens per second at each model's top effort. The leaderboard showed this until 19 Nov 2026 (astra, sol61, flash38: 12 Nov);
+// on 12 Dec it shows time per task instead, so astra63 and ember11 come from their AA model pages, read 12 Dec 2026.
+const SPEED = {fable52:110,astra63:60,astra62:48,neon:110,carbon:49,opus55:112,sonnet55:143,haiku55:251,astra:35,sol62:72,sol61:51,terra:61,luna:100,argon:66,hydrogen:167,flash38:111,grok47:69,wonder:114,ember11:256,ember:466,sparkopen:167};
+
+/* ---------- Terminal-Bench 4.0 ---------- */
+const TB4 = [
+  {m:"sonnet55", self:{v:70.6,n:"Anthropic, Sonnet 5.5 page"}, rivals:[], aa:{v:63.6,n:"max effort · AA article and tosea.ai"}},
+  {m:"opus55", self:{v:66.4,n:"Anthropic, xhigh effort, ±2.6 SE"}, rivals:[{by:"google",v:66.4,n:"Google Argon table, from leaderboard"},{by:"google",v:59.6,n:"Google Carbon table, quoting the AA run"}], aa:{v:59.6,n:"max effort"}},
+  {m:"carbon", self:{v:65.2,n:"Google's Carbon card quotes the AA run"}, rivals:[], aa:{v:65.2,n:"high effort, AA leaderboard data, read 12 Nov (AA's 28 Oct article printed 64)",src:"aaBoard"}},
+  {m:"astra", self:{v:57.9,n:"OpenAI's page; Anthropic's page says high effort; Anthropic cites the same figure"}, rivals:[{by:"anthropic",v:57.9,n:"Anthropic table, 'as reported by OpenAI'"},{by:"google",v:58.2,n:"Google Argon table, from the public leaderboard"},{by:"google",v:59.1,n:"Google Carbon table, quoting the AA run"}], aa:{v:59.1,n:"AA run, quoted in Meta's card"}},
+  {m:"argon", self:{v:57.4,n:"Google ran Argon"}, rivals:[], aa:{v:57.1,n:"high effort, AA leaderboard data (the Muse article prints 57; Google's Carbon card quotes 57.1)",src:"aaBoard"}},
+  {m:"wonderfull", self:{v:57.1,n:"Meta's card quotes the AA run"}, rivals:[], aa:{v:57.1,n:"AA run"}},
+  {m:"fable51", self:{v:55.8,n:"Anthropic, Fable 5.1 page"}, rivals:[{by:"openai",v:55.8,n:"OpenAI Astra table"},{by:"google",v:57.9,n:"Google Argon table"},{by:"xai",v:57.9,n:"SpaceXAI table, Max effort"},{by:"google",v:52.0,n:"Google Carbon table, quoting the AA run"}], aa:{v:52.0,n:"AA run, quoted in Meta's card"}},
+  {m:"wonder", self:{v:52.0,n:"Meta's card quotes the AA run"}, rivals:[], aa:{v:52.0,n:"AA run"}},
+  {m:"terra", self:{v:50.3,n:"OpenAI's Terra post, max effort"}, rivals:[], aa:{v:55.6,n:"max effort, AA leaderboard data, read 12 Nov",src:"aaBoard"}},
+  {m:"ember", self:{v:40.9,n:"Meta's Ember post, max effort, best published harness"}, rivals:[], aa:{v:40.9,n:"max effort, AA leaderboard data, read 12 Nov",src:"aaBoard"}},
+  {m:"haiku55", self:{v:39.2,n:"Anthropic, Haiku 5.5 page"}, rivals:[{by:"meta",v:39.2,n:"Meta Ember table, best published harness"}], aa:{v:32.8,n:"max effort, AA leaderboard data, read 26 Oct and 12 Nov",src:"aaBoard"}},
+  {m:"grok47", self:{v:37.6,n:"Cursor page, xHigh (some outlets print 38.0)"}, rivals:[], aa:{v:25.8,n:"xhigh effort, AA leaderboard data, read 26 Oct",src:"aaBoard"}}
+];
+
+/* ---------- discrepancy cases ---------- */
+const CASES = [
+  {m:"neon", b:"Terminal-Bench 4.1", unit:"pct", why:"Google's Neon card prints 65.2, an Artificial Analysis run in Antigravity CLI. OpenAI's GPT-6.3 Astra table, published 23 days later, prints 61.2 for the same model and version. The Opus 5.5 figure, 65.8, is the same in both tables.",
+    pts:[{by:"google",v:65.2,l:"Google (own), AA run"},{by:"openai",v:61.2,l:"OpenAI GPT-6.3 Astra table"}]},
+  {m:"ember", b:"Coding Agent Index-AA", unit:"pts", why:"Meta's two Ember posts, a month apart, print lower figures for all three returning models: the first Ember 46 then 40, Claude Haiku 5.5 37 then 30, GPT-6 Luna 31 then 26. The posts do not say whether the index version changed.",
+    pts:[{by:"meta",v:46,l:"Meta, Ember post (9 Nov)"},{by:"meta",v:40,l:"Meta, Ember 1.1 post (8 Dec)"}]},
+  {m:"fable51", b:"Terminal-Bench 4.0", unit:"pct", why:"Anthropic and OpenAI print 55.8. Google and SpaceXAI both print 57.9, and SpaceXAI marks its run Max effort. Artificial Analysis measured 52.0.",
+    pts:[{by:"anthropic",v:55.8,l:"Anthropic (own)"},{by:"openai",v:55.8,l:"OpenAI table"},{by:"google",v:57.9,l:"Google table"},{by:"xai",v:57.9,l:"SpaceXAI table, Max"},{by:"indep",v:52.0,l:"Artificial Analysis"}]},
+  {m:"astra", b:"Terminal-Bench 4.0", unit:"pct", why:"The one flagship whose independent run came in above every published claim.",
+    pts:[{by:"openai",v:57.9,l:"OpenAI (own)"},{by:"anthropic",v:57.9,l:"Anthropic table"},{by:"google",v:58.2,l:"Google table"},{by:"indep",v:59.1,l:"Artificial Analysis"}]},
+  {m:"opus55", b:"Terminal-Bench 4.0", unit:"pct", why:"Google's two tables, sixteen days apart, print different figures for the same model. The Argon table repeats Anthropic's own 66.4. The Carbon table quotes Artificial Analysis's run, 59.6, for every column.",
+    pts:[{by:"anthropic",v:66.4,l:"Anthropic (own), xhigh"},{by:"google",v:66.4,l:"Google Argon table"},{by:"google",v:59.6,l:"Google Carbon table"},{by:"indep",v:59.6,l:"Artificial Analysis, max"}]},
+  {m:"opus55", b:"Terminal-Bench Science 0.1", unit:"pct", why:"Google's three tables give two different figures. The Argon table printed 63.3, above Anthropic's own 58.7. The Carbon table switched to Artificial Analysis's run, 59.0, which sits within the ±3.5 to 5 point standard error Anthropic gives for this test. The Neon table, citing the public leaderboard, returns to 63.3.",
+    pts:[{by:"anthropic",v:58.7,l:"Anthropic (own)"},{by:"google",v:63.3,l:"Google Argon table"},{by:"google",v:59.0,l:"Google Carbon table (AA run)"},{by:"google",v:63.3,l:"Google Neon table, from leaderboard"},{by:"indep",v:59.0,l:"Artificial Analysis"}]},
+  {m:"fable51", b:"Terminal-Bench Science 0.1", unit:"pct", why:"Anthropic, OpenAI and Google's Argon table all print 52.6. Artificial Analysis's run, which Google's Carbon table quotes, is 9.3 points lower.",
+    pts:[{by:"anthropic",v:52.6,l:"Anthropic (own)"},{by:"openai",v:52.6,l:"OpenAI Astra table"},{by:"google",v:52.6,l:"Google Argon table"},{by:"google",v:43.3,l:"Google Carbon table (AA run)"}]},
+  {m:"fable51", b:"OSWorld 2.1 (offline subset, partial)", unit:"pct", why:"Google says it took rivals' offline-subset scores from their labs' published evaluations, yet prints 6.7 points less than Anthropic's own Fable 5.2 table does for the same variant. GPT-6 Astra differs by 1.4 points between the same two tables.",
+    pts:[{by:"anthropic",v:83.5,l:"Anthropic Fable 5.2 table"},{by:"google",v:76.8,l:"Google Carbon table"}]},
+  {m:"ember", b:"AutomationBench-AA", unit:"pct", why:"Meta labels its figure strict pass@1. Artificial Analysis's leaderboard data lists 68.1 for the same model and effort and does not say how that field is scored. Haiku 5.5 shows the same split: 13.9 in Meta's table, 35.4 on the leaderboard.",
+    pts:[{by:"meta",v:37.8,l:"Meta (own), strict pass@1"},{by:"indep",v:68.1,l:"Artificial Analysis leaderboard data"}]},
+  {m:"astra", b:"Terminal-Bench Science 0.1", unit:"pct", why:"OpenAI's later Sol post gives Astra a higher score than Astra's own launch did. Google's table uses the newer figure.",
+    pts:[{by:"openai",v:64.6,l:"OpenAI, Astra launch"},{by:"anthropic",v:64.6,l:"Anthropic table"},{by:"openai",v:68.1,l:"OpenAI, 6.1 Sol post"},{by:"google",v:68.1,l:"Google table"}]},
+  {m:"fable51", b:"DeepSWE v1.1", unit:"pct", why:"Three rival tables agree on 67.4. SpaceXAI ran Fable 5.1 at Max effort and got 70.0.",
+    pts:[{by:"google",v:67.4,l:"Google table"},{by:"openai",v:67.4,l:"OpenAI table"},{by:"meta",v:67.4,l:"Meta card"},{by:"xai",v:70.0,l:"SpaceXAI table, Max"}]},
+  {m:"opus55", b:"AutomationBench", unit:"pct", why:"Anthropic's 40.0 is Zapier's early-access run with no fallback model. OpenAI says GPT-6.1 Sol (35.4 at medium) beats Opus 5.5 by 2.2 points, which implies about 33.2.",
+    pts:[{by:"anthropic",v:40.0,l:"Anthropic (own), via Zapier"},{by:"google",v:42.5,l:"Google Carbon and Neon tables"},{by:"openai",v:33.2,l:"≈33.2 implied by OpenAI, medium",derived:true}]},
+  {m:"opus55", b:"Chartography", unit:"pct", why:"Tool access alone moves this score by about 25 points.",
+    pts:[{by:"anthropic",v:89.0,l:"Anthropic, with tools"},{by:"anthropic",v:64.4,l:"Anthropic, no tools"},{by:"google",v:66.3,l:"Google table"}]},
+  {m:"fable51", b:"AA Intelligence Index", unit:"pts", why:"Artificial Analysis has rebased the index twice since Fable 5.1 launched. Each number is right for its version, and none can be compared with the others.",
+    pts:[{by:"openai",v:65.7,l:"v4.1.1, quoted by OpenAI"},{by:"indep",v:53,l:"v4.3, Artificial Analysis"},{by:"google",v:49,l:"v5.0, quoted by Google"}]},
+  {m:"opus5", b:"FrontierCode v1.1 (Main)", unit:"pct", why:"OpenAI's Astra table gives Claude Opus 5 5.4 points more than Anthropic's own Opus 5.5 table does. Neither page says who ran the Opus 5 figure. Fable 5.1 differs less: 50.3 from Anthropic, 50.9 from OpenAI.",
+    pts:[{by:"anthropic",v:48.0,l:"Anthropic (own)"},{by:"openai",v:53.4,l:"OpenAI table"}]},
+  {m:"fable51", b:"HealthBench Professional", unit:"pct", why:"Meta takes Fable 5.1's score from Anthropic's system card. OpenAI ran Fable 5.1 itself with a GPT-5.4 grader and fell back to Opus 5 when Fable refused, and got 4 points less.",
+    pts:[{by:"meta",v:62.1,l:"Meta card, from Anthropic's system card"},{by:"xai",v:62.1,l:"SpaceXAI table"},{by:"openai",v:58.1,l:"OpenAI's own run"}]}
+];
+
+/* ---------- OSWorld variants ---------- */
+const OSW_COLS = ["2.0 offline subset","2.0 partial","2.0 strict","2.1 partial","2.1 binary","2.1 offline subset"];
+const OSW = [
+  {m:"fable52", c:{"2.1 offline subset":[89.3,"Anthropic, Fable 5.2 page"]}},
+  {m:"opus55", c:{"2.1 partial":[81.8,"Anthropic; Meta's card agrees"],"2.1 offline subset":[87.2,"Anthropic Fable 5.2 table; Google's Carbon table agrees"]}},
+  {m:"sonnet55", c:{"2.1 partial":[80.1,"Anthropic, Sonnet page"],"2.1 offline subset":[83.9,"Anthropic, Haiku page; Google's own run in the Hydrogen table agrees"]}},
+  {m:"fable51", c:{"2.0 partial":[77.9,"Anthropic, Fable page"],"2.0 strict":[41.7,"Anthropic, Fable page"],"2.1 partial":[80.7,"Anthropic Opus page; Meta card"],"2.1 binary":[43.1,"Meta card"],"2.1 offline subset":[83.5,"Anthropic Fable 5.2 table; Google's Carbon table prints 76.8"]}},
+  {m:"haiku55", c:{"2.1 partial":[68.9,"Meta Ember post"],"2.1 binary":[27.8,"Meta Ember post"],"2.1 offline subset":[72.4,"Anthropic, Haiku page"]}},
+  {m:"astra", c:{"2.0 offline subset":[72.6,"OpenAI's Astra page; Google table. Vellum lists 73.5"],"2.1 partial":[75.8,"Meta card"],"2.1 binary":[34.3,"Meta card"],"2.1 offline subset":[80.9,"Google Carbon table, from OpenAI's published evaluations; Anthropic's Fable 5.2 table prints 79.5"]}},
+  {m:"sol61", c:{"2.0 offline subset":[71.4,"OpenAI via Vellum, max effort"]}},
+  {m:"terra", c:{"2.1 offline subset":[74.2,"Google Hydrogen table, from OpenAI's system card"]}},
+  {m:"luna", c:{"2.1 partial":[50.5,"Meta Ember post"],"2.1 binary":[17.0,"Meta Ember post"],"2.1 offline subset":[48.9,"Anthropic, Haiku page"]}},
+  {m:"carbon", c:{"2.1 offline subset":[81.5,"Google Carbon card; Anthropic's Fable 5.2 table agrees"]}},
+  {m:"argon", c:{"2.0 offline subset":[69.2,"Google Argon table"],"2.1 offline subset":[74.7,"Google Carbon table"]}},
+  {m:"hydrogen", c:{"2.1 offline subset":[77.6,"Google Hydrogen card"]}},
+  {m:"wonderfull", c:{"2.1 partial":[78.4,"Meta card"],"2.1 binary":[39.4,"Meta card"]}},
+  {m:"wonder", c:{"2.1 partial":[72.6,"Meta card"],"2.1 binary":[34.3,"Meta card"]}},
+  {m:"ember", c:{"2.1 partial":[69.5,"Meta Ember post; the Ember 1.1 post agrees"],"2.1 binary":[33.8,"Meta Ember post; the Ember 1.1 post agrees"]}},
+  {m:"ember11", c:{"2.1 partial":[75.7,"Meta Ember 1.1 post"],"2.1 binary":[39.1,"Meta Ember 1.1 post"]}}
+];
+
+/* ---------- coding ---------- */
+// CursorBench 4.1 (board changed 18 Nov 2026), each model at its highest listed effort, read 19 Nov.
+// Not on the 4.1 board: Fable 5.1, Muse Wonder, Composer 2.5, and every GPT-6 and GPT-6.2 model.
+const CURSOR = [
+  {m:"neon",v:65.4,e:"Extra High",n:"Extra High effort. High scores 63.7 for $6.54 a task against $10.67. Google's Neon card prints the same figure"},
+  {m:"carbon",v:61.5,e:"High",n:"High effort, the highest listed. 60.4 on CursorBench 4.0"},
+  {m:"hydrogen",v:61.4,e:"Extra High",n:"Extra High effort, new on the board. High scores 57.3 (54.3 on CursorBench 4.0)"},
+  {m:"fable52",v:61.3,e:"Max",n:"Max effort. 60.0 on CursorBench 4.0"},
+  {m:"opus55",v:58.1,e:"Max",n:"Max effort. Google's Neon card prints the same figure; 57.8 on CursorBench 4.0"},
+  {m:"argon",v:56.5,e:"High",n:"High effort. 52.9 on CursorBench 4.0"},
+  {m:"sonnet55",v:54.4,e:"Max",n:"Max effort. 55.5 on CursorBench 4.0"},
+  {m:"grok47",v:48.6,e:"Extra High",n:"Extra High effort. 46.3 on CursorBench 4.0, the figure SpaceXAI's table prints"},
+  {m:"haiku55",v:48.4,e:"Max",n:"Max effort. Unchanged from CursorBench 4.0"},
+  {m:"grok46",v:44.3,e:"Extra High",n:"Extra High effort. 41.4 on CursorBench 4.0"},
+  {m:"spark13",v:41.9,e:"Max",n:"Max effort. 41.6 on CursorBench 4.0"},
+  {m:"gpt56sol",v:40.9,e:"Max",n:"Max effort. 41.7 on CursorBench 4.0"}
+];
+const AGENTS = [
+  {m:"wonderfull",l:"Muse Code + Wonder Full",v:68},
+  {m:"sonnet55",l:"Claude Code + Sonnet 5.5",v:68},
+  {m:"opus55",l:"Claude Code + Opus 5.5",v:66},
+  {m:"wonder",l:"Muse Code + Muse Wonder",v:63},
+  {m:"spark13",l:"Muse Code + Spark 1.3",v:54}
+];
+
+/* ---------- timeline ---------- */
+const EVENTS = [
+  {lab:"anthropic",d:"2026-09-01",m:"fable51",l:"Claude Fable 5.1",s:"$10 / $50 · + Mythos 5.1",pos:"up"},
+  {lab:"anthropic",d:"2026-09-22",m:"opus55",l:"Claude Opus 5.5",s:"$4 / $20",pos:"up"},
+  {lab:"anthropic",d:"2026-09-28",m:"sonnet55",l:"Claude Sonnet 5.5",s:"$2 / $10",pos:"down"},
+  {lab:"anthropic",d:"2026-10-07",m:"haiku55",l:"Claude Haiku 5.5",s:"$0.10 / $0.50",pos:"up"},
+  {lab:"anthropic",d:"2026-11-09",m:"fable52",l:"Claude Fable 5.2",s:"$8 / $40 · + Mythos 5.2",pos:"down",anchor:"end"},
+  {lab:"openai",d:"2026-09-03",m:"astra",l:"GPT-6 Astra",s:"$10 / $50",pos:"up"},
+  {lab:"openai",d:"2026-09-22",m:"luna",l:"GPT-6 Luna",s:"$0.10 / $0.50",pos:"down",anchor:"end"},
+  {lab:"openai",d:"2026-09-29",m:"sol61",l:"GPT-6.1 Sol",s:"$2 / $10",pos:"up"},
+  {lab:"openai",d:"2026-09-29",m:"astra61",l:"GPT-6.1 Astra shelved",s:"reported 29 Sep",pos:"down",kind:"cancel"},
+  {lab:"openai",d:"2026-10-26",m:"terra",l:"GPT-6.1 Terra",s:"$1 / $5",pos:"up"},
+  {lab:"openai",d:"2026-11-17",m:"astra62",l:"GPT-6.2 Astra + 6.2 Sol",s:"$8 / $40 · Sol $2 / $10",pos:"down",anchor:"end"},
+  {lab:"openai",d:"2026-12-11",m:"astra63",l:"GPT-6.3 Astra",s:"$8 / $40",pos:"up",anchor:"end"},
+  {lab:"google",d:"2026-09-30",m:"argon",l:"Gemini 4 Argon announced",s:"limited access",pos:"up"},
+  {lab:"google",d:"2026-10-13",m:"argon",l:"Broad availability",s:"$2 / $10 intro, $4 / $20 from Dec",pos:"down",anchor:"end",kind:"mile"},
+  {lab:"google",d:"2026-10-28",m:"carbon",l:"Gemini 4 Carbon",s:"limited · API from 10 Nov",pos:"down"},
+  {lab:"google",d:"2026-11-12",m:"hydrogen",l:"Gemini 4 Hydrogen",s:"$1.50 / $7.50 · all tiers",pos:"up",anchor:"end"},
+  {lab:"google",d:"2026-11-18",m:"neon",l:"Gemini 4 Neon",s:"$3 / $15",pos:"up"},
+  {lab:"xai",d:"2026-09-21",m:"grok47",l:"Grok 4.7",s:"$2 / $6 · in Cursor's model pool",pos:"up"},
+  {lab:"meta",d:"2026-10-12",m:"wonder",l:"Muse Wonder + Wonder Full",s:"$4 / $20 · Full via Muse Code only",pos:"up",anchor:"end"},
+  {lab:"meta",d:"2026-10-15",m:"sparkopen",l:"Muse Spark Open",s:"open weights · 816B total, 42B active",pos:"down",anchor:"end"},
+  {lab:"meta",d:"2026-11-09",m:"ember",l:"Muse Ember",s:"$0.10 / $0.50",pos:"up",anchor:"end"},
+  {lab:"meta",d:"2026-12-08",m:"ember11",l:"Muse Ember 1.1",s:"$0.07 / $0.35 · free to 15 Dec",pos:"down",anchor:"end"}
+];
+
+/* ---------- reference rows ---------- */
+const REF = [
+  {m:"opus55",rel:"2026-09-22",acc:"API, apps",pin:4,pout:20},
+  {m:"sonnet55",rel:"2026-09-28",acc:"API, apps",pin:2,pout:10},
+  {m:"haiku55",rel:"2026-10-07",acc:"API, apps",pin:0.10,pout:0.50},
+  {m:"fable51",rel:"2026-09-01",acc:"API, apps",pin:10,pout:50},
+  {m:"mythos51",rel:"2026-09-01",acc:"Trusted access only"},
+  {m:"fable52",rel:"2026-11-09",acc:"API, apps, AWS, Google Cloud, Azure",pin:8,pout:40},
+  {m:"mythos52",rel:"2026-11-09",acc:"Cyber and Life Sciences Verification Programs"},
+  {m:"astra",rel:"2026-09-03",acc:"API, ChatGPT",pin:10,pout:50},
+  {m:"sol61",rel:"2026-09-29",acc:"API, ChatGPT",pin:2,pout:10},
+  {m:"terra",rel:"2026-10-26",acc:"API, ChatGPT Work, Codex",pin:1,pout:5},
+  {m:"luna",rel:"2026-09-22",acc:"API",pin:0.10,pout:0.50},
+  {m:"astra61",rel:null,acc:"Shelved, never released"},
+  {m:"astra62",rel:"2026-11-17",acc:"API, ChatGPT Work, Codex",pin:8,pout:40},
+  {m:"sol62",rel:"2026-11-17",acc:"API, ChatGPT Work, Codex",pin:2,pout:10},
+  {m:"astra63",rel:"2026-12-11",acc:"API, ChatGPT, Codex",pin:8,pout:40},
+  {m:"argon",rel:"2026-09-30",acc:"API, Gemini app (intro price)",pin:2,pout:10},
+  {m:"carbon",rel:"2026-10-28",acc:"Fairwind Program; paid API from 10 Nov (intro price)",pin:2,pout:10},
+  {m:"hydrogen",rel:"2026-11-12",acc:"API (all tiers), Gemini app, Search",pin:1.5,pout:7.5},
+  {m:"neon",rel:"2026-11-18",acc:"API (paid tier); Gemini app and Antigravity for AI Pro and Ultra",pin:3,pout:15},
+  {m:"flash38",rel:null,acc:"API"},
+  {m:"grok47",rel:"2026-09-21",acc:"API, Cursor",pin:2,pout:6},
+  {m:"composer25",rel:"2026-05-18",acc:"Cursor plans"},
+  {m:"wonder",rel:"2026-10-12",acc:"Meta Model API",pin:4,pout:20},
+  {m:"wonderfull",rel:"2026-10-12",acc:"Muse Code subscription"},
+  {m:"spark13",rel:null,acc:"Meta Model API",pin:1.25,pout:4.25},
+  {m:"sparkopen",rel:"2026-10-15",acc:"Open weights (Muse Model License); hosted APIs"},
+  {m:"ember",rel:"2026-11-09",acc:"Meta Model API",pin:0.10,pout:0.50},
+  {m:"ember11",rel:"2026-12-08",acc:"Meta Model API, Muse Code, partners (free until 15 Dec)",pin:0.07,pout:0.35}
+];
+
+/* ---------- state + helpers ---------- */
+const state = {labs:new Set(LAB_ORDER), focus:null, tab:"oai63", trace:0};
+const labVar = lab => lab==="indep" ? "var(--indep)" : `var(--lab-${lab})`;
+const symPath = (lab,size) => d3.symbol(lab==="indep"?d3.symbolCircle:LABS[lab].sym, size)();
+const glyph = (lab,size=46) => `<svg class="g" viewBox="-7 -7 14 14" aria-hidden="true"><path d="${symPath(lab,size)}" style="fill:${labVar(lab)}"/></svg>`;
+const vis = m => state.labs.has(M[m].lab);
+const fmt = (v,u) => v==null ? "—" : u==="usd" ? "$"+d3.format(",")(Math.round(v)) : u==="elo" ? d3.format(",")(Math.round(v)) : u==="pts" ? (Number.isInteger(v)?String(v):v.toFixed(1)) : v.toFixed(1);
+const unitSuffix = u => u==="pct" ? "%" : u==="elo" ? " Elo" : "";
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cw = el => Math.max(280, Math.floor(el.getBoundingClientRect().width));
+
+const tip = document.getElementById("tip");
+function showTip(html, ev){
+  tip.innerHTML = html; tip.hidden = false;
+  let x, y;
+  if(ev && ev.clientX!=null && ev.type!=="focus"){ x=ev.clientX; y=ev.clientY; }
+  else { const r=(ev && ev.target ? ev.target : ev).getBoundingClientRect(); x=r.left+r.width/2; y=r.bottom; }
+  const tr = tip.getBoundingClientRect(), pad=14;
+  let tx = x+pad, ty = y+pad;
+  if(tx+tr.width > innerWidth-8) tx = Math.max(8, x-tr.width-pad);
+  if(ty+tr.height > innerHeight-8) ty = Math.max(8, y-tr.height-pad);
+  tip.style.transform = `translate(${tx}px,${ty}px)`;
+}
+function hideTip(){ tip.hidden = true; }
+function bindTip(sel, fn){
+  sel.on("pointerenter pointermove", (e,d)=>showTip(fn(d), e))
+     .on("pointerleave", hideTip)
+     .on("focus", (e,d)=>showTip(fn(d), e))
+     .on("blur", hideTip);
+}
+function srcLine(keys){ return (Array.isArray(keys)?keys:[keys]).map(k=>SRC[k]?SRC[k].t:k).join("; "); }
+
+/* focus (trace a model) */
+function setFocus(m){
+  state.focus = (state.focus===m) ? null : m;
+  applyFocus();
+}
+function applyFocus(){
+  const f = state.focus;
+  document.querySelectorAll("[data-model]").forEach(el=>{
+    el.classList.toggle("dim", !!f && el.getAttribute("data-model")!==f);
+  });
+  const tr = document.getElementById("trace");
+  if(f){
+    tr.innerHTML = `<span>Tracing</span>${glyph(M[f].lab)}<b>${esc(M[f].n)}</b><button class="btn" id="clearfocus" type="button">Clear</button>`;
+    document.getElementById("clearfocus").onclick = ()=>setFocus(f);
+  } else {
+    tr.innerHTML = `<span class="hint">Click any model name to trace it through every chart.</span>`;
+  }
+}
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && state.focus){ setFocus(state.focus); } });
+function focusable(sel){
+  sel.attr("tabindex",0).attr("role","button").classed("mlabel",true)
+    .on("click",(e,d)=>{ e.stopPropagation(); setFocus(typeof d==="string"?d:d.m); })
+    .on("keydown",(e,d)=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); setFocus(typeof d==="string"?d:d.m); } });
+}
+
+/* ---------- lab chips ---------- */
+function renderChips(){
+  const box = document.getElementById("labchips");
+  box.innerHTML = LAB_ORDER.map(l=>`<button class="chip" type="button" data-lab="${l}" aria-pressed="${state.labs.has(l)}">${glyph(l,56)}${LABS[l].n}</button>`).join("");
+  box.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{
+    const l=b.dataset.lab;
+    if(state.labs.has(l)){ if(state.labs.size>1) state.labs.delete(l); } else state.labs.add(l);
+    if(state.focus && !vis(state.focus)) state.focus=null;
+    renderChips(); renderAll();
+  });
+}
+
+/* ---------- hero: home-field tables ---------- */
+function renderHero(){
+  const box = document.getElementById("hero-rows");
+  const maxCells = d3.max(Object.values(TABLES),t=>t.rows.length);
+  const s=15, g=3;
+  const order = TABLE_ORDER.slice().sort((a,b)=>TABLES[b].lead/TABLES[b].contested - TABLES[a].lead/TABLES[a].contested);
+  box.innerHTML = "";
+  order.forEach((k,ri)=>{
+    const t = TABLES[k];
+    const btn = document.createElement("button");
+    btn.className="hrow"; btn.type="button";
+    btn.setAttribute("aria-label", `${LABS[t.lab].n} ${t.title}: led ${t.lead} of ${t.contested} contested rows. Open the full table.`);
+    btn.innerHTML = `<div class="hlab">${glyph(t.lab,60)}<b>${LABS[t.lab].n}</b><span>${esc(M[t.model].n)} · ${t.date} · ${t.rows.length} rows</span></div>
+      <div class="hcells"></div>
+      <div class="hfrac"><span class="big">${t.lead}</span><span class="of">/${t.contested}</span><small>CONTESTED ROWS LED</small></div>`;
+    btn.onclick = ()=>{ state.tab=k; renderExplorer(); document.getElementById("tables").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth", block:"start"}); };
+    box.appendChild(btn);
+    const rank = {lead:0,tie:1,trail:2,norival:3};
+    const cells = t.scored.map((r,i)=>({...r,i})).sort((a,b)=>rank[a.status]-rank[b.status] || (b.internal-a.internal));
+    // wrap onto more lines when a narrow screen would shrink squares below about 11px
+    const avail = Math.min(440, btn.querySelector(".hcells").getBoundingClientRect().width || 440);
+    const perRow = Math.min(maxCells, Math.max(8, Math.floor(avail/13)));
+    const W = perRow*(s+g), H = Math.ceil(cells.length/perRow)*(s+g)+3;
+    const svg = d3.select(btn.querySelector(".hcells")).append("svg").attr("viewBox",`0 0 ${W} ${H}`).attr("preserveAspectRatio","xMinYMid meet").attr("aria-hidden","true");
+    const defs = svg.append("defs");
+    const pid = `hatch-${k}`;
+    defs.append("pattern").attr("id",pid).attr("width",4).attr("height",4).attr("patternUnits","userSpaceOnUse").attr("patternTransform","rotate(45)")
+      .append("line").attr("x1",0).attr("y1",0).attr("x2",0).attr("y2",4).style("stroke","var(--hatch)").style("stroke-width",1.6);
+    const c = svg.selectAll("g.c").data(cells).join("g").attr("class","c").attr("transform",(d,i)=>`translate(${(i%perRow)*(s+g)+1.5},${Math.floor(i/perRow)*(s+g)+3})`);
+    c.each(function(d,i){
+      const gg = d3.select(this);
+      const inner = gg.append("g").attr("class","cell").style("animation-delay",`${ri*90+i*28}ms`);
+      if(d.status==="lead") inner.append("rect").attr("width",s).attr("height",s).attr("rx",2).style("fill",labVar(t.lab));
+      else if(d.status==="tie"){ inner.append("rect").attr("x",.75).attr("y",.75).attr("width",s-1.5).attr("height",s-1.5).attr("rx",2).style("fill","none").style("stroke",labVar(t.lab)).style("stroke-width",1.5);
+        inner.append("rect").attr("width",s/2).attr("height",s).attr("rx",2).style("fill",labVar(t.lab)); }
+      else if(d.status==="trail") inner.append("rect").attr("x",.75).attr("y",.75).attr("width",s-1.5).attr("height",s-1.5).attr("rx",2).style("fill","var(--sheet)").style("stroke",labVar(t.lab)).style("stroke-width",1.5);
+      else inner.append("rect").attr("x",.5).attr("y",.5).attr("width",s-1).attr("height",s-1).attr("rx",2).style("fill",`url(#${pid})`).style("stroke","var(--hatch)");
+      if(d.internal) inner.append("circle").attr("cx",s/2).attr("cy",s/2).attr("r",2.4).style("fill","var(--sheet)").style("stroke","var(--ink)").style("stroke-width",1.2);
+      gg.append("rect").attr("x",-1.5).attr("y",-3).attr("width",s+g).attr("height",s+6).style("fill","transparent");
+    });
+    bindTip(c, d=>{
+      const st = {lead:"Leads every other lab",tie:"Ties the best other lab",trail:"Trails another lab",norival:"No other lab's model scored"}[d.status];
+      let h = `<div class="tt">${esc(d.b)}${d.internal?' <span class="tag">internal</span>':''}</div><div class="tm">${esc(LABS[t.lab].n)} table · ${st}</div><hr>`;
+      h += `<div class="tv">${esc(M[d.pubM].s)}: ${fmt(d.pub,d.unit)}${unitSuffix(d.unit)}</div>`;
+      if(d.bestM) h += `<div class="tv">${esc(M[d.bestM].s)}: ${fmt(d.best,d.unit)}${unitSuffix(d.unit)}</div>`;
+      h += `<div class="tm" style="margin-top:4px">${esc(d.srcNote)}</div>`;
+      return h;
+    });
+  });
+  document.getElementById("hero-key").innerHTML = `
+    <span><svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><rect width="13" height="13" rx="2" style="fill:var(--ink-2)"/></svg>Led every other lab</span>
+    <span><svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><rect x=".75" y=".75" width="11.5" height="11.5" rx="2" style="fill:none;stroke:var(--ink-2);stroke-width:1.5"/><rect width="6.5" height="13" rx="2" style="fill:var(--ink-2)"/></svg>Tied</span>
+    <span><svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><rect x=".75" y=".75" width="11.5" height="11.5" rx="2" style="fill:none;stroke:var(--ink-2);stroke-width:1.5"/></svg>Trailed</span>
+    <span><svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><defs><pattern id="hk" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" style="stroke:var(--hatch);stroke-width:1.6"/></pattern></defs><rect x=".5" y=".5" width="12" height="12" rx="2" style="fill:url(#hk);stroke:var(--hatch)"/></svg>No other lab compared</span>
+    <span><svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><rect x=".75" y=".75" width="11.5" height="11.5" rx="2" style="fill:none;stroke:var(--ink-2);stroke-width:1"/><circle cx="6.5" cy="6.5" r="2.4" style="fill:var(--sheet);stroke:var(--ink);stroke-width:1.2"/></svg>Lab's internal benchmark</span>`;
+}
+
+/* ---------- hero: independent ladder ---------- */
+function renderLadder(){
+  const el = document.getElementById("ladder");
+  const lo = 24, hi = 66, step = 14;
+  const W = cw(el), H = (hi-lo)*step + 28, x0 = 46;
+  const y = d3.scaleLinear().domain([lo,hi]).range([H-14,14]);
+  el.innerHTML = "";
+  const svg = d3.select(el).append("svg").attr("viewBox",`0 0 ${W} ${H}`).attr("width",W).attr("height",H);
+  svg.append("line").attr("x1",x0).attr("x2",x0).attr("y1",y(hi)).attr("y2",y(lo)).style("stroke","var(--ink-2)").style("stroke-width",1.2);
+  d3.range(lo,hi+1).forEach(v=>{
+    const major = v%5===0;
+    svg.append("line").attr("x1",x0-(major?9:4)).attr("x2",x0).attr("y1",y(v)).attr("y2",y(v)).style("stroke","var(--ink-2)").style("stroke-width",major?1.2:.8);
+    if(major) svg.append("text").attr("class","tk").attr("x",x0-13).attr("y",y(v)+3.5).attr("text-anchor","end").text(v);
+  });
+  const groups = d3.groups(INDEX.filter(d=>vis(d.m)), d=>d.v).sort((a,b)=>b[0]-a[0]);
+  const TINY = {opus55:"Opus 5.5",sonnet55:"Sonnet 5.5",wonderfull:"Wonder Full",fable51:"Fable 5.1",fable52:"Fable 5.2",astra:"6 Astra",astra62:"6.2 Astra",astra63:"6.3 Astra",sol62:"6.2 Sol",neon:"Neon",argon:"Argon",carbon:"Carbon",hydrogen:"Hydrogen",sol61:"6.1 Sol",terra:"6.1 Terra",wonder:"Wonder",spark13:"Spark 1.3",sparkopen:"Spark Open",ember:"Ember",ember11:"Ember 1.1",grok47:"Grok 4.7",haiku55:"Haiku 5.5",flash38:"3.8 Flash",luna:"Luna"};
+  groups.forEach(([v,items])=>{
+    const g = svg.append("g").attr("transform",`translate(0,${y(v)})`);
+    g.append("line").attr("x1",x0).attr("x2",x0+16).attr("y1",0).attr("y2",0).style("stroke","var(--ink)").style("stroke-width",1.4);
+    g.append("circle").attr("cx",x0).attr("cy",0).attr("r",3).style("fill","var(--ink)");
+    g.append("text").attr("x",x0+22).attr("y",4).style("font-family","var(--f-mono)").style("font-size","12px").style("font-weight",600).text(v);
+    const items_g = g.append("g");
+    const draw = (nameOf, fs) => {
+      items_g.selectAll("*").remove();
+      let cx = x0+46;
+      items.forEach(d=>{
+        const it = items_g.append("g").attr("data-model",d.m).datum(d);
+        it.append("path").attr("transform",`translate(${cx+5},0)`).attr("d",symPath(M[d.m].lab,52)).style("fill",labVar(M[d.m].lab));
+        const tx = it.append("text").attr("x",cx+14).attr("y",4).style("font-size",fs+"px").style("font-weight",600).text(nameOf(d.m)).datum(d.m);
+        focusable(tx);
+        bindTip(it, ()=>`<div class="tt">${glyph(M[d.m].lab)}${esc(M[d.m].n)}</div><div class="tv">Index ${d.v}</div><div class="tm">${d.eff?d.eff+" effort":"highest tested effort"} · ${d.note?esc(d.note):SRC.aaBoard.t}</div>`);
+        cx += 14 + tx.node().getComputedTextLength() + 12;
+      });
+      return cx - 12;
+    };
+    if(draw(m=>M[m].s, 12.5) > W-4 && draw(m=>TINY[m], 12.5) > W-4) draw(m=>TINY[m], 11);
+  });
+}
+
+/* ---------- timeline ---------- */
+function renderTimeline(){
+  const el = document.getElementById("timeline");
+  const lanes = LAB_ORDER.filter(l=>state.labs.has(l));
+  const W = Math.max(cw(el), 960), laneH = 84, top = 30, left = 128, right = 22;
+  const H = top + lanes.length*laneH + 8;
+  const x = d3.scaleTime().domain([new Date("2026-08-29"), new Date("2026-12-21")]).range([left, W-right]);
+  el.innerHTML = "";
+  document.getElementById("tl-legend").innerHTML = `<span><svg width="14" height="14" viewBox="-7 -7 14 14"><circle r="5.5" style="fill:var(--ink-2)"/></svg>Release</span><span><svg width="14" height="14" viewBox="-7 -7 14 14"><circle r="5" style="fill:var(--sheet);stroke:var(--ink-2);stroke-width:1.5"/><path d="M-3,-3L3,3M3,-3L-3,3" style="stroke:var(--ink-2);stroke-width:1.5"/></svg>Shelved before release</span><span><svg width="14" height="14" viewBox="-7 -7 14 14"><path d="${d3.symbol(d3.symbolDiamond,46)()}" style="fill:var(--ink-2)"/></svg>Availability milestone</span><span class="mono" style="font-size:.74rem">$ input / output per 1M tokens</span>`;
+  const svg = d3.select(el).append("svg").attr("width",W).attr("height",H).attr("viewBox",`0 0 ${W} ${H}`).attr("role","img").attr("aria-label","Release timeline by lab, 29 August to 21 December 2026");
+  const ax = svg.append("g").attr("transform",`translate(0,${top-8})`).call(d3.axisTop(x).ticks(d3.timeMonday.every(1)).tickFormat(d3.timeFormat("%-d %b")).tickSize(-(lanes.length*laneH)).tickPadding(6));
+  ax.select(".domain").remove();
+  ax.selectAll(".tick line").style("stroke","var(--grid)");
+  lanes.forEach((l,i)=>{
+    const cy = top + i*laneH + laneH/2;
+    svg.append("line").attr("x1",left).attr("x2",W-right).attr("y1",cy).attr("y2",cy).style("stroke","var(--rule)");
+    const lg = svg.append("g").attr("transform",`translate(12,${cy})`);
+    lg.append("path").attr("d",symPath(l,60)).attr("transform","translate(5,0)").style("fill",labVar(l));
+    lg.append("text").attr("x",16).attr("y",4).style("font-size","12.5px").style("font-weight",700).text(LABS[l].n.replace(" + Cursor",""));
+    if(l==="xai") lg.append("text").attr("x",16).attr("y",19).style("font-size","11px").style("fill","var(--muted)").text("+ Cursor");
+  });
+  const today = x(new Date("2026-12-12"));
+  svg.append("line").attr("x1",today).attr("x2",today).attr("y1",top-6).attr("y2",H-6).style("stroke","var(--ink)").style("stroke-width",1);
+  svg.append("text").attr("x",today-4).attr("y",H-10).attr("text-anchor","end").attr("class","tk").style("fill","var(--ink-2)").text("snapshot 12 Dec");
+  // Argon and Carbon limited-access spans
+  if(state.labs.has("google")){
+    const cy = top + lanes.indexOf("google")*laneH + laneH/2;
+    [["2026-09-30","2026-10-13"],["2026-10-28","2026-11-10"]].forEach(([a,b])=>
+      svg.append("line").attr("x1",x(new Date(a))).attr("x2",x(new Date(b))).attr("y1",cy).attr("y2",cy).style("stroke",labVar("google")).style("stroke-width",3).style("opacity",.45));
+  }
+  const ev = EVENTS.filter(e=>state.labs.has(e.lab));
+  const g = svg.selectAll("g.ev").data(ev).join("g").attr("class","ev").attr("data-model",d=>d.m)
+    .attr("transform",d=>`translate(${x(new Date(d.d))},${top + lanes.indexOf(d.lab)*laneH + laneH/2})`);
+  g.each(function(d){
+    const s = d3.select(this);
+    if(d.kind==="cancel"){
+      s.append("circle").attr("r",6).style("fill","var(--sheet)").style("stroke",labVar(d.lab)).style("stroke-width",1.8);
+      s.append("path").attr("d","M-3.5,-3.5L3.5,3.5M3.5,-3.5L-3.5,3.5").style("stroke",labVar(d.lab)).style("stroke-width",1.6);
+    } else if(d.kind==="mile"){
+      s.append("path").attr("d",d3.symbol(d3.symbolDiamond,90)()).style("fill",labVar(d.lab)).style("stroke","var(--sheet)").style("stroke-width",2);
+    } else {
+      s.append("circle").attr("r",7).style("fill",labVar(d.lab)).style("stroke","var(--sheet)").style("stroke-width",2.5);
+    }
+    const up = d.pos==="up", anchor = d.anchor||"start", dx = anchor==="end"?8:-8;
+    const t1 = s.append("text").attr("x",dx).attr("y",up?-27:24).attr("text-anchor",anchor).attr("class","halo").style("font-size","12.5px").style("font-weight",650).text(d.l).datum(d);
+    s.append("text").attr("x",dx).attr("y",up?-13:38).attr("text-anchor",anchor).attr("class","tk halo").style("fill","var(--ink-2)").text(d.s);
+    if(d.m!=="astra61") focusable(t1);
+    s.append("circle").attr("r",12).style("fill","transparent");
+  });
+  bindTip(g, d=>`<div class="tt">${glyph(d.lab)}${esc(d.l)}</div><div class="tm">${d3.timeFormat("%-d %B %Y")(new Date(d.d+"T00:00"))}</div><div class="tv">${esc(d.s)}</div>${d.m==="argon"?`<div class="tm" style="margin-top:4px">Announcement date from ${SRC.tracker.t}; availability from Google's post dated 13 Oct.</div>`:""}${d.m==="carbon"?`<div class="tm" style="margin-top:4px">Announced 28 Oct for selected cyber defenders and Fairwind Program partners; paid API tier and AI Ultra from 10 Nov. $2 / $10 introductory, $4 / $20 standard.</div>`:""}${d.kind==="cancel"?`<div class="tm" style="margin-top:4px">${SRC.register.t}</div>`:""}`);
+}
+
+/* ---------- explorer ---------- */
+function renderExplorerTabs(){
+  const box = document.getElementById("x-tabs");
+  box.innerHTML = TABLE_ORDER.map(k=>`<button class="btn" role="tab" type="button" id="tab-${k}" data-k="${k}" aria-selected="${state.tab===k}" tabindex="${state.tab===k?0:-1}">${glyph(TABLES[k].lab,56)}${esc(M[TABLES[k].model].n)}</button>`).join("");
+  const btns = [...box.querySelectorAll("[role=tab]")];
+  btns.forEach((b,i)=>{
+    b.onclick=()=>{ state.tab=b.dataset.k; renderExplorer(); };
+    b.onkeydown=e=>{ if(e.key==="ArrowRight"||e.key==="ArrowLeft"){ e.preventDefault(); const n=btns[(i+(e.key==="ArrowRight"?1:-1)+btns.length)%btns.length]; n.focus(); n.click(); } };
+  });
+}
+function renderExplorer(){
+  renderExplorerTabs();
+  const t = TABLES[state.tab];
+  document.getElementById("x-meta").innerHTML = `${t.rows.length} rows · ${t.cols.length} models<br>${t.date}`;
+  const panel = document.getElementById("x-panel");
+  panel.setAttribute("aria-labelledby",`tab-${state.tab}`);
+  const pubc = labVar(t.lab);
+  const head = t.cols.map((m,i)=>`<th class="${i===0||(t.lab==='meta'&&M[m].lab==='meta')?'pub':''}" style="--pubc:${pubc}"><span class="st">${glyph(M[m].lab,40)}</span> <span class="mlabel" data-m="${m}" tabindex="0" role="button">${esc(M[m].n)}</span></th>`).join("");
+  const rows = t.scored.map(r=>{
+    const rowMax = d3.max(r.vals.filter(v=>v!=null));
+    const cells = r.vals.map((v,i)=>{
+      const m=t.cols[i], isPub = i===0||(t.lab==='meta'&&M[m].lab==='meta');
+      if(v==null) return `<td class="v ${isPub?'pub':''}" style="--pubc:${pubc}; color:var(--muted)">—</td>`;
+      const w = r.unit==="elo" ? Math.max(4,(v-1300)/(rowMax-1300)*100) : v/rowMax*100;
+      return `<td class="v ${isPub?'pub':''} ${v===rowMax?'best':''}" style="--pubc:${pubc}" data-model="${m}">${fmt(v,r.unit)}<span class="b" style="width:${w.toFixed(1)}%; background:${labVar(M[m].lab)}"></span></td>`;
+    }).join("");
+    let res;
+    if(r.status==="lead") res=`<span class="st lead" style="--stc:${pubc}"><i></i>Leads by ${fmt(r.pub-r.best,r.unit)}</span>`;
+    else if(r.status==="tie") res=`<span class="st tie" style="--stc:${pubc}"><i></i>Tied with ${esc(M[r.bestM].s)}</span>`;
+    else if(r.status==="trail") res=`<span class="st trail" style="--stc:${pubc}"><i></i>Trails ${esc(M[r.bestM].s)} by ${fmt(r.best-r.pub,r.unit)}</span>`;
+    else res=`<span class="st norival"><i></i>No other lab</span>`;
+    return `<tr><td>${esc(r.b)}${r.internal?'<span class="tag">internal</span>':''}${r.unit==='elo'?' <span class="tag">Elo</span>':''}</td><td class="src">${esc(r.srcNote)}</td>${cells}<td class="res">${res}</td></tr>`;
+  }).join("");
+  panel.innerHTML = `
+    <div class="xhead"><h3>${glyph(t.lab,60)} ${esc(LABS[t.lab].n)} · ${esc(t.title)}</h3>
+      <div class="pills"><span class="pill"><span class="st lead" style="--stc:${pubc}"><i></i></span>${t.lead} led</span>${t.tie?`<span class="pill"><span class="st tie" style="--stc:${pubc}"><i></i></span>${t.tie} tied</span>`:''}<span class="pill"><span class="st trail" style="--stc:${pubc}"><i></i></span>${t.trail} trailed</span>${t.norival?`<span class="pill"><span class="st norival"><i></i></span>${t.norival} no other lab</span>`:''}</div></div>
+    <p class="small">${esc(t.note)} Source: ${t.src.map(k=>`<a href="${SRC[k].u}" target="_blank" rel="noopener">${esc(SRC[k].t)}</a>`).join("; ")}.</p>
+    <div class="scrollx"><table class="mx"><thead><tr><th>Benchmark</th><th style="text-align:left">Who ran it</th>${head}<th style="text-align:left">Publisher vs best other lab</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  panel.querySelectorAll(".mlabel[data-m]").forEach(s=>{
+    s.onclick=()=>setFocus(s.dataset.m);
+    s.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); setFocus(s.dataset.m);} };
+  });
+  applyFocus();
+}
+
+/* ---------- Muse Spark Open card ---------- */
+function renderOpen(){
+  const el = document.getElementById("open-card");
+  if(!vis(OPEN.model)){ el.innerHTML = ""; return; }
+  const pubc = labVar("meta");
+  const rows = OPEN.rows.map(([b,unit,own,rn,rv,aa])=>{
+    const st = own>rv ? `<span class="st lead" style="--stc:${pubc}"><i></i>Leads by ${fmt(own-rv,unit)}</span>` : own<rv ? `<span class="st trail" style="--stc:${pubc}"><i></i>Trails by ${fmt(rv-own,unit)}</span>` : `<span class="st tie" style="--stc:${pubc}"><i></i>Tied</span>`;
+    return `<tr><td>${esc(b)}${unit==='elo'?' <span class="tag">Elo</span>':''}</td><td class="v pub" style="--pubc:${pubc}">${fmt(own,unit)}</td><td class="src">${esc(rn)}</td><td class="v">${fmt(rv,unit)}</td><td class="res">${st}</td><td class="v">${aa==null?'<span style="color:var(--muted)">—</span>':fmt(aa,unit)}</td></tr>`;
+  }).join("");
+  el.innerHTML = `
+    <div class="xhead"><h3>${glyph("meta",60)} Meta · Muse Spark Open card · ${OPEN.date}</h3>
+      <div class="pills"><span class="pill"><span class="st lead" style="--stc:${pubc}"><i></i></span>${OPEN.lead} led</span><span class="pill"><span class="st trail" style="--stc:${pubc}"><i></i></span>${OPEN.trail} trailed</span><span class="pill">${OPEN.rows.length} rows · open-weight rivals</span></div></div>
+    <p class="small">${esc(OPEN.note)} Unlike the frontier launch tables above, this card has Meta's model trailing the best rival in most rows. Where Artificial Analysis ran the same test, its figures agree with Meta's to the precision Meta printed, except SciCode, where Artificial Analysis is 0.1 lower. Artificial Analysis also ran Terminal-Bench 4.0, which the card does not report: ${OPEN.tb4aa.toFixed(1)}%. Source: ${OPEN.src.map(k=>`<a href="${SRC[k].u}" target="_blank" rel="noopener">${esc(SRC[k].t)}</a>`).join("; ")}.</p>
+    <div class="scrollx"><table class="mx"><thead><tr><th>Benchmark</th><th class="pub" style="--pubc:${pubc}"><span class="st">${glyph("meta",40)}</span> <span class="mlabel" data-m="sparkopen" tabindex="0" role="button">Muse Spark Open</span> (xhigh)</th><th style="text-align:left">Best open-weight rival in Meta's table</th><th>Rival</th><th style="text-align:left">Spark Open vs rival</th><th>Artificial Analysis run</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  el.querySelectorAll(".mlabel[data-m]").forEach(s=>{
+    s.onclick=()=>setFocus(s.dataset.m);
+    s.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); setFocus(s.dataset.m);} };
+  });
+}
+
+/* ---------- Terminal-Bench 4.0 dot plot ---------- */
+function renderTB4(){
+  const el = document.getElementById("tb4-chart");
+  const rows = TB4.filter(d=>vis(d.m));
+  const W = cw(el), narrow = W < 560, rowH = 40, top = 30, left = narrow?104:150, right = narrow?64:120, dxD = narrow?16:26;
+  const H = top + rows.length*rowH + 10;
+  const x = d3.scaleLinear().domain([20,75]).range([left, W-right]);
+  document.getElementById("tb4-legend").innerHTML = `
+    <span><svg width="16" height="16" viewBox="-8 -8 16 16"><circle r="6" style="fill:var(--sheet);stroke:var(--ink-2);stroke-width:2"/></svg>Lab's own claim</span>
+    <span><svg width="16" height="16" viewBox="-8 -8 16 16"><path d="${d3.symbol(d3.symbolDiamond,44)()}" style="fill:var(--ink-2)"/></svg>Printed in a rival lab's table (color = that lab)</span>
+    <span><svg width="16" height="16" viewBox="-8 -8 16 16"><circle r="5" style="fill:var(--indep)"/></svg>Independent run, Artificial Analysis</span>`;
+  el.innerHTML = "";
+  const svg = d3.select(el).append("svg").attr("width",W).attr("height",H).attr("viewBox",`0 0 ${W} ${H}`).attr("role","img").attr("aria-label","Terminal-Bench 4.0 claims, rival-table figures and independent runs by model");
+  const ax = svg.append("g").attr("transform",`translate(0,${top-6})`).call(d3.axisTop(x).ticks(narrow?5:9).tickFormat(d=>d+"%").tickSize(-(rows.length*rowH)).tickPadding(6));
+  ax.select(".domain").remove();
+  if(narrow) svg.append("text").attr("x",W-2).attr("y",top-12).attr("text-anchor","end").attr("class","tk").text("AA−claim");
+  else svg.append("text").attr("x",W-right+dxD).attr("y",top-12).attr("class","tk").text("AA − claim");
+  const g = svg.selectAll("g.r").data(rows).join("g").attr("class","r").attr("data-model",d=>d.m).attr("transform",(d,i)=>`translate(0,${top + i*rowH + rowH/2})`);
+  g.each(function(d){
+    const s = d3.select(this), lab = M[d.m].lab;
+    s.append("path").attr("transform","translate(10,0)").attr("d",symPath(lab,46)).style("fill",labVar(lab));
+    focusable(s.append("text").attr("x",22).attr("y",4).style("font-size",narrow?"12px":"13px").style("font-weight",600).text(narrow?M[d.m].s:M[d.m].n).datum(d.m));
+    if(d.aa){
+      s.append("line").attr("x1",x(d.self.v)).attr("x2",x(d.aa.v)).attr("y1",0).attr("y2",0).style("stroke","var(--ink-2)").style("stroke-width",2);
+    }
+    const rv = s.selectAll("path.rv").data(d.rivals.map(r=>({...r,m:d.m}))).join("path").attr("class","rv")
+      .attr("transform",r=>`translate(${x(r.v)},-11)`).attr("d",d3.symbol(d3.symbolDiamond,46)()).style("fill",r=>labVar(r.by)).style("stroke","var(--sheet)").style("stroke-width",1.5);
+    bindTip(rv, r=>`<div class="tt">${esc(M[r.m].n)}</div><div class="tv">${r.v.toFixed(1)}%</div><div class="tm">${glyph(r.by)} ${esc(r.n)}</div>`);
+    const sc = s.append("circle").attr("cx",x(d.self.v)).attr("cy",0).attr("r",6.5).style("fill","var(--sheet)").style("stroke",labVar(lab)).style("stroke-width",2.4);
+    bindTip(sc, ()=>`<div class="tt">${esc(M[d.m].n)}</div><div class="tv">Claim: ${d.self.v.toFixed(1)}%</div><div class="tm">${esc(d.self.n)}</div>`);
+    if(d.aa){
+      const ac = s.append("circle").attr("cx",x(d.aa.v)).attr("cy",0).attr("r",5.5).style("fill","var(--indep)").style("stroke","var(--sheet)").style("stroke-width",2);
+      bindTip(ac, ()=>`<div class="tt">${esc(M[d.m].n)}</div><div class="tv">Independent: ${d.aa.v.toFixed(1)}%</div><div class="tm">Artificial Analysis · ${esc(d.aa.n)}</div>`);
+      const delta = d.aa.v - d.self.v;
+      s.append("text").attr("x",W-right+dxD).attr("y",4).style("font-family","var(--f-mono)").style("font-size","12.5px").style("font-weight",600)
+        .style("fill", Math.abs(delta)>=3 ? "var(--ink)" : "var(--ink-2)")
+        .text((delta>0?"+":delta<0?"−":"±")+Math.abs(delta).toFixed(1));
+    } else {
+      s.append("text").attr("x",W-right+dxD).attr("y",4).attr("class","tk").text(narrow?"none":"no indep. run");
+    }
+  });
+}
+
+/* ---------- discrepancy strips ---------- */
+function renderCases(){
+  const grid = document.getElementById("case-grid");
+  const list = CASES.filter(c=>vis(c.m));
+  grid.innerHTML = list.map((c,i)=>{
+    const vals = c.pts.map(p=>p.v), spread = d3.max(vals)-d3.min(vals);
+    return `<article class="case" data-model="${c.m}"><div class="ct"><h3>${glyph(M[c.m].lab,52)} <span class="mlabel" tabindex="0" role="button" data-m="${c.m}">${esc(M[c.m].n)}</span> · ${esc(c.b)}</h3><span class="sp">spread ${fmt(spread,c.unit)}${c.unit==='pct'?' pts':''}</span></div><div class="strip" id="strip-${i}"></div><p class="why">${esc(c.why)}</p></article>`;
+  }).join("");
+  grid.querySelectorAll(".mlabel[data-m]").forEach(s=>{ s.onclick=()=>setFocus(s.dataset.m); s.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); setFocus(s.dataset.m);} }; });
+  list.forEach((c,i)=>{
+    const el = document.getElementById(`strip-${i}`);
+    const W = cw(el);
+    const groups = d3.groups(c.pts, p=>p.v).map(([v,ps])=>({v,ps})).sort((a,b)=>a.v-b.v);
+    const lo=d3.min(groups,d=>d.v), hi=d3.max(groups,d=>d.v), pad=Math.max(1,(hi-lo)*.12);
+    const x = d3.scaleLinear().domain([lo-pad, hi+pad]).range([14, W-14]);
+    const axisY = 26, lineH = 14;
+    const svg = d3.select(el).append("svg").attr("width",W).attr("viewBox",`0 0 ${W} 100`).attr("role","img").attr("aria-label",`${M[c.m].n} on ${c.b}: ${c.pts.map(p=>p.l+" "+p.v).join(", ")}`);
+    const ax = svg.append("g").attr("transform",`translate(0,${axisY})`).call(d3.axisTop(x).ticks(Math.max(3,Math.floor(W/90))).tickSize(4).tickPadding(4).tickFormat(d=>c.unit==="pct"?d+"%":d));
+    ax.select(".domain").style("stroke","var(--ink-2)");
+    ax.selectAll(".tick line").style("stroke","var(--ink-2)");
+    const leaders = svg.append("g");
+    let ly = axisY + 20;
+    groups.forEach(gp=>{
+      const gx = x(gp.v), anchorEnd = gx > W*0.55;
+      const t = svg.append("text").attr("y",ly).attr("class","halo").style("font-size","11.5px");
+      const val = fmt(gp.v,c.unit), names = gp.ps.map(p=>p.l);
+      t.append("tspan").text(`${val} · ${names.join(", ")}`);
+      let lines = 1;
+      if(t.node().getComputedTextLength() > W-6 && names.length>1){
+        t.selectAll("tspan").remove();
+        const cut = Math.ceil(names.length/2);
+        t.append("tspan").attr("dy",0).text(`${val} · ${names.slice(0,cut).join(", ")},`);
+        t.append("tspan").attr("dy",lineH).text(names.slice(cut).join(", "));
+        lines = 2;
+      }
+      const len = d3.max(t.selectAll("tspan").nodes(), n=>n.getComputedTextLength());
+      let left = anchorEnd ? gx-4-len : gx+4;
+      left = Math.max(2, Math.min(left, W-2-len));
+      t.attr("x",left); t.selectAll("tspan").attr("x",left);
+      leaders.append("line").attr("x1",gx).attr("x2",gx).attr("y1",axisY).attr("y2",ly-10).style("stroke","var(--muted)").style("stroke-width",1);
+      ly += lines*lineH + 4;
+    });
+    const H = ly - 6;
+    svg.attr("height",H).attr("viewBox",`0 0 ${W} ${H}`);
+    groups.forEach(gp=>{
+      const gx = x(gp.v);
+      gp.ps.forEach((p,j)=>{
+        const cy = axisY - (j*0) ; // stacked marks share a spot; offset horizontally
+        const off = (j-(gp.ps.length-1)/2)*7;
+        const mk = svg.append("circle").attr("cx",gx+off).attr("cy",axisY).attr("r",5)
+          .style("fill", p.derived ? "var(--sheet)" : labVar(p.by)).style("stroke", p.derived ? labVar(p.by) : "var(--sheet)").style("stroke-width", p.derived?1.8:1.5).datum(p);
+        bindTip(mk, p=>`<div class="tt">${p.by==="indep"?"Independent":glyph(p.by)+" "+esc(LABS[p.by].n)}</div><div class="tv">${fmt(p.v,c.unit)}${unitSuffix(c.unit)}</div><div class="tm">${esc(p.l)}</div>`);
+      });
+    });
+  });
+}
+
+/* ---------- measurement chain schematic ---------- */
+const CHAIN = {
+  stages:[
+    {k:"model", t:"Model", o:["Claude Opus 5.5","Claude Opus 5"]},
+    {k:"effort", t:"Effort setting", o:["low","medium","high","xhigh","max","not stated"]},
+    {k:"harness", t:"Harness", o:["Lab's own setup","Claude Code ×5 trials","Evaluator's harness"]},
+    {k:"runner", t:"Who ran it", o:["The model's lab","Public leaderboard","Independent evaluator"]}
+  ],
+  traces:[
+    {n:"Anthropic launch table", p:["Claude Opus 5.5","xhigh","Lab's own setup","The model's lab"], v:"66.4%", e:"±2.6 pts standard error", lab:"anthropic"},
+    {n:"Artificial Analysis", p:["Claude Opus 5.5","max","Evaluator's harness","Independent evaluator"], v:"59.6%", e:"same benchmark, 6.8 pts lower", lab:"indep"},
+    {n:"Public leaderboard", p:["Claude Opus 5","not stated","Claude Code ×5 trials","Public leaderboard"], v:"51.8%", e:"Opus 5, 5 trials per task", lab:"indep"},
+    {n:"Anthropic rerun of Opus 5", p:["Claude Opus 5","not stated","Lab's own setup","The model's lab"], v:"52.3%", e:"0.5 pts from leaderboard, within noise", lab:"anthropic"}
+  ]
+};
+function renderChain(){
+  const btnBox = document.getElementById("chain-btns");
+  btnBox.innerHTML = CHAIN.traces.map((t,i)=>`<button class="btn" type="button" aria-pressed="${state.trace===i}" data-i="${i}">${t.lab==="indep"?'<svg class="g" viewBox="-7 -7 14 14"><circle r="5" style="fill:var(--indep)"/></svg>':glyph(t.lab,50)}${esc(t.n)}</button>`).join("");
+  btnBox.querySelectorAll("button").forEach(b=>b.onclick=()=>{ state.trace=+b.dataset.i; renderChain(); });
+  const el = document.getElementById("chain-svg");
+  const W = 1110, colW = 158, gap = 40, x0 = 8, nodeH = 26, top = 40;
+  const H = top + 6*34 + 10;
+  el.innerHTML = "";
+  const svg = d3.select(el).append("svg").attr("viewBox",`0 0 ${W} ${H}`).attr("role","img").attr("aria-label","Schematic of the choices behind a Terminal-Bench 4.0 score");
+  const pos = {};
+  CHAIN.stages.forEach((st,si)=>{
+    const cx = x0 + si*(colW+gap);
+    svg.append("text").attr("x",cx).attr("y",16).attr("class","tk").style("text-transform","uppercase").style("letter-spacing",".08em").text(st.t);
+    svg.append("line").attr("x1",cx).attr("x2",cx+colW).attr("y1",24).attr("y2",24).style("stroke","var(--rule)");
+    st.o.forEach((o,oi)=>{ pos[st.k+"|"+o] = {x:cx, y: top + oi*34}; });
+  });
+  const rx = x0 + 4*(colW+gap);
+  svg.append("text").attr("x",rx).attr("y",16).attr("class","tk").style("text-transform","uppercase").style("letter-spacing",".08em").text("Published score");
+  svg.append("line").attr("x1",rx).attr("x2",W-6).attr("y1",24).attr("y2",24).style("stroke","var(--rule)");
+  const link = (a,b) => { const mx=(a.x+colW+b.x)/2; return `M${a.x+colW},${a.y+nodeH/2} C${mx},${a.y+nodeH/2} ${mx},${b.y+nodeH/2} ${b.x},${b.y+nodeH/2}`; };
+  const ordered = CHAIN.traces.map((t,i)=>({t,i})).sort((a,b)=>(a.i===state.trace)-(b.i===state.trace));
+  ordered.forEach(({t,i})=>{
+    const sel = i===state.trace;
+    const pts = t.p.map((o,si)=>pos[CHAIN.stages[si].k+"|"+o]);
+    const resY = top + i*34 + 10;
+    let d = "";
+    for(let k=0;k<pts.length-1;k++) d += link(pts[k],pts[k+1])+" ";
+    d += link(pts[pts.length-1], {x:rx, y:resY-nodeH/2+10});
+    const path = svg.append("path").attr("d",d).style("fill","none").style("stroke", sel ? (t.lab==="indep"?"var(--ink)":labVar(t.lab)) : "var(--rule)").style("stroke-width", sel?3:1.5).style("stroke-linecap","round");
+    if(sel && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+      const len = path.node().getTotalLength();
+      path.attr("stroke-dasharray",`${len} ${len}`).attr("stroke-dashoffset",len).transition().duration(700).ease(d3.easeCubicOut).attr("stroke-dashoffset",0).on("end",()=>path.attr("stroke-dasharray",null));
+    }
+  });
+  const active = CHAIN.traces[state.trace];
+  CHAIN.stages.forEach((st,si)=>{
+    st.o.forEach(o=>{
+      const p = pos[st.k+"|"+o], on = active.p[si]===o;
+      svg.append("rect").attr("x",p.x).attr("y",p.y).attr("width",colW).attr("height",nodeH).attr("rx",3)
+        .style("fill", on ? "var(--ink)" : "var(--sheet)").style("stroke", on ? "var(--ink)" : "var(--rule)");
+      svg.append("text").attr("x",p.x+10).attr("y",p.y+17).style("font-size","12.5px").style("font-weight",on?650:500).style("fill", on ? "var(--sheet)" : "var(--ink-2)").text(o);
+    });
+  });
+  CHAIN.traces.forEach((t,i)=>{
+    const sel = i===state.trace, y = top + i*34;
+    svg.append("text").attr("x",rx+4).attr("y",y+20).style("font-family","var(--f-mono)").style("font-size",sel?"20px":"14px").style("font-weight",sel?600:500).style("fill",sel?"var(--ink)":"var(--muted)").text(t.v);
+    svg.append("text").attr("x",rx+(sel?84:58)).attr("y",y+18).style("font-size","11.5px").style("fill",sel?"var(--ink-2)":"var(--muted)").text(sel?t.e:t.n);
+  });
+}
+
+/* ---------- OSWorld matrix ---------- */
+function renderOSW(){
+  const el = document.getElementById("osw");
+  const rows = OSW.filter(r=>vis(r.m));
+  const all = rows.flatMap(r=>Object.values(r.c).map(c=>c[0]));
+  const s = d3.scaleLinear().domain([d3.min(all)||40, d3.max(all)||90]).range([8,46]);
+  el.innerHTML = `<table class="osw"><thead><tr><th>Model</th>${OSW_COLS.map(c=>`<th>OSWorld ${c}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr data-model="${r.m}"><td>${glyph(M[r.m].lab,44)} <span class="mlabel" role="button" tabindex="0" data-m="${r.m}">${esc(M[r.m].n)}</span></td>${OSW_COLS.map(c=>{const v=r.c[c]; return v?`<td class="v" title="${esc(v[1])}" style="background:color-mix(in srgb, var(--seq) ${s(v[0]).toFixed(0)}%, var(--sheet))">${v[0].toFixed(1)}</td>`:`<td class="e">·</td>`;}).join("")}</tr>`).join("")}</tbody></table>`;
+  el.querySelectorAll(".mlabel[data-m]").forEach(sp=>{ sp.onclick=()=>setFocus(sp.dataset.m); sp.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); setFocus(sp.dataset.m);} }; });
+  el.querySelectorAll("td.v").forEach(td=>{
+    td.addEventListener("pointerenter",e=>showTip(`<div class="tv">${td.textContent}%</div><div class="tm">${esc(td.title)}</div>`,e));
+    td.addEventListener("pointermove",e=>showTip(`<div class="tv">${td.textContent}%</div><div class="tm">${esc(td.title)}</div>`,e));
+    td.addEventListener("pointerleave",hideTip);
+  });
+}
+
+/* ---------- scatter: index vs cost ---------- */
+function renderScatter(){
+  const el = document.getElementById("scatter");
+  const models = Object.keys(LADDERS).filter(vis);
+  const W = Math.max(cw(el), 620), H = 440, mg = {t:16,r:132,b:44,l:46};
+  const cMax = 40;
+  const x = d3.scaleLog().domain([0.004,cMax]).range([mg.l, W-mg.r]);
+  const y = d3.scaleLinear().domain([5,67]).range([H-mg.b, mg.t]);
+  document.getElementById("sc-legend").innerHTML = LAB_ORDER.filter(l=>state.labs.has(l)).map(l=>`<span>${glyph(l,52)}${LABS[l].n}</span>`).join("") + `<span><svg width="22" height="10"><path d="M1,8 H8 V3 H21" style="fill:none;stroke:var(--ink-2);stroke-width:1.2"/></svg>Best score at each price</span>`;
+  el.innerHTML = "";
+  const svg = d3.select(el).append("svg").attr("width",W).attr("height",H).attr("viewBox",`0 0 ${W} ${H}`).attr("role","img").attr("aria-label","Artificial Analysis Intelligence Index against cost per task, by effort setting");
+  const ticks = [0.01,0.03,0.1,0.3,1,3,10,30];
+  const gx = svg.append("g").attr("transform",`translate(0,${H-mg.b})`).call(d3.axisBottom(x).tickValues(ticks).tickFormat(d=>"$"+(d<1?d:d.toFixed(0))).tickSize(-(H-mg.b-mg.t)).tickPadding(8));
+  gx.select(".domain").remove();
+  const gy = svg.append("g").attr("transform",`translate(${mg.l},0)`).call(d3.axisLeft(y).ticks(9).tickSize(-(W-mg.l-mg.r)).tickPadding(8));
+  gy.select(".domain").remove();
+  svg.append("text").attr("x",W-mg.r).attr("y",H-8).attr("text-anchor","end").attr("class","tk").text("cost per index task, log scale →");
+  svg.append("text").attr("x",mg.l-34).attr("y",mg.t+2).attr("class","tk").text("index");
+  const pts = [];
+  models.forEach(m=>LADDERS[m].forEach(([e,v,c])=>pts.push({m,e,v,c})));
+  // frontier
+  const sorted = pts.slice().sort((a,b)=>a.c-b.c); let best=-1; const fr=[];
+  sorted.forEach(p=>{ if(p.v>best){ best=p.v; fr.push(p); } });
+  if(fr.length>1){
+    fr.push({c:cMax, v:best});
+    svg.append("path").datum(fr).attr("d",d3.line().x(d=>x(d.c)).y(d=>y(d.v)).curve(d3.curveStepAfter)).style("fill","none").style("stroke","var(--ink-2)").style("stroke-width",1.2).style("opacity",.8);
+  }
+  const line = d3.line().x(d=>x(d[2])).y(d=>y(d[1]));
+  models.forEach(m=>{
+    const lab = M[m].lab;
+    const data = LADDERS[m].slice().sort((a,b)=>a[2]-b[2]);
+    const g = svg.append("g").attr("data-model",m);
+    if(data.length>1) g.append("path").attr("d",line(data)).style("fill","none").style("stroke",labVar(lab)).style("stroke-width",2).style("stroke-linejoin","round").style("stroke-linecap","round");
+    g.selectAll("path.pt").data(data).join("path").attr("class","pt").attr("transform",d=>`translate(${x(d[2])},${y(d[1])})`).attr("d",symPath(lab,54)).style("fill",labVar(lab)).style("stroke","var(--sheet)").style("stroke-width",2);
+  });
+  // labels: right-column for costly models, adjacent for the rest
+  const ends = models.map(m=>{ const top = LADDERS[m].reduce((a,b)=> b[1]>a[1]||(b[1]===a[1]&&b[2]>a[2])?b:a); return {m, v:top[1], c:top[2]}; });
+  const toCol = d => d.c>=2.5 || ["terra","sol61","sol62"].includes(d.m); // these top points sit in the densest part of the plot
+  const col = ends.filter(toCol).sort((a,b)=>b.v-a.v);
+  let lastY=-Infinity; col.forEach(d=>{ d.ly=Math.max(y(d.v), lastY+15); lastY=d.ly; });
+  const lx = W-mg.r+10;
+  col.forEach(d=>{
+    const g = svg.append("g").attr("data-model",d.m);
+    g.append("path").attr("d",`M${x(d.c)+6},${y(d.v)} L${lx-4},${d.ly}`).style("stroke","var(--muted)").style("stroke-width",.8).style("fill","none");
+    focusable(g.append("text").attr("x",lx).attr("y",d.ly+4).attr("class","halo").style("font-size","12px").style("font-weight",600).text(M[d.m].s).datum(d.m));
+  });
+  const place = {sol61:[0,-12,"middle"], spark13:[0,18,"middle"], sparkopen:[0,17,"middle"], haiku55:[0,-11,"middle"], ember:[-9,4,"end"], luna:[12,25,"middle"]};
+  ends.filter(d=>!toCol(d)).forEach(d=>{
+    const [dx,dy,an] = place[d.m]||[8,4,"start"];
+    const g = svg.append("g").attr("data-model",d.m);
+    focusable(g.append("text").attr("x",x(d.c)+dx).attr("y",y(d.v)+dy).attr("text-anchor",an).attr("class","halo").style("font-size","12px").style("font-weight",600).text(M[d.m].s).datum(d.m));
+  });
+  // hover via delaunay
+  const del = d3.Delaunay.from(pts, d=>x(d.c), d=>y(d.v));
+  const hl = svg.append("circle").attr("r",9).style("fill","none").style("stroke","var(--ink)").style("stroke-width",1.5).style("pointer-events","none").attr("visibility","hidden");
+  svg.append("rect").attr("x",mg.l).attr("y",mg.t).attr("width",W-mg.l-mg.r).attr("height",H-mg.t-mg.b).style("fill","transparent")
+    .on("pointermove",e=>{
+      const [mx,my] = d3.pointer(e); const i = del.find(mx,my); const p = pts[i];
+      if(Math.hypot(x(p.c)-mx, y(p.v)-my) > 40){ hl.attr("visibility","hidden"); hideTip(); return; }
+      hl.attr("cx",x(p.c)).attr("cy",y(p.v)).attr("visibility","visible");
+      showTip(`<div class="tt">${glyph(M[p.m].lab)}${esc(M[p.m].n)}</div><div class="tm">${esc(p.e)} effort</div><div class="tv">Index ${p.v} · $${p.c<0.01?p.c.toFixed(4):p.c.toFixed(2)} per task</div>`, e);
+    })
+    .on("pointerleave",()=>{ hl.attr("visibility","hidden"); hideTip(); })
+    .on("click",e=>{ const [mx,my]=d3.pointer(e); const p=pts[del.find(mx,my)]; if(Math.hypot(x(p.c)-mx,y(p.v)-my)<=40) setFocus(p.m); });
+}
+
+/* ---------- horizontal bars ---------- */
+function hbars(elId, rows, {max, unit, labelW=170, labelOf, tipOf}){
+  const el = document.getElementById(elId);
+  const data = rows.filter(r=>vis(r.m));
+  const W = cw(el), rowH = 30, top = 4, H = top + data.length*rowH + 6;
+  el.innerHTML = "";
+  const svg = d3.select(el).append("svg").attr("width",W).attr("height",H).attr("viewBox",`0 0 ${W} ${H}`).attr("role","img");
+  const probe = svg.append("text").style("font-size","12.5px").style("font-weight",600);
+  const maxLen = d3.max(data, d=>{ probe.text(labelOf?labelOf(d):M[d.m].n); return probe.node().getComputedTextLength(); }) || 0;
+  probe.remove();
+  const lw = Math.min(Math.max(labelW, maxLen+14), W*0.6);
+  const x = d3.scaleLinear().domain([0,max]).range([lw, W-60]);
+  svg.append("line").attr("x1",lw).attr("x2",lw).attr("y1",top-2).attr("y2",H-4).style("stroke","var(--rule)");
+  const g = svg.selectAll("g").data(data).join("g").attr("data-model",d=>d.m).attr("transform",(d,i)=>`translate(0,${top+i*rowH})`);
+  g.each(function(d){
+    const s = d3.select(this), lab = M[d.m].lab, bw = Math.max(2, x(d.v)-lw), bh = 14, r = Math.min(4,bw/2), y0 = (rowH-bh)/2;
+    focusable(s.append("text").attr("x",lw-10).attr("y",rowH/2+4).attr("text-anchor","end").style("font-size","12.5px").style("font-weight",600).text(labelOf?labelOf(d):M[d.m].n).datum(d.m));
+    s.append("path").attr("d",`M${lw},${y0} h${bw-r} a${r},${r} 0 0 1 ${r},${r} v${bh-2*r} a${r},${r} 0 0 1 ${-r},${r} h${-(bw-r)} Z`).style("fill",labVar(lab));
+    s.append("text").attr("x",lw+bw+6).attr("y",rowH/2+4).style("font-family","var(--f-mono)").style("font-size","12px").text(unit==="$"?"$"+d.v.toFixed(2):unit==="%"?d.v.toFixed(1)+"%":d.v);
+    s.append("rect").attr("x",0).attr("y",0).attr("width",W).attr("height",rowH).style("fill","transparent").style("pointer-events","none");
+  });
+  if(tipOf) bindTip(g, tipOf);
+}
+function renderBars(){
+  const cost = INDEX.filter(d=>LADDERS[d.m]).map(d=>{ const l=LADDERS[d.m]; const top=l[l.length-1]; return {m:d.m, v: l.reduce((a,b)=>b[1]>a[1]||(b[1]===a[1]&&b[2]>a[2])?b:a)[2]}; }).sort((a,b)=>b.v-a.v);
+  hbars("costbars", cost, {max:28, unit:"$", labelW:140, labelOf:d=>M[d.m].s, tipOf:d=>`<div class="tt">${glyph(M[d.m].lab)}${esc(M[d.m].n)}</div><div class="tv">$${d.v.toFixed(2)} per index task</div><div class="tm">${SPEED[d.m]?SPEED[d.m]+" output tokens/s · ":""}${SRC.aaBoard.t}</div>`});
+  hbars("cursorbars", CURSOR, {max:70, unit:"%", labelW:150, tipOf:d=>`<div class="tt">${glyph(M[d.m].lab)}${esc(M[d.m].n)}</div><div class="tv">${d.v.toFixed(1)}%</div><div class="tm">${esc(d.n)} · ${SRC.cursorBoard.t}</div>`});
+  hbars("agentbars", AGENTS, {max:72, unit:"", labelW:190, labelOf:d=>d.l, tipOf:d=>`<div class="tt">${esc(d.l)}</div><div class="tv">Coding Agents Index ${d.v}</div><div class="tm">${SRC.aaMuse.t}</div>`});
+}
+
+/* ---------- reference table ---------- */
+const refSort = {k:"idx", dir:-1};
+function renderRef(){
+  const el = document.getElementById("reftable");
+  const idx = Object.fromEntries(INDEX.map(d=>[d.m,d]));
+  const rows = REF.map(r=>{
+    const l = LADDERS[r.m]; const top = l ? l.reduce((a,b)=>b[1]>a[1]||(b[1]===a[1]&&b[2]>a[2])?b:a) : null;
+    return {...r, n:M[r.m].n, lab:M[r.m].lab, idx: idx[r.m]?idx[r.m].v:null, eff: idx[r.m]&&idx[r.m].eff, oldNote: idx[r.m]&&idx[r.m].note, oldTag: idx[r.m]&&idx[r.m].tag, cost: top?top[2]:null, spd: SPEED[r.m]||null};
+  }).filter(r=>vis(r.m));
+  const k = refSort.k, dir = refSort.dir;
+  rows.sort((a,b)=>{ const av=a[k], bv=b[k]; if(av==null&&bv==null) return 0; if(av==null) return 1; if(bv==null) return -1; return (av>bv?1:av<bv?-1:0)*dir; });
+  const cols = [["n","Model","t"],["lab","Lab","t"],["rel","Released","t"],["acc","Access","t"],["pin","$ in / 1M",""],["pout","$ out / 1M",""],["idx","AA index",""],["cost","AA $ / task",""],["spd","Tokens / s",""]];
+  const money = v => v==null?"—":"$"+(v<1?v.toFixed(2):(Number.isInteger(v)?v:v.toFixed(2)));
+  el.innerHTML = `<table class="ref"><thead><tr>${cols.map(([ck,cl,cc])=>`<th class="${cc}" scope="col" data-k="${ck}" tabindex="0" aria-sort="${ck===k?(dir>0?'ascending':'descending'):'none'}">${cl}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr data-model="${r.m}" class="${r.m==='astra61'?'off':''}">
+    <td class="t n">${glyph(r.lab,44)} <button type="button" data-m="${r.m}">${esc(r.n)}</button></td>
+    <td class="t">${esc(LABS[r.lab].n)}</td>
+    <td class="t">${r.rel?d3.timeFormat("%-d %b %Y")(new Date(r.rel+"T00:00")):"—"}</td>
+    <td class="t">${esc(r.acc)}</td>
+    <td>${money(r.pin)}</td><td>${money(r.pout)}</td>
+    <td>${r.idx==null?"—":r.idx+(r.eff?` <span class="tag">${r.eff}</span>`:"")+(r.oldNote?` <span class="tag" title="${esc(r.oldNote)}">${esc(r.oldTag)}</span>`:"")}</td>
+    <td>${r.cost==null?"—":"$"+r.cost.toFixed(2)}</td>
+    <td>${r.spd||"—"}</td></tr>`).join("")}</tbody></table>`;
+  el.querySelectorAll("th[data-k]").forEach(th=>{
+    const go=()=>{ const kk=th.dataset.k; if(refSort.k===kk) refSort.dir*=-1; else { refSort.k=kk; refSort.dir=(["n","lab","rel","acc"].includes(kk)?1:-1); } renderRef(); applyFocus(); };
+    th.onclick=go; th.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } };
+  });
+  el.querySelectorAll("button[data-m]").forEach(b=>b.onclick=()=>setFocus(b.dataset.m));
+}
+
+/* ---------- sources ---------- */
+function renderSources(){
+  const groups = [["Lab pages","lab"],["Independent evaluators","ind"],["Reports and reproductions","sec"]];
+  document.getElementById("srclist").innerHTML = groups.map(([t,k])=>`<div><h3>${t}</h3><ul>${Object.values(SRC).filter(s=>s.k===k).map(s=>`<li><a href="${s.u}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join("")}</ul></div>`).join("");
+}
+
+/* ---------- orchestrate ---------- */
+function renderAll(){
+  renderHero(); renderLadder(); renderTimeline(); renderExplorer(); renderOpen(); renderTB4(); renderCases(); renderChain(); renderOSW(); renderScatter(); renderBars(); renderRef();
+  applyFocus();
+}
+renderChips(); renderSources(); renderAll();
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ renderLadder(); renderTimeline(); renderScatter(); applyFocus(); });
+let lastW = innerWidth, rt;
+addEventListener("resize",()=>{ if(Math.abs(innerWidth-lastW)<8) return; lastW=innerWidth; clearTimeout(rt); rt=setTimeout(()=>{ renderAll(); },160); });
+document.addEventListener("scroll", hideTip, {passive:true});
+})();
+</script>
+
+</html>

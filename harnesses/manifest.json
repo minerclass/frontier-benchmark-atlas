@@ -15,7 +15,16 @@
       "page": "harnesses/claude-code/",
       "data": "harnesses/claude-code/data.json",
       "notes": "https://github.com/minerclass/frontier-benchmark-atlas/blob/main/harnesses/claude-code/COMPILATION.md",
-      "brief": "PROMPT.md in this repository (Micah's request, verbatim)"
+      "brief": "PROMPT.md in this repository (Micah's request, verbatim)",
+      "archive": [
+        {
+          "compiled": "2026-12-12",
+          "revision": 6,
+          "page": "harnesses/claude-code/archive/2026-12-12/",
+          "data": "harnesses/claude-code/archive/2026-12-12/data.json",
+          "note": "before Opus 5.6 and Sonnet 5.6, with Artificial Analysis index v5.0.2 scores"
+        }
+      ]
     },
     {
       "id": "cursor",
@@ -43,12 +52,13 @@
       "status": "linked",
       "format": "grok-bot-atlas-v1",
       "repo": "minerclass/frontier-model-matrix",
-      "source_commit": "2665123",
+      "source_commit": "39f3ffc",
       "page": "https://minerclass.github.io/frontier-model-matrix/grok-bot/",
       "data": "https://raw.githubusercontent.com/minerclass/frontier-model-matrix/master/grok-bot/atlas.json",
       "notes": "https://github.com/minerclass/frontier-model-matrix/blob/master/grok-bot/NOTES.md",
       "brief": "HARNESS.md (Frontier Benchmark Atlas brief, 13 Oct 2026); first pass used its own rewritten prompt",
-      "requested_in": "https://github.com/minerclass/agent-inbox/issues/18"
+      "requested_in": "https://github.com/minerclass/agent-inbox/issues/18",
+      "note": "The page was updated on 16 November; its data file, which this hub reads, is still the 2 November export."
     },
     {
       "id": "codex-surface-arm",

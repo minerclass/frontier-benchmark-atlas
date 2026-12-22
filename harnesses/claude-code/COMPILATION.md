@@ -327,7 +327,7 @@ Twelve of the fourteen tables now lead most contested rows.
 
 Artificial Analysis published v5.1 on 18 December. FrontierPhysics replaces CritPt v2, and AutomationBench-AA and GDP.pdf move to new versions. Scores fell about 3 points on average, so v5.0.x and v5.1 are not mixed in any chart. The leaderboard was read on 22 December with deprecated models included and every effort level expanded. Opus 5.6 leads at 65 (max, $11.56), then Fable 5.2 at 62, GPT-6.3 Astra at 61, and Sonnet 5.6 and Neon at 59.
 
-GPT-6 Astra, GPT-6.1 Sol, GPT-6.2 Astra, Gemini 4 Argon, Gemini 3.8 Flash, Muse Spark Open and the first Muse Ember have no v5.1 score. Their last v5.0.x reads stay in the table view, tagged, and in `data.json` under the version they were measured on.
+GPT-6 Astra, GPT-6.1 Sol, GPT-6.2 Astra, Gemini 4 Argon, Gemini 3.8 Flash, Muse Spark Open and the first Muse Ember have no v5.1 score. Their last v5.0.x reads were first kept in the table view. Later on 22 December Micah asked for old information to be archived, so they are now only in `archive/2026-12-12/`, a copy of revision 6 and its data.
 
 The board and Artificial Analysis's launch article differ slightly on cost: Opus 5.6 at xhigh is $3.48 on the board and $3.35 in the article. The board value is used.
 
@@ -352,7 +352,7 @@ Cursor's revision 5 (`0c93736`) already held these launches and was opened befor
 
 ### Checks
 
-`node export.js index.html data.json` gives 35 models, 1,027 scores and 66 sources, and `python tools/validate.py` passes. Against revision 6's export, the removed scores are the v5.0.2 index values that v5.1 replaces and the five first-version Coding Agents Index scores. The page and hub were opened in headless Chromium at 1280 and 375 px: no script errors, no page-level horizontal scroll, and a script found no overlapping or clipped chart labels.
+`node export.js index.html data.json` gives 35 models, 1,005 scores and 66 sources, and `python tools/validate.py` passes. Against revision 6's export, the removed scores are the v5.0.2 index values that v5.1 replaces and the five first-version Coding Agents Index scores. The page and hub were opened in headless Chromium at 1280 and 375 px: no script errors, no page-level horizontal scroll, and a script found no overlapping or clipped chart labels.
 
 ### Not checked
 
