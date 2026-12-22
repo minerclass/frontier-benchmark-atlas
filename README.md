@@ -15,6 +15,7 @@ Related: the [AI Systems Atlas](https://minerclass.github.io/ai-systems-atlas/) 
 | `index.html` | Hub: harness cards, coverage of the newest models and cross-harness comparison |
 | `harnesses/manifest.json` | Harness list the hub reads |
 | `harnesses/<id>/` | One harness's page, `data.json` and `COMPILATION.md` |
+| `harnesses/<id>/archive/<date>/` | Saved copies of a page and its data before a major update |
 | `HARNESS.md` | Paste-ready brief for every harness: the request, sourcing rules, hub listing, Monday check-in |
 | `PROMPT.md` | The request, verbatim |
 | `SCHEMA.md` | The `data.json` format |
@@ -36,11 +37,11 @@ Then visit http://localhost:8232/.
 | --- | --- | --- |
 | Claude Code (Opus 5.6) | `harnesses/claude-code/` here | Compiled 13 Oct 2026; revision 7, 22 Dec 2026 |
 | Cursor | [minerclass/frontier-model-matrix](https://github.com/minerclass/frontier-model-matrix) (root) | Linked; revision 5, 22 Dec 2026 |
-| Grok Bot | [minerclass/frontier-model-matrix](https://github.com/minerclass/frontier-model-matrix/tree/master/grok-bot) (`grok-bot/`) | Linked; last update 2 Nov 2026 |
-| Codex (Surface ARM) | [minerclass/frontier-codex-observatory](https://github.com/minerclass/frontier-codex-observatory) | Linked; revision 7, 19 Nov 2026 |
-| Antigravity (Surface ARM) | [minerclass/frontier-antigravity-observatory](https://github.com/minerclass/frontier-antigravity-observatory) | Linked; revision 4, 12 Nov 2026 |
+| Grok Bot | [minerclass/frontier-model-matrix](https://github.com/minerclass/frontier-model-matrix/tree/master/grok-bot) (`grok-bot/`) | Archived; page updated 16 Nov 2026, data file 2 Nov 2026 |
+| Codex (Surface ARM) | [minerclass/frontier-codex-observatory](https://github.com/minerclass/frontier-codex-observatory) | Archived; revision 7, 19 Nov 2026 |
+| Antigravity (Surface ARM) | [minerclass/frontier-antigravity-observatory](https://github.com/minerclass/frontier-antigravity-observatory) | Archived; revision 4, 12 Nov 2026 |
 
-The hub reads every linked compilation live. Its coverage table shows which harnesses have recorded the newest models.
+The hub reads every linked compilation live. A harness whose last run is more than 30 days older than the newest one is shown under Archive and left out of the comparison unless a reader includes it. It returns when its `compiled` date in the manifest is updated.
 
 Harnesses keep their own data formats and may live in their own repositories. The hub converts each format in the browser (`frontier-atlas/0.1`, Cursor's publisher files, Grok Bot's records). Nothing is copied between repositories.
 

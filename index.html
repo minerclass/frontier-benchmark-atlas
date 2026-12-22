@@ -117,7 +117,7 @@ footer{font-family:var(--f-mono); font-size:.72rem; color:var(--muted)}
 
   <section class="sheet" aria-labelledby="h-harness">
     <span class="eyebrow">Compilations</span>
-    <h2 id="h-harness">Harness pages</h2>
+    <h2 id="h-harness">Current harness pages</h2>
     <p class="sub">Source mix shows how much of each compilation rests on lab pages, independent evaluators, or second-hand reports.</p>
     <div class="leg"><span><i style="background:var(--s-lab)"></i>Lab page</span><span><i style="background:var(--s-indep)"></i>Independent evaluator</span><span><i style="background:var(--s-sec)"></i>Second-hand report</span></div>
     <div class="cards" id="cards"><p class="empty">Loading harness list…</p></div>
@@ -126,7 +126,7 @@ footer{font-family:var(--f-mono); font-size:.72rem; color:var(--muted)}
   <section class="sheet" aria-labelledby="h-cover">
     <span class="eyebrow">Coverage</span>
     <h2 id="h-cover">Who has the newest models</h2>
-    <p class="sub">The twelve most recent releases any harness has dated, and how many figures each compilation holds for them. A dash means that harness has not recorded the model yet, which usually means it has not run since the release.</p>
+    <p class="sub">The twelve most recent releases any harness has dated, and how many figures each current compilation holds for them. A dash means that harness has not recorded the model.</p>
     <div class="scrollx" id="coverage"></div>
   </section>
 
@@ -137,9 +137,18 @@ footer{font-family:var(--f-mono); font-size:.72rem; color:var(--muted)}
     <div class="controls">
       <label for="bench">Benchmark</label>
       <select id="bench"></select>
+      <label><input type="checkbox" id="with-archive"> Include archived runs</label>
       <span class="small" id="agree"></span>
     </div>
     <div class="scrollx" id="compare"></div>
+  </section>
+
+  <section class="sheet" id="archive" aria-labelledby="h-archive">
+    <span class="eyebrow">Archive</span>
+    <h2 id="h-archive">Earlier runs</h2>
+    <p class="sub">A harness moves here when its last run is more than 30 days older than the newest one, and moves back when it runs again. Archived figures were right on the date shown and may have changed since.</p>
+    <div class="cards" id="archived"></div>
+    <div id="snapshots"></div>
   </section>
 
   <section class="sheet" aria-labelledby="h-add">
@@ -298,14 +307,33 @@ async function load(){
   }));
   const order = manifest.harnesses.map(h=>h.id);
   loaded.sort((a,b)=>order.indexOf(a.h.id)-order.indexOf(b.h.id));
-  renderCards(manifest.harnesses, loaded);
-  renderCoverage(loaded);
-  renderCompare(loaded);
+  const archived = archivedIds(manifest.harnesses);
+  const current = loaded.filter(x=>!archived.has(x.h.id));
+  renderCards("cards", manifest.harnesses.filter(h=>!archived.has(h.id)), loaded);
+  renderCards("archived", manifest.harnesses.filter(h=>archived.has(h.id)), loaded, true);
+  renderSnapshots(manifest.harnesses);
+  renderCoverage(current);
+  const box = document.getElementById("with-archive");
+  box.onchange = () => renderCompare(box.checked ? loaded : current);
+  box.onchange();
 }
 
-function renderCards(list, loaded){
+/* A run is archived when it is more than ARCHIVE_DAYS older than the newest run, so a harness returns by itself after its next update. */
+const ARCHIVE_DAYS = 30;
+function archivedIds(list){
+  const day = h => Date.parse(h.compiled);
+  const newest = Math.max(...list.map(day).filter(Number.isFinite));
+  return new Set(list.filter(h=>newest-day(h) > ARCHIVE_DAYS*864e5).map(h=>h.id));
+}
+
+function renderSnapshots(list){
+  const items = list.flatMap(h=>(h.archive||[]).map(a=>`<li><a href="${esc(a.page)}">${esc(h.name)}, ${esc(a.compiled)}</a>${a.revision?` (revision ${esc(a.revision)})`:""}${a.note?`: ${esc(a.note)}`:""}</li>`));
+  document.getElementById("snapshots").innerHTML = items.length ? `<h3>Saved copies of earlier pages</h3><ol>${items.join("")}</ol>` : "";
+}
+
+function renderCards(target, list, loaded, archived){
   const byId = Object.fromEntries(loaded.map(x=>[x.h.id, x.d]));
-  document.getElementById("cards").innerHTML = list.map(h=>{
+  document.getElementById(target).innerHTML = !list.length ? `<p class="empty">None right now.</p>` : list.map(h=>{
     const d = byId[h.id];
     if(!d){
       return `<article class="card off"><div class="top"><h3>${esc(h.name)}</h3><span class="pill">${esc(h.error?"data unreadable":STATUS[h.status]||h.status)}</span></div>${h.note?`<p class="small">${esc(h.note)}</p>`:""}${h.error?`<p class="small">${esc(h.error)}</p>`:""}</article>`;
@@ -317,13 +345,14 @@ function renderCards(list, loaded){
     d.scores.forEach(s=>{ kinds[s.kind]=(kinds[s.kind]||0)+1; });
     const dataLink = h.data || (h.repo ? `https://github.com/${h.repo}/tree/master/data` : "");
     return `<article class="card">
-      <div class="top"><h3>${esc(h.name)}</h3><span class="pill on">${esc(STATUS[h.status]||h.status)}</span></div>
+      <div class="top"><h3>${esc(h.name)}</h3><span class="pill${archived?"":" on"}">${esc(archived?"archived":STATUS[h.status]||h.status)}</span></div>
       <div class="meta"><span>model · ${esc(h.model||"not stated")}</span>${h.computer?`<span>computer · ${esc(h.computer)}</span>`:""}<span>compiled · ${esc(h.compiled||"")}${h.revision?` · revision ${h.revision}`:""}</span>${h.repo?`<span>repo · ${esc(h.repo)}</span>`:""}<span>format · ${esc(h.format)}</span></div>
       <div class="nums"><div><b>${d.models.length}</b><span>models</span></div><div><b>${d.scores.length}</b><span>figures</span></div><div><b>${d.sources.length}</b><span>sources</span></div></div>
       <div class="stack" role="img" aria-label="Sources: ${st.lab} lab pages, ${st.independent} independent, ${st.secondary} second-hand">
         <i style="width:${st.lab/n*100}%; background:var(--s-lab)"></i><i style="width:${st.independent/n*100}%; background:var(--s-indep)"></i><i style="width:${st.secondary/n*100}%; background:var(--s-sec)"></i>
       </div>
       <p class="small">${Object.entries(kinds).map(([k,v])=>`${v} ${KINDLABEL[k]||k}`).join(" · ")}${d.sourceTypesInferred?" · source types inferred from URL":""}${d.sourceNote?" · "+esc(d.sourceNote):""}</p>
+      ${h.note?`<p class="small">${esc(h.note)}</p>`:""}
       <p class="small">Brief: ${esc(h.brief||"not recorded")}</p>
       <div class="links"><a href="${esc(h.page)}">Open page</a>${h.notes?`<a href="${esc(h.notes)}">How it was compiled</a>`:""}${dataLink?`<a href="${esc(dataLink)}">Data</a>`:""}</div>
     </article>`;
@@ -345,9 +374,10 @@ function renderCompare(loaded){
   if(!loaded.length){ out.innerHTML = `<p class="empty">No harness data yet.</p>`; return; }
   const label = new Map(), harnessesFor = {};
   loaded.forEach(({h,d})=>d.scores.forEach(s=>{ const k=benchKey(s.benchmark); if(!label.has(k)) label.set(k, s.benchmark); (harnessesFor[k]=harnessesFor[k]||new Set()).add(h.id); }));
+  const chosen = sel.value;
   const keys = [...label.keys()].sort((a,b)=>harnessesFor[b].size-harnessesFor[a].size || label.get(a).localeCompare(label.get(b)));
   sel.innerHTML = keys.map(k=>`<option value="${esc(k)}">${esc(label.get(k))} · ${harnessesFor[k].size} of ${loaded.length} harnesses</option>`).join("");
-  sel.value = keys.find(k=>k===norm("Terminal-Bench 4.0")) || keys[0];
+  sel.value = keys.includes(chosen) ? chosen : keys.find(k=>k===norm("Terminal-Bench 4.1")) || keys[0];
   const draw = () => {
     const bk = sel.value, rows = new Map(), names = {};
     loaded.forEach(({h,d})=>{
