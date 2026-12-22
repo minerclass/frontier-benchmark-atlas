@@ -43,7 +43,7 @@ body{margin:0; background-color:var(--paper); color:var(--ink);
   background-size:24px 24px; font-family:var(--f-body); font-size:16.5px; line-height:1.6}
 a{color:inherit; text-decoration-color:var(--muted); text-underline-offset:2px}
 :focus-visible{outline:2px solid var(--ink); outline-offset:2px}
-.wrap{max-width:1200px; margin:0 auto; padding-inline:clamp(16px,3.5vw,40px); padding-block:clamp(28px,5vw,56px) 64px; display:grid; gap:22px}
+.wrap{max-width:1200px; margin:0 auto; padding-inline:clamp(16px,3.5vw,40px); padding-block:clamp(28px,5vw,56px) 64px; display:grid; grid-template-columns:minmax(0,1fr); gap:22px}
 h1,h2,h3{font-family:var(--f-display); margin:0; text-wrap:balance}
 h1{font-size:clamp(2.4rem,6.5vw,4.8rem); font-weight:800; font-stretch:118%; line-height:.95; letter-spacing:-.015em}
 h2{font-size:clamp(1.4rem,3vw,1.95rem); font-weight:750; font-stretch:110%; line-height:1.1}
@@ -54,7 +54,7 @@ p{margin:0}
 .sub{color:var(--ink-2); max-width:70ch}
 .small{font-size:.88rem; color:var(--ink-2)}
 .mast{display:grid; gap:16px}
-.sheet{background:var(--sheet); border:1px solid var(--rule); padding:clamp(18px,3vw,32px); display:grid; gap:16px; min-width:0}
+.sheet{background:var(--sheet); border:1px solid var(--rule); padding:clamp(18px,3vw,32px); display:grid; grid-template-columns:minmax(0,1fr); gap:16px; min-width:0}
 .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:14px}
 .card{border:1px solid var(--rule); padding:16px 18px; display:grid; gap:10px; align-content:start; min-width:0; background:var(--sheet)}
 .card.off{background:transparent; border-style:dashed}
@@ -72,6 +72,7 @@ p{margin:0}
 .leg span{display:inline-flex; gap:5px; align-items:center}
 .leg i{width:10px; height:10px; border-radius:2px; display:inline-block}
 .links{display:flex; gap:14px; flex-wrap:wrap; font-family:var(--f-display); font-weight:600; font-size:.9rem}
+.controls>*{min-width:0}
 .controls{display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-family:var(--f-display); font-size:.9rem}
 select{font:inherit; color:var(--ink); background:var(--sheet); border:1px solid var(--rule); padding:5px 8px; border-radius:3px; max-width:100%}
 .scrollx{overflow-x:auto; min-width:0}
@@ -120,6 +121,13 @@ footer{font-family:var(--f-mono); font-size:.72rem; color:var(--muted)}
     <p class="sub">Source mix shows how much of each compilation rests on lab pages, independent evaluators, or second-hand reports.</p>
     <div class="leg"><span><i style="background:var(--s-lab)"></i>Lab page</span><span><i style="background:var(--s-indep)"></i>Independent evaluator</span><span><i style="background:var(--s-sec)"></i>Second-hand report</span></div>
     <div class="cards" id="cards"><p class="empty">Loading harness list…</p></div>
+  </section>
+
+  <section class="sheet" aria-labelledby="h-cover">
+    <span class="eyebrow">Coverage</span>
+    <h2 id="h-cover">Who has the newest models</h2>
+    <p class="sub">The twelve most recent releases any harness has dated, and how many figures each compilation holds for them. A dash means that harness has not recorded the model yet, which usually means it has not run since the release.</p>
+    <div class="scrollx" id="coverage"></div>
   </section>
 
   <section class="sheet" aria-labelledby="h-compare">
@@ -172,6 +180,18 @@ window.__fbaToggleTheme = () => {
   return next;
 };
 syncThemeBtn(document.getElementById("theme-toggle"), themeNow());
+/* Harnesses label the same published row differently. Keys and values are normalized names; add a pair only when both labels name the same benchmark, version and setup. */
+const SAME_ROW = {
+  terminalbench41anthropic21dectable:"terminalbench41",
+  benchcad21withtools21decprint:"benchcad21withtools",
+  cverediscovery21dec2026:"cverediscovery",
+  computationalmaterialsscienceanthropicinternal:"computationalmaterialsscience",
+  swesweepminiswe:"swesweepminisweharness",
+  mkaclimbwsr:"mkaclimbwsraccuracy",
+  videommev2googlenotools:"videommev2groupscore",
+  graphwalks256kto1mbfsf1:"graphwalks256k1mbfsf1"
+};
+const benchKey = s => { const k = norm(s); return SAME_ROW[k] || k; };
 const esc = s => String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const norm = s => String(s==null?"":s).toLowerCase().replace(/[^a-z0-9]+/g,"");
 const slug = s => String(s==null?"":s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -235,7 +255,7 @@ const LOADERS = {
     const flat = s => !s || typeof s !== "object" ? s : Object.entries(s).filter(([,v])=>v!=null && v!=="").map(([k,v])=>`${k} ${v}`).join(", ");
     const res = fromBriefRecords(d.records.filter(r=>typeof r.value === "number"), r=>({model:r.model, benchmark:r.benchmark, value:r.value, unit:r.unit, reporter:r.publisher,
       kind:r.sourceType, setting:flat(r.setting), note:(r.origin?"origin "+r.origin:"")+(r.note?"; "+r.note:""), url:r.sourceUrl, read:r.sourceRead===true}));
-    res.models = d.models.map(m=>({id:m.slug, name:m.name}));
+    res.models = d.models.map(m=>({id:m.slug, name:m.name, released:m.releaseDate||null}));
     const skipped = d.records.length - d.records.filter(r=>typeof r.value === "number").length;
     if(skipped) res.sourceNote += ` · ${skipped} recorded as unavailable`;
     return res;
@@ -244,7 +264,7 @@ const LOADERS = {
     const d = await getJSON(h.data);
     const res = fromBriefRecords(d.records.filter(r=>typeof r.value === "number"), r=>({model:r.model, benchmark:r.benchmark, value:r.value, unit:r.unit, reporter:r.publisher,
       kind:r.sourceType, setting:r.setting, note:(r.origin?"origin "+r.origin:"")+(r.sentenceOrCell?"; "+r.sentenceOrCell:"")+(r.note?"; "+r.note:""), url:r.sourceUrl, read:r.sourceRead===true}));
-    res.models = d.models.map(m=>({id:m.slug, name:m.name}));
+    res.models = d.models.map(m=>({id:m.slug, name:m.name, released:m.releaseDate||null}));
     return res;
   },
   "cursor-figures-v1": async h => {
@@ -279,6 +299,7 @@ async function load(){
   const order = manifest.harnesses.map(h=>h.id);
   loaded.sort((a,b)=>order.indexOf(a.h.id)-order.indexOf(b.h.id));
   renderCards(manifest.harnesses, loaded);
+  renderCoverage(loaded);
   renderCompare(loaded);
 }
 
@@ -309,11 +330,21 @@ function renderCards(list, loaded){
   }).join("");
 }
 
+function renderCoverage(loaded){
+  const out = document.getElementById("coverage");
+  const known = new Map();
+  loaded.forEach(({d})=>d.models.forEach(m=>{ const k = known.get(m.id); if(m.released && (!k || !k.released)) known.set(m.id, {id:m.id, name:m.name, released:m.released}); }));
+  const list = [...known.values()].sort((a,b)=>b.released.localeCompare(a.released) || a.name.localeCompare(b.name)).slice(0,12);
+  if(!list.length){ out.innerHTML = `<p class="empty">No dated models yet.</p>`; return; }
+  const day = s => new Date(s+"T00:00").toLocaleDateString("en-US",{day:"numeric",month:"short",year:"numeric"});
+  out.innerHTML = `<table><thead><tr><th>Model</th><th class="l">Released</th>${loaded.map(({h})=>`<th>${esc(h.name)}<br><small>${esc(h.compiled||"")}</small></th>`).join("")}</tr></thead><tbody>${list.map(m=>`<tr><td>${esc(m.name)}</td><td class="l">${day(m.released)}</td>${loaded.map(({d})=>{ const n = d.scores.filter(s=>s.model===m.id).length; return n?`<td class="v">${n}</td>`:`<td class="v" style="color:var(--muted)">—</td>`; }).join("")}</tr>`).join("")}</tbody></table>`;
+}
+
 function renderCompare(loaded){
   const sel = document.getElementById("bench"), out = document.getElementById("compare"), agree = document.getElementById("agree");
   if(!loaded.length){ out.innerHTML = `<p class="empty">No harness data yet.</p>`; return; }
   const label = new Map(), harnessesFor = {};
-  loaded.forEach(({h,d})=>d.scores.forEach(s=>{ const k=norm(s.benchmark); if(!label.has(k)) label.set(k, s.benchmark); (harnessesFor[k]=harnessesFor[k]||new Set()).add(h.id); }));
+  loaded.forEach(({h,d})=>d.scores.forEach(s=>{ const k=benchKey(s.benchmark); if(!label.has(k)) label.set(k, s.benchmark); (harnessesFor[k]=harnessesFor[k]||new Set()).add(h.id); }));
   const keys = [...label.keys()].sort((a,b)=>harnessesFor[b].size-harnessesFor[a].size || label.get(a).localeCompare(label.get(b)));
   sel.innerHTML = keys.map(k=>`<option value="${esc(k)}">${esc(label.get(k))} · ${harnessesFor[k].size} of ${loaded.length} harnesses</option>`).join("");
   sel.value = keys.find(k=>k===norm("Terminal-Bench 4.0")) || keys[0];
@@ -321,7 +352,7 @@ function renderCompare(loaded){
     const bk = sel.value, rows = new Map(), names = {};
     loaded.forEach(({h,d})=>{
       d.models.forEach(m=>{ names[m.id]=names[m.id]||m.name; });
-      d.scores.filter(s=>norm(s.benchmark)===bk).forEach(s=>{
+      d.scores.filter(s=>benchKey(s.benchmark)===bk).forEach(s=>{
         const rk = s.model+"|"+rep(s.reporter);
         if(!rows.has(rk)) rows.set(rk, {model:s.model, reporter:s.reporter, kind:s.kind, vals:{}});
         (rows.get(rk).vals[h.id] = rows.get(rk).vals[h.id] || []).push(s);

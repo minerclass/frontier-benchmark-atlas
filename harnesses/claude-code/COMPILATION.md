@@ -290,9 +290,77 @@ The leaderboard now shows time per task instead of output speed. The tokens-per-
 
 The page was not opened in a browser for this revision: no headless browser was available in the session, so layout and console errors were not checked at phone or desktop widths. The CursorBench board was not re-read; a fetch returned an older stored copy. Google's API changelog was also returned as an older copy, so reports that Gemini 4 Argon was deprecated on 1 December and that Carbon's and Argon's prices rose rest on secondary sources only and are not in the data. Reports that Cursor was renamed Grok Build, and that GPT-5.6 Sol's promotional price ended, are likewise secondary only and not in the data. No benchmark was executed.
 
+## Revision 7 (22 December 2026)
+
+Written on: cloud · claude-code · 2026-12-22
+
+| Field | Value |
+| --- | --- |
+| Harness | Claude Code, cloud session, with pages read in Chrome on Micah's computer |
+| Model | `claude-opus-5-6` |
+| Computer | cloud container, clone of `main` at `08c0db4` |
+| Request | Micah: "Update the Model Atlas and other relevant repos with the Opus 5.6 and Sonnet 5.6 new model releases and check the other harnesses to bring them all together" |
+| Checked | Anthropic's launch post; Google's Helium post, model card and methodology PDF; the Artificial Analysis leaderboard, Coding Agent Index, v5.1 article and Opus 5.6 article; the CursorBench board; Google's API pricing page |
+
+This revision was compiled by one of the models it adds. Every Opus 5.6 and Sonnet 5.6 figure is transcribed from the pages listed, none is self-assessed, and the page sets Anthropic's claims beside Artificial Analysis's runs.
+
+### New releases in scope
+
+| Model | Lab | Date | Access and price | Source read |
+| --- | --- | --- | --- | --- |
+| Claude Opus 5.6 | Anthropic | 21 Dec | API, paid apps, AWS, Google Cloud, Microsoft Foundry · $4 / $20, unchanged | Launch post |
+| Claude Sonnet 5.6 | Anthropic | 21 Dec | Same, and the free-plan default · $2 / $10, unchanged | Launch post |
+| Gemini Helium | Google | 18 Dec | Gemini API, Gemini app, Antigravity, Search for AI Pro and Ultra · $1.50 / $7.50 | Launch post, model card, methodology PDF |
+
+Left out: Gemini Titanium (16 December), GPT-6.2 Cyber and GPT-Ada (21 December), which are restricted releases, and Muse Glimmer 1.5 (18 December), a small open model. Cursor's compilation covers all four.
+
+### New launch tables
+
+| Table | Rows | Publisher leads | Notes |
+| --- | --- | --- | --- |
+| Claude Opus 5.6 and Sonnet 5.6 (launch post) | 11 | 8 of 9 | Three overlapping tables on the page, merged. Trails Gemini 4 Neon on AutomationBench 1.5. Two rows are Anthropic internal and have no rival. The CVE Rediscovery cell printed under Fable 5.2 is Mythos 5.2's, so it is in the row note. Medium- and low-effort figures in the post's prose are not rows. |
+| Gemini Helium (model card) | 11 | 9 of 10 | Rivals: GPT-6.1 Terra and Claude Sonnet 5.5. Trails Sonnet 5.5 on Terminal-Bench 4.1. |
+
+Twelve of the fourteen tables now lead most contested rows.
+
+### Independent index moved to v5.1
+
+Artificial Analysis published v5.1 on 18 December. FrontierPhysics replaces CritPt v2, and AutomationBench-AA and GDP.pdf move to new versions. Scores fell about 3 points on average, so v5.0.x and v5.1 are not mixed in any chart. The leaderboard was read on 22 December with deprecated models included and every effort level expanded. Opus 5.6 leads at 65 (max, $11.56), then Fable 5.2 at 62, GPT-6.3 Astra at 61, and Sonnet 5.6 and Neon at 59.
+
+GPT-6 Astra, GPT-6.1 Sol, GPT-6.2 Astra, Gemini 4 Argon, Gemini 3.8 Flash, Muse Spark Open and the first Muse Ember have no v5.1 score. Their last v5.0.x reads stay in the table view, tagged, and in `data.json` under the version they were measured on.
+
+The board and Artificial Analysis's launch article differ slightly on cost: Opus 5.6 at xhigh is $3.48 on the board and $3.35 in the article. The board value is used.
+
+### Disagreements recorded
+
+- **Claude Opus 5.5, Terminal-Bench 4.1:** Anthropic 69.2, Google and OpenAI 65.8, Artificial Analysis 59. This sets the size of Opus 5.6's gain: 3.8 points on Anthropic's figures, 14 on Artificial Analysis's. A new table on the page shows both.
+- **Claude Sonnet 5.5, Terminal-Bench 4.1:** Google 63.9 (cheating-adjusted), Anthropic 68.8. On Anthropic's own figures Sonnet 5.6 (67.9) is below Sonnet 5.5.
+- The Neon case gains Anthropic's 65.2, which matches Google's card rather than OpenAI's 61.2.
+
+### Other changes
+
+- **CursorBench 4.1** re-read: GPT-6.3 Astra leads at 67.7; Opus 5.6 is at 63.9 and Sonnet 5.6 at 58.9. The bars now give cost per task in the tooltip.
+- **Coding agents** panel moves to Coding Agent Index v2.1. Opus 5.5 (58) and Sonnet 5.5 (56) are derived from gaps stated in Artificial Analysis's article.
+- **Table view** shows Artificial Analysis's minutes per task in place of output speed, which the leaderboard no longer lists.
+- **Gemini 4 Carbon** is now $4 / $20, from Google's pricing page. Gemini 4 Argon's price could not be confirmed there and is unchanged.
+- **Timeline** runs to 30 December. The count of releases since 1 September is twenty-four, on the same rule as before.
+- **Hub:** manifest entries for Codex, Antigravity and Grok Bot now match what their repositories record; a coverage table shows which harness holds the newest models; differently worded labels for the same Anthropic and Google rows are compared together.
+
+### Cross-check
+
+Cursor's revision 5 (`0c93736`) already held these launches and was opened before this pass, so the two are not independent. Every figure here was still read from its source page. A script then compared the Anthropic and Helium tables with Cursor's record: all 124 figures match.
+
+### Checks
+
+`node export.js index.html data.json` gives 35 models, 1,027 scores and 66 sources, and `python tools/validate.py` passes. Against revision 6's export, the removed scores are the v5.0.2 index values that v5.1 replaces and the five first-version Coding Agents Index scores. The page and hub were opened in headless Chromium at 1280 and 375 px: no script errors, no page-level horizontal scroll, and a script found no overlapping or clipped chart labels.
+
+### Not checked
+
+Anthropic's system card, the values in the launch post's cost charts, and Vals AI's boards were not read. Older launch pages were not re-read. No benchmark was executed.
+
 ## Updating for a new release
 
-1. Add the model to `M`, `REF`, `EVENTS` and, when published, `INDEX`/`LADDERS`/`SPEED` in the page's data block. A card that compares only against models outside the atlas goes in its own block, as `OPEN` does for Muse Spark Open.
+1. Add the model to `M`, `REF`, `EVENTS` and, when published, `INDEX`/`LADDERS`/`TIME` in the page's data block. A card that compares only against models outside the atlas goes in its own block, as `OPEN` does for Muse Spark Open.
 2. If the lab published a launch table, add it to `TABLES` with its source key and comparators. A lab can have more than one table; give each its own key and add the key to `TABLE_ORDER`.
 3. Re-run `node export.js index.html data.json`.
 4. Re-check layout at phone and desktop widths.
