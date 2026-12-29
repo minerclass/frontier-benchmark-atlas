@@ -358,6 +358,48 @@ Cursor's revision 5 (`0c93736`) already held these launches and was opened befor
 
 Anthropic's system card, the values in the launch post's cost charts, and Vals AI's boards were not read. Older launch pages were not re-read. No benchmark was executed.
 
+## Revision 8 (29 December 2026)
+
+Written on: surface-arm · claude-code · 2026-12-29
+
+| Field | Value |
+| --- | --- |
+| Harness | Claude Code, desktop app (Code tab) |
+| Model | `claude-opus-5-6` |
+| Computer | surface-arm (`MSURFACE32ARM64`), clone of `main` at `10cc8a9` |
+| Request | Micah, after the weekly release check: "update the atlas if needed for new models" |
+| Checked | News or changelog pages for Anthropic, OpenAI, Google, SpaceXAI and Cursor; a web search for Meta, whose blog did not load; the Artificial Analysis leaderboard, changelog, Coding Agent Index and Opus 5.5 and Sonnet 5.5 model pages; the CursorBench board; Google's deprecations page; OpenAI's GPT-6 Astra page |
+
+As in revision 7, this was compiled by one of the models it covers.
+
+### New releases in scope
+
+None found. Left out, because their labs are outside this atlas: Kimi K3.2 Flash (Moonshot, 44 on Index v5.1.1 at max) and Ling 3.3 Flash (InclusionAI, 41).
+
+### Independent index moved to v5.1.1
+
+Artificial Analysis published v5.1.1 on 23 December. Terminal-Bench 4.1 and Terminal-Bench-Science move to mini-swe-agent 3.1.0 with context compaction, and FrontierPhysics grading now includes runs that reach the time limit during a tool call. Every ladder was re-read on 29 December from the data embedded in the leaderboard page.
+
+- Four rounded scores rose by a point: Gemini 4 Hydrogen (xhigh) 51, Grok 4.7 (high) 34, Muse Wonder (high) 37, Muse Ember 1.1 (xhigh) 36.
+- Larger cost changes: Gemini 4 Neon $7.52 to $10.81 at xhigh and $2.18 to $3.58 at medium; GPT-6.3 Astra $8.06 to $8.71 at max; Grok 4.7 $14.89 to $16.07 at xhigh.
+- Minutes per task moved for most models, most of all Muse Wonder (18.0 to 7.6).
+- Opus 5.5 and Sonnet 5.5 are marked deprecated and have left the default leaderboard. Their values come from their own model pages.
+- GPT-6.3 Astra's persistent mode now has a score, 61 at $30.53 a task. It is a separate mode, so it is described in the notes and kept off the ladder.
+
+The v5.1 values this replaces are in revision 7's `data.json` at `10cc8a9`. No dated archive copy was made for a point release.
+
+### Other changes
+
+- **Claim against measurement:** Artificial Analysis's v5.1.1 runs, now to one decimal. Terminal-Bench 4.1 is 73.7 for Opus 5.6 and 59.1 for Opus 5.5; Terminal-Bench-Science 0.1 is 80.0 and 59.0.
+- **Coding agents:** the Opus 5.5 (58) and Sonnet 5.5 (56) scores that revision 7 derived are confirmed in the board data. Nothing else changed.
+- **CursorBench 4.1:** all 22 rows match the board.
+- **Gemini 4 Argon:** deprecated by Google on 15 December. Requests go to Gemini 4 Carbon at Carbon's rates, so the reference table shows $4 / $20.
+- **Claude Opus 5 on Terminal-Bench 4.0:** OpenAI's page was read again and prints 52.6, as revision 3 recorded. 52.3 is Anthropic's figure.
+
+### Not checked
+
+Launch tables were not re-read. Artificial Analysis's new DeepRSI v1.1 benchmark (24 December) is not added. No benchmark was executed.
+
 ## Updating for a new release
 
 1. Add the model to `M`, `REF`, `EVENTS` and, when published, `INDEX`/`LADDERS`/`TIME` in the page's data block. A card that compares only against models outside the atlas goes in its own block, as `OPEN` does for Muse Spark Open.

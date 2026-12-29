@@ -42,21 +42,21 @@ for (const [b,unit,v,rn,rv,aa] of OPEN.rows) {
   if (aa!=null && b!=="AA Intelligence Index") add({model:ID[OPEN.model], benchmark:b, value:aa, unit, reporter:"Artificial Analysis", kind:"independent", setting:OPEN.setting, source:"aaBoard", note:"AA leaderboard data, read 26 Oct 2026, rounded to one decimal"});
 }
 add({model:ID[OPEN.model], benchmark:"Terminal-Bench 4.0", value:OPEN.tb4aa, unit:"pct", reporter:"Artificial Analysis", kind:"independent", setting:OPEN.setting, source:"aaBoard", note:"AA leaderboard data, read 26 Oct 2026; Meta's card reports Terminal-Bench 2.1 instead"});
-// v5.1, read 22 Dec; v5.0.x reads are in archive/2026-12-12/data.json
+// v5.1.1, read 29 Dec; v5.0.x reads are in archive/2026-12-12/data.json
 const addLadder = (m, ladder, ver, readOn) => { for (const [e,v,c] of ladder)
   add({model:ID[m], benchmark:`AA Intelligence Index v${ver}`, value:v, unit:"pts", reporter:"Artificial Analysis", kind:"independent", setting:e, source:"aaBoard", note:`cost per index task USD ${c}; ${readOn}`, cost_per_task_usd:c}); };
-for (const [m,ladder] of Object.entries(LADDERS)) addLadder(m, ladder, "5.1", "Index v5.1, leaderboard read 22 Dec 2026");
-add({model:ID.wonderfull, benchmark:"AA Intelligence Index v5.1", value:INDEX.find(d=>d.m==="wonderfull").v, unit:"pts", reporter:"Artificial Analysis", kind:"independent", setting:"max", source:"aaBoard", note:"not priced per token; leaderboard read 22 Dec 2026"});
+for (const [m,ladder] of Object.entries(LADDERS)) addLadder(m, ladder, "5.1.1", "Index v5.1.1, leaderboard read 29 Dec 2026");
+add({model:ID.wonderfull, benchmark:"AA Intelligence Index v5.1.1", value:INDEX.find(d=>d.m==="wonderfull").v, unit:"pts", reporter:"Artificial Analysis", kind:"independent", setting:"max", source:"aaBoard", note:"not priced per token; leaderboard read 29 Dec 2026"});
 // independent runs beside Anthropic's Opus 5.6 claims; the claims themselves come from the launch table
 for (const [b,unit,,a6,,a5] of GAINS) for (const [m,v] of [["opus56",a6],["opus55",a5]])
-  add({model:ID[m], benchmark:b, value:v, unit, reporter:"Artificial Analysis", kind:"independent", setting:"max", source:"aaOpus56", note:"printed as a whole number in Artificial Analysis's 21 Dec 2026 article"});
+  add({model:ID[m], benchmark:b, value:v, unit, reporter:"Artificial Analysis", kind:"independent", setting:"max", source:"aaBoard", note:m==="opus56"?"Index v5.1.1 run, leaderboard data read 29 Dec 2026":"Index v5.1.1 run, read 29 Dec 2026 on the model's own page (artificialanalysis.ai/models/claude-opus-5-5)"});
 for (const r of OSW) for (const [variant,[v,n]] of Object.entries(r.c))
   add({model:ID[r.m], benchmark:`OSWorld ${variant}`, value:v, unit:"pct", reporter:n.split(/[,;]/)[0], kind:"variant-map", source:null, note:n});
 for (const d of CURSOR) add({model:ID[d.m], benchmark:"CursorBench 4.1", value:d.v, unit:"pct", reporter:"Cursor", kind:"independent", setting:d.e||null, source:"cursorBoard", note:d.n});
 for (const d of AGENTS) add({model:ID[d.m], benchmark:"AA Coding Agent Index v2.1", value:d.v, unit:"pts", reporter:"Artificial Analysis", kind:"independent", setting:d.l, source:d.src, note:"model plus agent harness"+(d.n?"; "+d.n:"")});
 const sources = Object.entries(SRC).map(([id,s])=>({id, title:s.t, url:s.u, type:{lab:"lab",ind:"independent",sec:"secondary"}[s.k], retrieved_directly: !/not retrievable/.test(s.t) && s.k!=="sec" ? true : s.k==="sec" ? "secondary report" : false}));
 const out = {schema:"frontier-atlas/0.1",
-  harness:{id:"claude-code", name:"Claude Code", model:"claude-opus-5-6", computer:"cloud", compiled:"2026-12-22", revision:7, first_compiled:"2026-10-13", first_computer:"surface-arm"},
+  harness:{id:"claude-code", name:"Claude Code", model:"claude-opus-5-6", computer:"surface-arm", compiled:"2026-12-29", revision:8, first_compiled:"2026-10-13", first_computer:"surface-arm"},
   models, scores, sources};
 fs.writeFileSync(outPath, JSON.stringify(out, null, 2));
 console.log(`models ${models.length} · scores ${scores.length} · sources ${sources.length}`);
