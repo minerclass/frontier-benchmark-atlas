@@ -6,7 +6,7 @@
     "model": "claude-opus-5-6",
     "computer": "surface-arm",
     "compiled": "2026-12-29",
-    "revision": 8,
+    "revision": 9,
     "first_compiled": "2026-10-13",
     "first_computer": "surface-arm"
   },
@@ -7268,6 +7268,50 @@
       "reporter": "Google",
       "kind": "rival-table",
       "source": "googleHeliumCard"
+    },
+    {
+      "setting": null,
+      "note": "Gemini Helium model card table; who ran it: From Google's post, not the card, which does not say who ran it; Carbon 67.3, Neon 70.7",
+      "model": "gemini-helium",
+      "benchmark": "CWE-bench v2 (Helium for cyber, Pass@1)",
+      "value": 70.5,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "claim",
+      "source": "googleHelium"
+    },
+    {
+      "setting": null,
+      "note": "Gemini Helium model card table; who ran it: From Google's post, not the card, which does not say who ran it; Carbon 67.3, Neon 70.7",
+      "model": "gemini-4-hydrogen",
+      "benchmark": "CWE-bench v2 (Helium for cyber, Pass@1)",
+      "value": 68.1,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "claim",
+      "source": "googleHelium"
+    },
+    {
+      "setting": null,
+      "note": "Gemini Helium model card table; who ran it: Helium for cyber; from Google's post, not the card, which does not say who ran it",
+      "model": "gemini-helium",
+      "benchmark": "WebExploitBench v1.2 (average vulnerability recall)",
+      "value": 47.2,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "claim",
+      "source": "googleHelium"
+    },
+    {
+      "setting": null,
+      "note": "Gemini Helium model card table; who ran it: Helium for cyber; from Google's post, not the card, which does not say who ran it",
+      "model": "gemini-4-hydrogen",
+      "benchmark": "WebExploitBench v1.2 (average vulnerability recall)",
+      "value": 35.6,
+      "unit": "pct",
+      "reporter": "Google",
+      "kind": "claim",
+      "source": "googleHelium"
     },
     {
       "setting": null,

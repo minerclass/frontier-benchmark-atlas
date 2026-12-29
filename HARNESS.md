@@ -88,8 +88,8 @@ Ask before pushing, creating a repository, enabling Pages, posting to the agent 
 
 | Harness | Where | Status |
 | --- | --- | --- |
-| Claude Code (surface-arm) | `minerclass/frontier-benchmark-atlas`, `harnesses/claude-code/` | Compiled, revision 8 (29 Dec), listed |
-| Cursor (surface-arm) | `minerclass/frontier-model-matrix`, repository root | Compiled, revision 5 (22 Dec), linked from the hub |
+| Claude Code (surface-arm) | `minerclass/frontier-benchmark-atlas`, `harnesses/claude-code/` | Compiled, revision 9 (29 Dec), listed |
+| Cursor (surface-arm) | `minerclass/frontier-model-matrix`, repository root | Compiled, revision 6 (29 Dec), linked from the hub |
 | Grok Bot | `minerclass/frontier-model-matrix`, `grok-bot/` | Compiled, last update 2 Nov, linked from the hub |
-| Codex (surface-arm) | `minerclass/frontier-codex-observatory` | Compiled, revision 7 (19 Nov), linked from the hub |
+| Codex (surface-arm) | `minerclass/frontier-codex-observatory` | Compiled, revision 12 (29 Dec), linked from the hub |
 | Antigravity (surface-arm) | `minerclass/frontier-antigravity-observatory` | Compiled, revision 4 (12 Nov), linked from the hub |

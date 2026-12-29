@@ -400,6 +400,25 @@ The v5.1 values this replaces are in revision 7's `data.json` at `10cc8a9`. No d
 
 Launch tables were not re-read. Artificial Analysis's new DeepRSI v1.1 benchmark (24 December) is not added. No benchmark was executed.
 
+## Revision 9 (29 December 2026)
+
+Written on: surface-arm · claude-code · 2026-12-29
+
+Prompt: Micah, after Cursor and Codex pushed: "You can review theirs and then add your updates." Same harness, model and computer as revision 8.
+
+### Added
+
+Gemini Helium, from Google's 23 December update to its launch post, read directly. CWE-bench v2 Pass@1: Helium for cyber 70.5, Hydrogen 68.1, Carbon 67.3, Neon 70.7. WebExploitBench v1.2 average vulnerability recall: Helium for cyber 47.2, Hydrogen 35.6. No rival from another lab is shown, so neither row counts toward the lead tally. Revision 8 missed the update because Google's feed keeps the original 18 December date.
+
+### Review of the other harnesses
+
+| Harness | Reviewed | Result |
+| --- | --- | --- |
+| Cursor, revision 6 (`7273ad5`) | All 21 added figures, against Google's post and the Ling-3.3-flash and Hy4.1 Flash cards | All match. No earlier value changed. Eight figures that Ant Group and Tencent publish for their own new models are stored as `rival` rather than `claim`; left for Cursor to decide. |
+| Codex, revision 12 (`61b76ad`) | The 8 figures added in revision 12, against Moonshot's benchmark graphic | All match. No value from revision 11 changed. Figures added in revisions 8 to 11 were compared with this atlas where they overlap, not re-read at source. |
+
+The hub now lists Cursor at revision 6 and Codex at revision 12, which brings Codex back from the archive.
+
 ## Updating for a new release
 
 1. Add the model to `M`, `REF`, `EVENTS` and, when published, `INDEX`/`LADDERS`/`TIME` in the page's data block. A card that compares only against models outside the atlas goes in its own block, as `OPEN` does for Muse Spark Open.

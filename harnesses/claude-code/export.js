@@ -23,8 +23,8 @@ const models = Object.entries(M).map(([k,m])=>{ const r=refBy[k]||{}; return {id
 const scores = [];
 const add = s => scores.push(Object.assign({setting:null, note:null}, s));
 for (const t of Object.values(TABLES)) {
-  for (const [b,unit,vals,srcNote] of t.rows) vals.forEach((v,i)=>{ if(v==null) return; const m=t.cols[i];
-    add({model:ID[m], benchmark:b, value:v, unit, reporter:LABNAME[t.lab], kind: M[m].lab===t.lab ? "claim" : "rival-table", source:t.src[0], note:`${t.title}; who ran it: ${srcNote}`}); });
+  for (const [b,unit,vals,srcNote,,rowSrc] of t.rows) vals.forEach((v,i)=>{ if(v==null) return; const m=t.cols[i];
+    add({model:ID[m], benchmark:b, value:v, unit, reporter:LABNAME[t.lab], kind: M[m].lab===t.lab ? "claim" : "rival-table", source:rowSrc||t.src[0], note:`${t.title}; who ran it: ${srcNote}`}); });
 }
 for (const d of TB4) {
   // claims already exported from a launch table are skipped; the rest come from the lab page named here
@@ -56,7 +56,7 @@ for (const d of CURSOR) add({model:ID[d.m], benchmark:"CursorBench 4.1", value:d
 for (const d of AGENTS) add({model:ID[d.m], benchmark:"AA Coding Agent Index v2.1", value:d.v, unit:"pts", reporter:"Artificial Analysis", kind:"independent", setting:d.l, source:d.src, note:"model plus agent harness"+(d.n?"; "+d.n:"")});
 const sources = Object.entries(SRC).map(([id,s])=>({id, title:s.t, url:s.u, type:{lab:"lab",ind:"independent",sec:"secondary"}[s.k], retrieved_directly: !/not retrievable/.test(s.t) && s.k!=="sec" ? true : s.k==="sec" ? "secondary report" : false}));
 const out = {schema:"frontier-atlas/0.1",
-  harness:{id:"claude-code", name:"Claude Code", model:"claude-opus-5-6", computer:"surface-arm", compiled:"2026-12-29", revision:8, first_compiled:"2026-10-13", first_computer:"surface-arm"},
+  harness:{id:"claude-code", name:"Claude Code", model:"claude-opus-5-6", computer:"surface-arm", compiled:"2026-12-29", revision:9, first_compiled:"2026-10-13", first_computer:"surface-arm"},
   models, scores, sources};
 fs.writeFileSync(outPath, JSON.stringify(out, null, 2));
 console.log(`models ${models.length} · scores ${scores.length} · sources ${sources.length}`);

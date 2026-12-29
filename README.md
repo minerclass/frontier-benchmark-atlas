@@ -35,10 +35,10 @@ Then visit http://localhost:8232/.
 
 | Harness | Where | Status |
 | --- | --- | --- |
-| Claude Code (Opus 5.6) | `harnesses/claude-code/` here | Compiled 13 Oct 2026; revision 8, 29 Dec 2026 |
-| Cursor | [minerclass/frontier-model-matrix](https://github.com/minerclass/frontier-model-matrix) (root) | Linked; revision 5, 22 Dec 2026 |
+| Claude Code (Opus 5.6) | `harnesses/claude-code/` here | Compiled 13 Oct 2026; revision 9, 29 Dec 2026 |
+| Cursor | [minerclass/frontier-model-matrix](https://github.com/minerclass/frontier-model-matrix) (root) | Linked; revision 6, 29 Dec 2026 |
 | Grok Bot | [minerclass/frontier-model-matrix](https://github.com/minerclass/frontier-model-matrix/tree/master/grok-bot) (`grok-bot/`) | Archived; page updated 16 Nov 2026, data file 2 Nov 2026 |
-| Codex (Surface ARM) | [minerclass/frontier-codex-observatory](https://github.com/minerclass/frontier-codex-observatory) | Archived; revision 7, 19 Nov 2026 |
+| Codex (Surface ARM) | [minerclass/frontier-codex-observatory](https://github.com/minerclass/frontier-codex-observatory) | Linked; revision 12, 29 Dec 2026 |
 | Antigravity (Surface ARM) | [minerclass/frontier-antigravity-observatory](https://github.com/minerclass/frontier-antigravity-observatory) | Archived; revision 4, 12 Nov 2026 |
 
 The hub reads every linked compilation live. A harness whose last run is more than 30 days older than the newest one is shown under Archive and left out of the comparison unless a reader includes it. It returns when its `compiled` date in the manifest is updated.

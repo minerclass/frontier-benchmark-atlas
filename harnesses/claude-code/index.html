@@ -453,11 +453,12 @@ footer{margin-top:28px; font-family:var(--f-mono); font-size:.72rem; color:var(-
       <li>Revision 6, 12 December 2026: adds Muse Ember 1.1 (8 December) and GPT-6.3 Astra (11 December), with launch tables from Meta's and OpenAI's posts. The independent index and cost ladders move to Intelligence Index v5.0.2, read 12 December. Two new disagreement cases: Gemini 4 Neon on Terminal-Bench 4.1, where OpenAI's table prints 4 points less than Google's card, and the Coding Agent Index figures in Meta's two Ember posts. The CursorBench board was not re-read.</li>
       <li>Revision 7, 22 December 2026: adds Claude Opus 5.6 and Claude Sonnet 5.6 (21 December) and Gemini Helium (18 December), with launch tables from Anthropic's post and Google DeepMind's model card. The independent index and cost ladders move to Intelligence Index v5.1, and models without a v5.1 score leave the charts. CursorBench 4.1 is re-read, and the coding-agent chart moves to version 2.1. New: a claim-against-measurement table for Opus 5.6 and Opus 5.5, and two disagreement cases on Terminal-Bench 4.1. Gemini 4 Carbon's price is updated to the standard $4 / $20 on Google's pricing page. Left out as restricted releases: Gemini Titanium, GPT-6.2 Cyber and GPT-Ada. Also left out: Muse Glimmer 1.5, a small open model.</li>
       <li>Revision 8, 29 December 2026: no new models. The check found no general model from a lab in this atlas after 22 December. The independent index, cost ladders and times move to Intelligence Index v5.1.1. The Opus 5.6 and Opus 5.5 independent runs are updated and shown to one decimal. CursorBench 4.1 and the Coding Agent Index were re-read and are unchanged. Gemini 4 Argon is marked deprecated: since 15 December Google sends requests for it to Gemini 4 Carbon at Carbon's $4 / $20. Left out as releases from labs this atlas does not cover: Kimi K3.2 Flash (Moonshot) and Ling 3.3 Flash (InclusionAI), which score 44 and 41 on v5.1.1.</li>
+      <li>Revision 9, 29 December 2026: adds two cybersecurity rows for Gemini Helium from Google's 23 December update to its launch post. Revision 8 missed the update; it surfaced when Cursor's revision 6 was reviewed, and both rows were read on Google's page.</li>
     </ul>
     <div class="srcs" id="srclist"></div>
   </section>
 
-  <footer>Frontier Benchmark Atlas · compiled 13 Oct 2026, updated 29 Dec 2026 · revision 8 · figures belong to their publishers</footer>
+  <footer>Frontier Benchmark Atlas · compiled 13 Oct 2026, updated 29 Dec 2026 · revision 9 · figures belong to their publishers</footer>
 </main>
 
 <div id="tip" hidden></div>
@@ -777,7 +778,7 @@ const TABLES = {
     ]},
   helium:{lab:"google", model:"helium", date:"18 Dec 2026", title:"Gemini Helium model card table",
     src:["googleHeliumCard","googleHeliumMethod","googleHelium"], cols:["helium","hydrogen","terra","sonnet55"],
-    note:"From Google DeepMind's Helium model card and methodology PDF, read 22 Dec 2026 (results as of December). Google compares Helium with its predecessor, GPT-6.1 Terra and Claude Sonnet 5.5, each at its best-scoring effort; Sonnet 5.6 arrived three days later. On Agents' Last Exam Google used high for Hydrogen and xhigh for Terra and Sonnet, which beat their maximum settings. The Terminal-Bench row is version 4.1, cheating-adjusted. Hydrogen's Terminal-Bench (57.0 to 59.7) and Agents' Last Exam (71.6 to 67.3, now in the ALE Claw harness) figures differ from its own card on 12 November.",
+    note:"From Google DeepMind's Helium model card and methodology PDF, read 22 Dec 2026 (results as of December). Google compares Helium with its predecessor, GPT-6.1 Terra and Claude Sonnet 5.5, each at its best-scoring effort; Sonnet 5.6 arrived three days later. On Agents' Last Exam Google used high for Hydrogen and xhigh for Terra and Sonnet, which beat their maximum settings. The Terminal-Bench row is version 4.1, cheating-adjusted. Hydrogen's Terminal-Bench (57.0 to 59.7) and Agents' Last Exam (71.6 to 67.3, now in the ALE Claw harness) figures differ from its own card on 12 November. The last two rows come from Google's 23 December update to its launch post, for Helium for cyber, which only approved Fairwind Program accounts can use. That update names no thinking level and no rival from another lab.",
     rows:[
       ["AA Intelligence Index v5.1","pts",[55,50,47,52],"Artificial Analysis"],
       ["SWE-sweep (mini-SWE harness)","pct",[9.1,5.3,6.2,6.1],"Google ran Helium; others from public leaderboard"],
@@ -789,7 +790,9 @@ const TABLES = {
       ["Video-MME-v2 (group score)","pct",[64.6,64.1,56.7,49.0],"Google ran all models; rivals saw frames without audio"],
       ["GraphWalks 256K–1M (BFS F1)","pct",[86.8,58.5,76.0,77.9],"Google ran all models; Sonnet at high"],
       ["Terminal-Bench-Science 0.1","pct",[61.0,52.9,58.3,59.9],"Google ran Gemini; Terra from OpenAI; Sonnet from its system card"],
-      ["HLE-Diamond","pct",[64.7,58.8,47.3,53.3],"Artificial Analysis leaderboard"]
+      ["HLE-Diamond","pct",[64.7,58.8,47.3,53.3],"Artificial Analysis leaderboard"],
+      ["CWE-bench v2 (Helium for cyber, Pass@1)","pct",[70.5,68.1,null,null],"From Google's post, not the card, which does not say who ran it; Carbon 67.3, Neon 70.7",false,"googleHelium"],
+      ["WebExploitBench v1.2 (average vulnerability recall)","pct",[47.2,35.6,null,null],"Helium for cyber; from Google's post, not the card, which does not say who ran it",false,"googleHelium"]
     ]},
   meta:{lab:"meta", model:"wonderfull", date:"12 Oct 2026", title:"Muse Wonder model card table",
     src:["metaCard"], cols:["wonderfull","wonder","fable51","astra","opus55"],
